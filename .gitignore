@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.pytest_tmp/
+.venv/
+.venv-*/
+.tmp_*/
+venv/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+__MACOSX/
+
+# Apertura generated/runtime artifacts
+scratch/
+pytest_output*.txt
+
+# Machine-local Apertura configuration
+photometry_config.toml
+profiles/ui_settings.json
+
+# Local data, build outputs, and development artifacts
+build/
+dist/
+profiles/
+examples/
+*.patch
+.venv-audit/
+.test-venv/
+
+# Generated, optional Windows native print host
+apertura/printing/native/
+native/windows-print/bin/
+native/windows-print/obj/
+
+# Disposable generated packets and staging (authored tests/ sources stay visible)
+/outputs/
+/work/
+/.test-work/

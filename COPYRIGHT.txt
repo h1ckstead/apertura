@@ -1,0 +1,31 @@
+# Apertura — Copyright Notice
+
+Copyright © 2026 Viktoryia Lazarava. All rights reserved.
+
+Apertura is an astronomical photometry application.
+
+The original Apertura software, including its application code, original user interface elements, documentation, and original branding, is proprietary intellectual property of Viktoryia Lazarava, except where otherwise indicated.
+
+Apertura is made available for use under the Apertura End User License Agreement.
+
+No permission is granted to redistribute, sell, sublicense, or publish modified versions of the proprietary software except as expressly authorized by the applicable license or by law.
+
+## Third-party materials
+
+Apertura uses third-party software components, resources, and scientific data whose copyrights and licenses remain with their respective rights holders.
+
+The rights and obligations associated with those materials are documented separately in THIRD_PARTY_NOTICES.txt and accompanying license files.
+
+Nothing in this copyright notice overrides the licenses or statutory rights applicable to third-party components.
+
+## Name and branding
+
+The Apertura name, logo, and original visual identity are used to identify the official application.
+
+No trademark registration or registered-trademark status is claimed by this notice.
+
+Use of Apertura branding to misrepresent the origin of another application or to imply official endorsement is not authorized.
+
+---
+
+Copyright © 2026 Viktoryia Lazarava. All rights reserved.

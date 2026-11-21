@@ -15,11 +15,14 @@ https://github.com/letmaik/rawpy/tree/v0.28.0
 The certifi 2026.10.23 certificate bundle is covered by MPL 2.0. Its matching
 source distribution is available at https://pypi.org/project/certifi/2026.10.23/#files
 
-Astropy includes WCSLIB 8.6, Copyright © 1995–2026 Mark Calabretta, under
-LGPL 3.0 or later. Its license and the GPL 3.0 terms accompany the libraries.
-The matching library, wrapper and build sources are in the Astropy 8.0.2 source
+Astropy 8.0.2 includes WCSLIB 8.6, Copyright © 1995–2026 Mark Calabretta,
+under LGPL 3.0 or later. The LGPL 3.0 and GPL 3.0 texts accompany the bundled
+software. WCSLIB is compiled into Astropy's _wcs native extension. The matching
+WCSLIB, Python-wrapper and build sources are in the Astropy 8.0.2 source
 distribution: https://pypi.org/project/astropy/8.0.2/#files
-The replaceable Astropy _wcs extension is in _internal/astropy/wcs/.
+Apertura's Windows package stores the _wcs extension under _internal/astropy/wcs/.
+Recipients retain the rights granted by the LGPL, including modification of
+WCSLIB and reverse engineering to debug those modifications.
 
 Requests
 Copyright 2019 Kenneth Reitz
@@ -31,7 +34,8 @@ timezone-boundary-builder and OpenStreetMap, under the Open Database License 1.0
 © OpenStreetMap contributors: https://www.openstreetmap.org/copyright
 https://github.com/evansiroky/timezone-boundary-builder
 https://opendatacommons.org/licenses/odbl/1-0/
-Boundary source data: https://github.com/evansiroky/timezone-boundary-builder/releases/tag/2026c
+Boundary source data and releases: https://github.com/evansiroky/timezone-boundary-builder/releases
+The packaged database version is recorded in the build inventory.
 
 Stellar display colours use Jan-Vincent Harre and René Heller (2021), “Digital
 color codes of stars”, Astronomische Nachrichten 342, 578–587, under CC BY 4.0.

@@ -38,6 +38,8 @@ personal use.
 The project is independently developed, and its official development direction and releases are maintained by its
 author.
 
-The final end-user license agreement and third-party licensing notices are being prepared.
+The end-user license agreement is provided in [LICENSE.txt](LICENSE.txt). Third-party notices and license information
+are provided in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Required original license texts accompany the
+third-party components in application distributions.
 
 **Copyright © 2026 Viktoryia Lazarava. All rights reserved.**

@@ -1,0 +1,65 @@
+Apertura 0.1 — Third-party notices (Windows)
+
+Apertura includes third-party software, fonts, icons and scientific data. Their
+original copyright notices and license terms accompany the bundled components:
+Python package metadata, desktop font/icon/vendor directories, and
+_internal/third-party-licenses/. Those terms apply independently of Apertura's
+End User License Agreement and preserve the rights granted for each component.
+
+LibRaw 0.22.2, Copyright © 2008–2025 LibRaw LLC, is used under CDDL 1.0.
+Its unmodified source is available at the exact upstream revision:
+https://github.com/LibRaw/LibRaw/tree/b93f6e45c194f5df9b02a43b1af9a54b4f41f33f
+The rawpy wrapper and Windows build integration are available at:
+https://github.com/letmaik/rawpy/tree/v0.28.0
+
+The certifi 2026.10.23 certificate bundle is covered by MPL 2.0. Its matching
+source distribution is available at https://pypi.org/project/certifi/2026.10.23/#files
+
+Astropy includes WCSLIB 8.6, Copyright © 1995–2026 Mark Calabretta, under
+LGPL 3.0 or later. Its license and the GPL 3.0 terms accompany the libraries.
+The matching library, wrapper and build sources are in the Astropy 8.0.2 source
+distribution: https://pypi.org/project/astropy/8.0.2/#files
+The replaceable Astropy _wcs extension is in _internal/astropy/wcs/.
+
+Requests
+Copyright 2019 Kenneth Reitz
+
+This software is based in part on the work of the Independent JPEG Group.
+
+Timezone boundary data are supplied by timezonefinder-data, derived from
+timezone-boundary-builder and OpenStreetMap, under the Open Database License 1.0.
+© OpenStreetMap contributors: https://www.openstreetmap.org/copyright
+https://github.com/evansiroky/timezone-boundary-builder
+https://opendatacommons.org/licenses/odbl/1-0/
+Boundary source data: https://github.com/evansiroky/timezone-boundary-builder/releases/tag/2026c
+
+Stellar display colours use Jan-Vincent Harre and René Heller (2021), “Digital
+color codes of stars”, Astronomische Nachrichten 342, 578–587, under CC BY 4.0.
+The model tables are unmodified; Table 5 is transcribed and subsetted, retaining
+the first (lowest-temperature) row for repeated spectral subtypes.
+Paper: https://doi.org/10.1002/asna.202113868
+Data: https://doi.org/10.5281/zenodo.4090873
+License: https://creativecommons.org/licenses/by/4.0/
+
+Astronomical services and data acknowledgements
+
+Apertura uses AAVSO charts, reference photometry, APASS and VSX. We acknowledge
+AAVSO and its contributing observers and researchers. APASS is supported by the
+Robert Martin Ayers Sciences Fund and NSF grant AST-1412587.
+https://mintaka.aavso.org/data-usage-guidelines
+VSX: Watson, Henden and Price (2006), Society for Astronomical Sciences 25, 47.
+
+Apertura uses CDS VizieR, SIMBAD and X-Match, including the Hipparcos
+(I/239/hip_main) and APASS DR9 (II/336/apass9) catalogues. We acknowledge CDS,
+Strasbourg, France, and the authors of the underlying catalogues.
+Hipparcos: ESA (1997), The Hipparcos and Tycho Catalogues, ESA SP-1200.
+APASS DR9: Henden et al. (2016), VizieR catalogue II/336.
+https://doi.org/10.26093/cds/vizier
+These catalogues are queried on demand, not bundled with Apertura. Retrieved
+data remain subject to the source catalogue's usage and publication requirements.
+
+This work uses data from the European Space Agency (ESA) mission Gaia,
+processed by the Gaia Data Processing and Analysis Consortium (DPAC). Funding
+for DPAC has been provided by national institutions participating in the Gaia
+Multilateral Agreement.
+https://www.cosmos.esa.int/web/gaia/dpac/consortium

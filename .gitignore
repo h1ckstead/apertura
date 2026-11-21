@@ -41,3 +41,6 @@ native/windows-print/obj/
 /outputs/
 /work/
 /.test-work/
+
+# Local source-reference archive; not part of the application or repository.
+/THIRD_PARTY_SOURCES.zip

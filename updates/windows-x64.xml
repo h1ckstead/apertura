@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Apertura Windows updates</title>
+    <link>https://github.com/h1ckstead/apertura/releases</link>
+    <description>Signed Windows x64 installer updates.</description>
+  </channel>
+</rss>

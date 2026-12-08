@@ -10,7 +10,6 @@
       <sparkle:shortVersionString>0.1.0rc2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>12.3</sparkle:minimumSystemVersion>
       <description>Apertura 0.1.0rc2 for macOS.</description>
-      <sparkle:releaseNotesLink>https://github.com/h1ckstead/apertura/releases/tag/v0.1.0rc2</sparkle:releaseNotesLink>
       <enclosure url="https://github.com/h1ckstead/apertura/releases/download/v0.1.0rc2/Apertura-0.1.0rc2-build-20261208-222637-macos-universal2-update.zip" length="204742847" type="application/octet-stream" sparkle:edSignature="+8oatxE7xZlXvEosI/ixXRBPpwFGFH8CKsoRs/ZYDnR8jzvcgsqpNJ3WEtfsNZjB9VnJarLtHBLb2Kq3qkx1Cw==" />
     </item>
   </channel>

@@ -46,9 +46,35 @@ licence texts accompany the runtime. The macOS runtime also includes ncurses
 Scikit-learn's binary-wheel licence includes the applicable native runtime
 notices (Microsoft Visual C++ on Windows and LLVM OpenMP on macOS).
 
-For each distributed release, required corresponding third-party source
-and build information are provided without additional charge alongside the
-binary downloads:
+GCC runtime source and build references for NumPy and SciPy:
+
+macOS (NumPy on both architectures; SciPy on Intel), GCC 11.3.0:
+https://github.com/isuruf/gcc/tree/gcc-11.3.0-2
+https://github.com/isuruf/gcc/releases/tag/gcc-11.3.0-2
+https://ftp.gnu.org/gnu/gcc/gcc-11.3.0/gcc-11.3.0.tar.gz
+Conda-forge build recipe and platform patches:
+https://github.com/conda-forge/gfortran_impl_osx-64-feedstock/tree/d79f11c18bae52de4ed41a528c3ecf4ac61751f3/recipe
+
+macOS (SciPy on Apple silicon), GCC 12.1 for Darwin:
+https://github.com/iains/gcc-12-branch/tree/gcc-12.1-darwin-r0
+https://github.com/fxcoudert/gfortran-for-macOS/releases/tag/12.1-monterey
+https://github.com/fxcoudert/gfortran-for-macOS/blob/12.1-monterey/build_package.md
+
+Windows OpenBLAS, GCC 10.3.0 (Rtools40, February 2022):
+https://ftp.gnu.org/gnu/gcc/gcc-10.3.0/gcc-10.3.0.tar.xz
+https://github.com/r-windows/rtools-ucrt/tree/c5344cc8c7e310ee4eee513b2381af2e75d65cb9/mingw-w64-gcc
+
+OpenBLAS source, patches and build scripts for the bundled libraries:
+https://github.com/OpenMathLib/OpenBLAS/tree/4956446c
+https://github.com/MacPython/openblas-libs/tree/v0.3.31.188.0
+https://github.com/OpenMathLib/OpenBLAS/tree/v0.3.30
+https://github.com/MacPython/openblas-libs/tree/v0.3.30.0.8
+Upstream wheel build sources:
+https://github.com/numpy/numpy/tree/v2.4.6
+https://github.com/scipy/scipy/tree/v1.17.1
+
+The above links provide access to third-party source and build materials
+without charge. See the notices accompanying each official release:
 https://github.com/h1ckstead/apertura/releases
 
 Requests

@@ -33,10 +33,12 @@ modifications allowed under the LGPL.
 
 NumPy 2.4.6 and SciPy 1.17.1 include OpenBLAS/LAPACK and GCC runtime
 components. Their binary-wheel licence files include native library notices,
-including applicable GNU licences and runtime exceptions. On macOS, compatible replacements for the
-separately bundled runtime libraries may be installed in the corresponding
-library locations under Contents/Frameworks; preserve the bundle's links and
-re-sign the modified local application as needed.
+including applicable GNU licences and runtime exceptions. The complete LGPL
+2.1 text for libquadmath is also supplied in third-party-licenses/native/.
+On macOS, compatible replacements for the separately bundled runtime libraries
+may be installed in their corresponding locations under Contents/Frameworks;
+preserve the bundle's links and re-sign the modified local application as
+needed. Windows OpenBLAS uses statically linked GCC runtime components.
 
 CPython 3.11.9 includes OpenSSL under Apache 2.0. The Python and OpenSSL
 licence texts accompany the runtime. The macOS runtime also includes ncurses

@@ -1,28 +1,53 @@
-Apertura 0.1 — Third-party notices (Windows)
+Apertura 0.1 — Third-party notices
 
 Apertura includes third-party software, fonts, icons and scientific data. Their
 original copyright notices and license terms accompany the bundled components:
 Python package metadata, desktop font/icon/vendor directories, and
-_internal/third-party-licenses/. Those terms apply independently of Apertura's
+third-party-licenses/ (under _internal on Windows and Contents/Resources on
+macOS). Those terms apply independently of Apertura's
 End User License Agreement and preserve the rights granted for each component.
 
 LibRaw 0.22.2, Copyright © 2008–2025 LibRaw LLC, is used under CDDL 1.0.
 Its unmodified source is available at the exact upstream revision:
 https://github.com/LibRaw/LibRaw/tree/b93f6e45c194f5df9b02a43b1af9a54b4f41f33f
-The rawpy wrapper and Windows build integration are available at:
+The rawpy wrapper and build integration are available at:
 https://github.com/letmaik/rawpy/tree/v0.28.0
 
-The certifi 2026.10.23 certificate bundle is covered by MPL 2.0. Its matching
-source distribution is available at https://pypi.org/project/certifi/2026.10.23/#files
+The certifi certificate bundle is covered by MPL 2.0. Its matching source
+distribution is available from PyPI, using the version in the bundled certifi
+license directory: https://pypi.org/project/certifi/#history
+Both platforms (2026.11.20): https://pypi.org/project/certifi/2026.11.20/#files
 
-Astropy 8.0.2 includes WCSLIB 8.6, Copyright © 1995–2026 Mark Calabretta,
+Astropy includes WCSLIB 8.6, Copyright © 1995–2026 Mark Calabretta,
 under LGPL 3.0 or later. The LGPL 3.0 and GPL 3.0 texts accompany the bundled
 software. WCSLIB is compiled into Astropy's _wcs native extension. The matching
-WCSLIB, Python-wrapper and build sources are in the Astropy 8.0.2 source
-distribution: https://pypi.org/project/astropy/8.0.2/#files
-Apertura's Windows package stores the _wcs extension under _internal/astropy/wcs/.
-Recipients retain the rights granted by the LGPL, including modification of
-WCSLIB and reverse engineering to debug those modifications.
+WCSLIB, Python-wrapper and build sources are in the matching Astropy source
+distribution:
+Both platforms (8.0.3): https://pypi.org/project/astropy/8.0.3/#files
+Recipients may modify WCSLIB and rebuild the _wcs extension from that source
+using compatible CPython 3.11 and architecture settings. Replace the extension
+in _internal/astropy/wcs/ (Windows) or Contents/Frameworks/astropy/wcs/
+(macOS; re-sign the modified local application with an ad-hoc signature).
+The EULA does not restrict modification or reverse engineering to debug
+modifications allowed under the LGPL.
+
+NumPy 2.4.6 and SciPy 1.17.1 include OpenBLAS/LAPACK and GCC runtime
+components. Their binary-wheel licence files include native library notices,
+including applicable GNU licences and runtime exceptions. On macOS, compatible replacements for the
+separately bundled runtime libraries may be installed in the corresponding
+library locations under Contents/Frameworks; preserve the bundle's links and
+re-sign the modified local application as needed.
+
+CPython 3.11.9 includes OpenSSL under Apache 2.0. The Python and OpenSSL
+licence texts accompany the runtime. The macOS runtime also includes ncurses
+5.9 with the 20120616 patch; its original notice accompanies the library.
+Scikit-learn's binary-wheel licence includes the applicable native runtime
+notices (Microsoft Visual C++ on Windows and LLVM OpenMP on macOS).
+
+For each distributed release, required corresponding third-party source
+and build information are provided without additional charge alongside the
+binary downloads:
+https://github.com/h1ckstead/apertura/releases
 
 Requests
 Copyright 2019 Kenneth Reitz
@@ -35,7 +60,8 @@ timezone-boundary-builder and OpenStreetMap, under the Open Database License 1.0
 https://github.com/evansiroky/timezone-boundary-builder
 https://opendatacommons.org/licenses/odbl/1-0/
 Boundary source data and releases: https://github.com/evansiroky/timezone-boundary-builder/releases
-The packaged database version is recorded in the build inventory.
+The packaged database is supplied by timezonefinder-data 1.2026.3:
+https://pypi.org/project/timezonefinder-data/1.2026.3/#files
 
 Stellar display colours use Jan-Vincent Harre and René Heller (2021), “Digital
 color codes of stars”, Astronomische Nachrichten 342, 578–587, under CC BY 4.0.
@@ -44,6 +70,33 @@ the first (lowest-temperature) row for repeated spectral subtypes.
 Paper: https://doi.org/10.1002/asna.202113868
 Data: https://doi.org/10.5281/zenodo.4090873
 License: https://creativecommons.org/licenses/by/4.0/
+
+Microsoft Windows runtime prerequisites
+
+Apertura Setup includes Microsoft's unmodified WebView2 Evergreen Runtime
+bootstrapper and .NET Framework 4.8 web installer. They are used only if the
+respective shared runtime is missing, and are governed by Microsoft's terms.
+https://developer.microsoft.com/microsoft-edge/webview2/
+https://dotnet.microsoft.com/download/dotnet-framework/net48
+
+WinSparkle automatic updates (installed distribution)
+
+Apertura Setup includes WinSparkle 0.9.4, Copyright (c) 2009-2026
+Vaclav Slavik, under its MIT license. It incorporates Expat, wxWidgets,
+OpenSSL, Ed25519 and the Microsoft WebView2 SDK. Their license notices
+are included under _internal/third-party-licenses/winsparkle-0.9.4/.
+The unmodified upstream binary and corresponding sources are available at:
+https://github.com/vslavik/winsparkle/releases/tag/v0.9.4
+
+macOS RAW decoding also includes libjpeg-turbo 3.1.3, JasPer 4.2.5 and
+LittleCMS 2.11. Their original notices accompany the libraries.
+
+Sparkle automatic updates (macOS installed distribution)
+
+Apertura for macOS includes Sparkle 2.10.1. The original license and copyright
+notices accompany the framework under Contents/Resources/third-party-licenses/sparkle-2.10.1/.
+The upstream release and source are available at:
+https://github.com/sparkle-project/Sparkle/releases/tag/2.10.1
 
 Astronomical services and data acknowledgements
 

@@ -26,14 +26,14 @@ scientific reporting into a single application.
 
 **Apertura is under active development and is not yet available for public release.**
 
-The initial release is planned for Windows, with other platforms to be considered later.
+The initial release is planned for Windows x64 and macOS (Intel and Apple silicon).
 
 The project's features and design are evolving, and no release date has been announced.
 
 ## Licensing
 
-Apertura is proprietary software intended to be distributed free of charge, including for educational, scientific, and
-personal use.
+Apertura is proprietary software intended to be distributed free of charge, including personal, educational, scientific, professional and
+commercial use.
 
 The project is independently developed, and its official development direction and releases are maintained by its
 author.

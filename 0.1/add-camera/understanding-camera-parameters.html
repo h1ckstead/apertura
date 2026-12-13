@@ -1,0 +1,1752 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://h1ckstead.github.io/apertura/0.1/add-camera/understanding-camera-parameters.html">
+      
+      
+      
+        <link rel="prev" href="./measure-your-camera.html">
+      
+      
+        <link rel="next" href="../preparing-images.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/branding/logo-light.svg">
+      <meta name="generator" content="zensical-0.1.0">
+    
+    
+      
+        <title>Understanding camera parameters - Apertura</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.94dd801d.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-clipboard-list%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%228%22%20y%3D%222%22%20rx%3D%221%22%20ry%3D%221%22/%3E%3Cpath%20d%3D%22M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2M12%2011h4M12%2016h4M8%2011h.01M8%2016h.01%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-bug%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020v-9M14%207a4%204%200%200%201%204%204v3a6%206%200%200%201-12%200v-3a4%204%200%200%201%204-4zM14.12%203.88%2016%202%22/%3E%3Cpath%20d%3D%22M21%2021a4%204%200%200%200-3.81-4M21%205a4%204%200%200%201-3.55%203.97M22%2013h-4M3%2021a4%204%200%200%201%203.81-4M3%205a4%204%200%200%200%203.55%203.97M6%2013H2M8%202l1.88%201.88M9%207.13V6a3%203%200%201%201%206%200v1.13%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-triangle-alert%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3M12%209v4M12%2017h.01%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-flask-conical%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%202v6a2%202%200%200%200%20.245.96l5.51%2010.08A2%202%200%200%201%2018%2022H6a2%202%200%200%201-1.755-2.96l5.51-10.08A2%202%200%200%200%2010%208V2M6.453%2015h11.094M8.5%202h7%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-x%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22m15%209-6%206M9%209l6%206%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-info%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22M12%2016v-4M12%208h.01%22/%3E%3C/svg%3E');--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-notebook-pen%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M13.4%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2v-7.4M2%206h4M2%2010h4M2%2014h4M2%2018h4%22/%3E%3Cpath%20d%3D%22M21.378%205.626a1%201%200%201%200-3.004-3.004l-5.01%205.012a2%202%200%200%200-.506.854l-.837%202.87a.5.5%200%200%200%20.62.62l2.87-.837a2%202%200%200%200%20.854-.506z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-help%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22M9.09%209a3%203%200%200%201%205.83%201c0%202-3%203-3%203M12%2017h.01%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-quote%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M16%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2zM5%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-check%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22m16%209-5.5%205.5L8%2012%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-lightbulb%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M15%2014c.2-1%20.7-1.7%201.5-2.5%201-.9%201.5-2.2%201.5-3.5A6%206%200%200%200%206%208c0%201%20.2%202.2%201.5%203.5.7.7%201.3%201.5%201.5%202.5M9%2018h6M10%2022h4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-triangle-alert%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3M12%209v4M12%2017h.01%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+        <script src="../javascripts/glightbox.min.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/glightbox.min.css">
+    
+      <link rel="stylesheet" href="../stylesheets/fonts.css">
+    
+      <link rel="stylesheet" href="../stylesheets/apertura.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  
+  <script>
+    // Seed Zensical's palette before the body is rendered. The desktop supplies
+    // the initial theme; normal page navigation uses the saved palette.
+    (() => {
+      const url = new URL(location.href);
+      const theme = url.searchParams.get("theme");
+      if (theme !== "light" && theme !== "dark") return;
+      const dark = theme === "dark";
+      __md_set("__palette", {
+        index: dark ? 1 : 0,
+        color: { media: "none", scheme: dark ? "slate" : "default", primary: "custom", accent: "custom" }
+      });
+      url.searchParams.delete("theme");
+      history.replaceState(history.state, "", url);
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  You are viewing an older version of the Apertura documentation.
+  <a href="../.."><strong>Read the latest documentation.</strong></a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL(".."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="Apertura" class="md-header__button md-logo" aria-label="Apertura" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.7773 13.5 297.2664 70" class="apertura-brand-graphic" aria-hidden="true" focusable="false">
+  <g transform="matrix(0.812500000 0 0 0.812500000 0.890625000 19.640625000)">
+    <g class="apertura-symbol" transform="matrix(0.926829268292683 0 0 0.926829268292683 -2.58536585365854 -4.63414634146341)">
+      <g class="apertura-symbol-geometry">
+        <path d="M72.1432 39.1271A27.8866 27.8866 0 1 0 16.3699 39.1271A27.8866 27.8866 0 1 0 72.1432 39.1271ZM63.8568 39.1271A19.6003 19.9456 0 1 1 24.6562 39.1271A19.6003 19.9456 0 1 1 63.8568 39.1271Z" fill="#E3EDF8" fill-rule="evenodd"/>
+        <path d="M68 39.1271 L68 60 C68 78 78 78.58 81 68 L89.16 39.23 L99.01 50.30" fill="none" stroke="#E3EDF8" stroke-width="8.29" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="44.2565" cy="39.1271" r="5.3403" fill="#E3B665"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(-13.9687500,0)">
+    <g class="apertura-lettering"><path d="M335 535Q405 535 459.5 500.0Q514 465 546.0 404.5Q578 344 578 264Q578 184 546.0 122.5Q514 61 460.0 26.0Q406 -9 338 -9Q300 -9 266.0 3.0Q232 15 206.0 34.5Q180 54 163.5 76.0Q147 98 143 117L170 130V-149Q170 -171 155.5 -185.5Q141 -200 120 -200Q98 -200 84.0 -185.5Q70 -171 70 -149V477Q70 498 84.0 513.0Q98 528 120 528Q141 528 155.5 513.0Q170 498 170 477V408L154 417Q157 436 173.0 456.5Q189 477 213.5 495.0Q238 513 269.5 524.0Q301 535 335 535ZM324 443Q276 443 240.5 419.5Q205 396 185.0 356.0Q165 316 165 264Q165 213 185.0 171.5Q205 130 240.5 106.5Q276 83 324 83Q371 83 406.0 106.5Q441 130 461.5 171.5Q482 213 482 264Q482 315 461.5 355.5Q441 396 406.0 419.5Q371 443 324 443Z" fill="#E3EDF8" transform="translate(89.00000 62.50000) scale(0.065 -0.065)"/>
+  <path d="M315 -10Q232 -10 171.0 24.5Q110 59 76.5 119.5Q43 180 43 258Q43 346 78.5 408.5Q114 471 171.0 504.5Q228 538 292 538Q341 538 385.0 518.5Q429 499 463.5 464.5Q498 430 518.0 383.5Q538 337 539 282Q538 262 523.0 249.0Q508 236 488 236H99L75 321H451L432 303V328Q430 363 409.0 389.5Q388 416 357.0 430.5Q326 445 292 445Q262 445 234.5 435.5Q207 426 185.5 405.0Q164 384 151.5 349.5Q139 315 139 264Q139 209 162.0 168.0Q185 127 224.0 104.5Q263 82 310 82Q347 82 371.0 89.5Q395 97 411.0 108.0Q427 119 439 129Q454 138 469 138Q487 138 499.0 125.5Q511 113 511 96Q511 74 489 56Q462 30 414.5 10.0Q367 -10 315 -10Z" fill="#E3EDF8" transform="translate(127.08437 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(162.63750 62.50000) scale(0.065 -0.065)"/>
+  <path d="M63 520H298Q318 520 331.5 506.5Q345 493 345 473Q345 454 331.5 441.0Q318 428 298 428H63Q43 428 29.5 441.5Q16 455 16 474Q16 494 29.5 507.0Q43 520 63 520ZM168 650Q190 650 204.0 635.5Q218 621 218 599V135Q218 117 224.0 106.0Q230 95 240.5 91.0Q251 87 262 87Q273 87 281.5 91.0Q290 95 302 95Q314 95 324.0 84.0Q334 73 334 54Q334 30 308.0 15.0Q282 0 252 0Q235 0 212.0 3.0Q189 6 167.5 18.0Q146 30 132.0 56.5Q118 83 118 131V599Q118 621 132.5 635.5Q147 650 168 650Z" fill="#E3EDF8" transform="translate(187.53438 62.50000) scale(0.065 -0.065)"/>
+  <path d="M462 526Q483 526 497.5 511.5Q512 497 512 475V212Q512 108 454.0 49.5Q396 -9 290 -9Q185 -9 127.5 49.5Q70 108 70 212V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V212Q170 147 200.5 115.0Q231 83 290 83Q350 83 381.0 115.0Q412 147 412 212V475Q412 497 426.0 511.5Q440 526 462 526Z" fill="#E3EDF8" transform="translate(210.35313 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(245.84375 62.50000) scale(0.065 -0.065)"/>
+  <path d="M501 534Q523 534 537.0 519.5Q551 505 551 483V51Q551 29 537.0 14.5Q523 0 501 0Q480 0 465.5 14.5Q451 29 451 51V123L472 120Q472 102 457.5 80.0Q443 58 418.0 37.5Q393 17 359.0 3.5Q325 -10 286 -10Q217 -10 162.0 25.5Q107 61 75.0 123.0Q43 185 43 264Q43 345 75.0 406.5Q107 468 161.5 503.0Q216 538 283 538Q326 538 362.5 524.0Q399 510 426.0 488.0Q453 466 467.5 441.5Q482 417 482 395L451 392V483Q451 504 465.5 519.0Q480 534 501 534ZM297 82Q344 82 380.0 106.0Q416 130 436.0 171.5Q456 213 456 264Q456 316 436.0 357.0Q416 398 380.0 422.0Q344 446 297 446Q251 446 215.5 422.0Q180 398 159.5 357.0Q139 316 139 264Q139 213 159.5 171.5Q180 130 215.5 106.0Q251 82 297 82Z" fill="#E3EDF8" transform="translate(270.74063 62.50000) scale(0.065 -0.065)"/>
+</g>
+  </g>
+</svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Apertura
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Understanding camera parameters
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Apertura" class="md-nav__button md-logo" aria-label="Apertura" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.7773 13.5 297.2664 70" class="apertura-brand-graphic" aria-hidden="true" focusable="false">
+  <g transform="matrix(0.812500000 0 0 0.812500000 0.890625000 19.640625000)">
+    <g class="apertura-symbol" transform="matrix(0.926829268292683 0 0 0.926829268292683 -2.58536585365854 -4.63414634146341)">
+      <g class="apertura-symbol-geometry">
+        <path d="M72.1432 39.1271A27.8866 27.8866 0 1 0 16.3699 39.1271A27.8866 27.8866 0 1 0 72.1432 39.1271ZM63.8568 39.1271A19.6003 19.9456 0 1 1 24.6562 39.1271A19.6003 19.9456 0 1 1 63.8568 39.1271Z" fill="#E3EDF8" fill-rule="evenodd"/>
+        <path d="M68 39.1271 L68 60 C68 78 78 78.58 81 68 L89.16 39.23 L99.01 50.30" fill="none" stroke="#E3EDF8" stroke-width="8.29" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="44.2565" cy="39.1271" r="5.3403" fill="#E3B665"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(-13.9687500,0)">
+    <g class="apertura-lettering"><path d="M335 535Q405 535 459.5 500.0Q514 465 546.0 404.5Q578 344 578 264Q578 184 546.0 122.5Q514 61 460.0 26.0Q406 -9 338 -9Q300 -9 266.0 3.0Q232 15 206.0 34.5Q180 54 163.5 76.0Q147 98 143 117L170 130V-149Q170 -171 155.5 -185.5Q141 -200 120 -200Q98 -200 84.0 -185.5Q70 -171 70 -149V477Q70 498 84.0 513.0Q98 528 120 528Q141 528 155.5 513.0Q170 498 170 477V408L154 417Q157 436 173.0 456.5Q189 477 213.5 495.0Q238 513 269.5 524.0Q301 535 335 535ZM324 443Q276 443 240.5 419.5Q205 396 185.0 356.0Q165 316 165 264Q165 213 185.0 171.5Q205 130 240.5 106.5Q276 83 324 83Q371 83 406.0 106.5Q441 130 461.5 171.5Q482 213 482 264Q482 315 461.5 355.5Q441 396 406.0 419.5Q371 443 324 443Z" fill="#E3EDF8" transform="translate(89.00000 62.50000) scale(0.065 -0.065)"/>
+  <path d="M315 -10Q232 -10 171.0 24.5Q110 59 76.5 119.5Q43 180 43 258Q43 346 78.5 408.5Q114 471 171.0 504.5Q228 538 292 538Q341 538 385.0 518.5Q429 499 463.5 464.5Q498 430 518.0 383.5Q538 337 539 282Q538 262 523.0 249.0Q508 236 488 236H99L75 321H451L432 303V328Q430 363 409.0 389.5Q388 416 357.0 430.5Q326 445 292 445Q262 445 234.5 435.5Q207 426 185.5 405.0Q164 384 151.5 349.5Q139 315 139 264Q139 209 162.0 168.0Q185 127 224.0 104.5Q263 82 310 82Q347 82 371.0 89.5Q395 97 411.0 108.0Q427 119 439 129Q454 138 469 138Q487 138 499.0 125.5Q511 113 511 96Q511 74 489 56Q462 30 414.5 10.0Q367 -10 315 -10Z" fill="#E3EDF8" transform="translate(127.08437 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(162.63750 62.50000) scale(0.065 -0.065)"/>
+  <path d="M63 520H298Q318 520 331.5 506.5Q345 493 345 473Q345 454 331.5 441.0Q318 428 298 428H63Q43 428 29.5 441.5Q16 455 16 474Q16 494 29.5 507.0Q43 520 63 520ZM168 650Q190 650 204.0 635.5Q218 621 218 599V135Q218 117 224.0 106.0Q230 95 240.5 91.0Q251 87 262 87Q273 87 281.5 91.0Q290 95 302 95Q314 95 324.0 84.0Q334 73 334 54Q334 30 308.0 15.0Q282 0 252 0Q235 0 212.0 3.0Q189 6 167.5 18.0Q146 30 132.0 56.5Q118 83 118 131V599Q118 621 132.5 635.5Q147 650 168 650Z" fill="#E3EDF8" transform="translate(187.53438 62.50000) scale(0.065 -0.065)"/>
+  <path d="M462 526Q483 526 497.5 511.5Q512 497 512 475V212Q512 108 454.0 49.5Q396 -9 290 -9Q185 -9 127.5 49.5Q70 108 70 212V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V212Q170 147 200.5 115.0Q231 83 290 83Q350 83 381.0 115.0Q412 147 412 212V475Q412 497 426.0 511.5Q440 526 462 526Z" fill="#E3EDF8" transform="translate(210.35313 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(245.84375 62.50000) scale(0.065 -0.065)"/>
+  <path d="M501 534Q523 534 537.0 519.5Q551 505 551 483V51Q551 29 537.0 14.5Q523 0 501 0Q480 0 465.5 14.5Q451 29 451 51V123L472 120Q472 102 457.5 80.0Q443 58 418.0 37.5Q393 17 359.0 3.5Q325 -10 286 -10Q217 -10 162.0 25.5Q107 61 75.0 123.0Q43 185 43 264Q43 345 75.0 406.5Q107 468 161.5 503.0Q216 538 283 538Q326 538 362.5 524.0Q399 510 426.0 488.0Q453 466 467.5 441.5Q482 417 482 395L451 392V483Q451 504 465.5 519.0Q480 534 501 534ZM297 82Q344 82 380.0 106.0Q416 130 436.0 171.5Q456 213 456 264Q456 316 436.0 357.0Q416 398 380.0 422.0Q344 446 297 446Q251 446 215.5 422.0Q180 398 159.5 357.0Q139 316 139 264Q139 213 159.5 171.5Q180 130 215.5 106.0Q251 82 297 82Z" fill="#E3EDF8" transform="translate(270.74063 62.50000) scale(0.065 -0.065)"/>
+</g>
+  </g>
+</svg>
+
+    </a>
+    Apertura
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../downloading-installing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Download & installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started with Apertura
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managing-targets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Managing photometry targets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Camera setup
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Camera setup
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./camera-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adding a camera
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./measure-your-camera.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to measure your camera
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Understanding camera parameters
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="understanding-camera-parameters.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Understanding camera parameters
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#linearity-and-clipping" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Linearity and clipping
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Linearity and clipping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-linearity-and-clipping-are-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How linearity and clipping are measured
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-raw-response-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Understanding the RAW response plots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gain-and-read-noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gain and read noise
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gain and read noise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-gain-and-read-noise-are-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How gain and read noise are measured
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-photon-transfer-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Understanding the photon-transfer plots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dark-current" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dark current
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dark current">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-dark-current-is-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How dark current is measured
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-dark-current-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Understanding the dark-current plots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g1-g2-and-combined-green" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        G1, G2 and Combined green
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="G1, G2 and Combined green">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-combined-parameters-are-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How combined parameters are measured
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preparing-images.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Preparing images
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measuring-stars-with-astroimagej.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Measuring stars with AstroImageJ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Analysis
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Analysis
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/analyzing-an-observation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Analyzing an observation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/understanding-the-result.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Understanding the result
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managing-observations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Managing observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reporting-observations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reporting observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Technical notes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Technical notes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/measurement-eligibility.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Measurement eligibility
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/reference-selection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference star selection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/differential-photometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Differential photometry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/uncertainty.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Magnitude uncertainty
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/scientific-interpretation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Photometry interpretation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#linearity-and-clipping" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Linearity and clipping
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Linearity and clipping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-linearity-and-clipping-are-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How linearity and clipping are measured
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-raw-response-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Understanding the RAW response plots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gain-and-read-noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gain and read noise
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gain and read noise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-gain-and-read-noise-are-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How gain and read noise are measured
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-photon-transfer-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Understanding the photon-transfer plots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dark-current" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dark current
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dark current">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-dark-current-is-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How dark current is measured
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-dark-current-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Understanding the dark-current plots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#g1-g2-and-combined-green" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        G1, G2 and Combined green
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="G1, G2 and Combined green">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-combined-parameters-are-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How combined parameters are measured
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../index.html" class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="./camera-setup.html" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Camera setup
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="understanding-camera-parameters">Understanding camera parameters</h1>
+<h2 id="linearity-and-clipping">Linearity and clipping</h2>
+<p>A camera's response is linear when the recorded signal is proportional to the amount of light received. Under constant
+illumination, doubling the exposure time should double the signal above the black level. As the recorded signal
+approaches saturation, the detector may begin to depart from its linear response. Eventually, increasing the exposure no
+longer increases the recorded value. This is known as clipping.</p>
+<p><a class="glightbox" data-type="image" href="../assets/images/camera-response-dark.svg"><img alt="Camera response" src="../assets/images/camera-response-dark.svg#only-dark" /></a>
+<a class="glightbox" data-type="image" href="../assets/images/camera-response-light.svg"><img alt="Camera response" src="../assets/images/camera-response-light.svg#only-light" /></a></p>
+<p>For example, if your camera has a linearity limit of 13,000 RAW ADU and a clipping limit of 15,400 RAW ADU, a star with
+a peak value of 14,500 ADU is not clipped, but it is already outside the range your camera was verified to measure
+linearly.</p>
+<div class="admonition tip">
+<p class="admonition-title">Using the limits during observations</p>
+<p>When taking photometric observations, make sure the entire ensemble — the target,
+comparison and check stars — stays within the camera's linear response range.</p>
+</div>
+<p>Capturing more closely spaced exposure levels around this boundary can help establish the limit more precisely.</p>
+<div class="admonition info">
+<p class="admonition-title">What if my camera stays linear almost up to clipping?</p>
+<p>Many DSLR and mirrorless cameras remain nearly linear until they reach clipping, so your measured
+response may look quite different from the illustrative plot above, with an abrupt transition from
+a straight line to a plateau rather than a gradual curve. This is normal and does not indicate
+a problem with your measurements.</p>
+<p>In this case, Apertura uses the last verified-linear, non-clipped measurement as the linearity
+limit. However, even if your camera remains linear almost up to clipping, it is advisable to
+leave some margin when taking photometric observations. The AAVSO recommends keeping peak pixel
+values below 75% of the camera's maximum value to allow for changes in seeing and
+atmospheric transparency.<sup id="fnref:aavso-dslr"><a class="footnote-ref" href="#fn:aavso-dslr">1</a></sup></p>
+<p>You can select 75% of measured clipping as your operating limit in Apertura while retaining
+the original measured linearity limit.</p>
+</div>
+<h3 id="how-linearity-and-clipping-are-measured">How linearity and clipping are measured</h3>
+<p>Apertura fits a reference response using black-subtracted measurements at low signal levels (5–30% of measured
+clipping above the black level). It calculates percentage deviations from that reference and applies a <strong>±3% tolerance</strong>.
+The last accepted measurement before the first departure beyond the tolerance or clipping determines the linearity limit.
+Clipping is determined independently by measuring when the recorded RAW values reach the sensor white level or stop
+increasing with longer exposures.</p>
+<h3 id="understanding-the-raw-response-plots">Understanding the RAW response plots</h3>
+<p>Apertura displays the response plots for G1 and G2 separately, using matching scales so that differences between the two
+channels can be compared directly. The horizontal axis represents exposure time in seconds, and the vertical axis
+represents RAW ADU. Each plot shows:</p>
+<ul>
+<li>Measured RAW response at each exposure level.</li>
+<li>Fitted linear response.</li>
+<li>Reference measurements and measurements classified by the saved relative tolerance and verified range.</li>
+<li>Measured linearity and clipping limits.</li>
+<li>75% of measured clipping as a reference.</li>
+<li>The shaded region beyond the last verified-linear measurement.</li>
+</ul>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/raw-response-dark.webp#only-dark"><img alt="raw-response-dark.webp" class="on-glb" src="../assets/images/screenshots/add-camera/raw-response-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/raw-response-light.webp#only-light"><img alt="raw-response-light.webp" class="on-glb" src="../assets/images/screenshots/add-camera/raw-response-light.webp#only-light" /></a></p>
+<p>The plots allow you to see how closely the measurements follow the fitted line, where the response departs from
+linearity and where the detector reaches saturation.</p>
+<details class="info">
+<summary>Details: response and linearity</summary>
+<p>Let <code>yₜ</code> be the black-subtracted signal in ADU at exposure duration <code>t</code>. Apertura fits a straight line to at least five consecutive, non-clipped exposure levels between 5% and 30% of the median black-subtracted clipping signal:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub><mi>ŷ</mi><mi>t</mi></msub><mo>=</mo><mi>a</mi><mi>t</mi><mo>+</mo><mi>b</mi>
+</math></p>
+<p>The signed deviation from that line, in percent, is:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub><mi>δ</mi><mi>t</mi></msub><mo>=</mo><mn>100</mn><mfrac><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>ŷ</mi><mi>t</mi></msub></mrow><msub><mi>ŷ</mi><mi>t</mi></msub></mfrac>
+</math></p>
+<p>Apertura requires the entire reference interval to satisfy |δ| ≤ 3%. It then follows the ordered measurements from the start of that interval until the first deviation beyond 3% or the onset of clipping. The last accepted level's measured RAW ADU is the linearity limit.</p>
+<p>Clipping is identified at the first measured RAW level at or above 99.5% of the sensor white level. If this evidence is unavailable, the final three or more increasing exposure durations must form a positive plateau whose signal range is at most 0.5% of its median and whose minimum is within 0.5% of the maximum recorded signal. The lowest RAW signal on that plateau is used as the clipping limit.</p>
+<p>Apertura also calculates an EMVA 1288-style diagnostic using at least nine non-clipped levels between 5% and 95% of the clipping signal.<sup id="fnref:emva"><a class="footnote-ref" href="#fn:emva">2</a></sup> It fits the same linear model by minimizing the weighted squared residuals:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow><mi>min</mi><mrow><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo>)</mo></mrow></mrow><munder><mo>∑</mo><mi>t</mi></munder><mfrac><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><mi>a</mi><mi>t</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><msup><msub><mi>y</mi><mi>t</mi></msub><mn>2</mn></msup></mfrac>
+</math></p>
+<p>The measured linearity error is the mean absolute percentage deviation from the weighted fit over these levels. A second fit constrains the intercept to zero. These diagnostic fits use exposure time as a proxy for radiant exposure under constant illumination and do not determine the 3% operating boundary.</p>
+</details>
+<h2 id="gain-and-read-noise">Gain and read noise</h2>
+<p><strong>Gain</strong> describes the relationship between the number of electrons collected by a pixel and the digital value recorded
+by the camera. It is expressed in electrons per ADU (e⁻/ADU). For example, with a gain of 2 e⁻/ADU, a signal of 1,000
+ADU above the black level corresponds to approximately 2,000 electrons.</p>
+<p><strong>Read noise</strong> is the electronic noise introduced when the camera reads and digitizes the collected signal. It is
+expressed in electrons (e⁻). Both properties depend on the camera's ISO setting and are used to calculate the
+signal-to-noise ratio and measurement uncertainty.</p>
+<h3 id="how-gain-and-read-noise-are-measured">How gain and read noise are measured</h3>
+<p>Apertura measures gain using repeated response and bias frames, relying on the relationship between the recorded signal
+and photon shot noise. When a series of exposure levels is supplied, Apertura uses the photon-transfer method to
+determine gain from the relationship between signal and shot-noise variance. Gain can also be calculated from repeated
+frames at a single exposure level.</p>
+<p>Read noise is measured from the variation between repeated bias frames and converted to electrons using the gain for the
+corresponding ISO and green mode.</p>
+<h3 id="understanding-the-photon-transfer-plots">Understanding the photon-transfer plots</h3>
+<p>The horizontal axis represents signal in ADU, and the vertical axis represents shot-noise variance in ADU². The slope of
+the fitted line determines the gain: a steeper slope corresponds to a lower gain in e⁻/ADU. Measurements that depart
+significantly from the fitted line may indicate unstable illumination, saturation or other acquisition problems. When
+gain is measured using a single exposure level, the plot shows the measured signal and variance without a fitted line.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/photon-transfer-dark.webp#only-dark"><img alt="photon-transfer-dark.webp" class="on-glb" src="../assets/images/screenshots/add-camera/photon-transfer-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/photon-transfer-light.webp#only-light"><img alt="photon-transfer-light.webp" class="on-glb" src="../assets/images/screenshots/add-camera/photon-transfer-light.webp#only-light" /></a></p>
+<details class="info">
+<summary>Details: temporal variance</summary>
+<p>Let <code>Xⱼ,ₖ</code> be the black-subtracted value in ADU at pixel <code>j</code> in repeat <code>k</code>. For two repeats of the same exposure, Apertura calculates the single-frame variance from the spatial sample variance of their difference:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>v</mi><mo>=</mo><mfrac><mrow><mi>Var</mi><mrow><mo>(</mo><mrow><msub><mi>X</mi><mrow><mi>j</mi><mrow><mo>,</mo><mn>1</mn></mrow></mrow></msub><mo>−</mo><msub><mi>X</mi><mrow><mi>j</mi><mrow><mo>,</mo><mn>2</mn></mrow></mrow></msub></mrow><mo>)</mo></mrow></mrow><mn>2</mn></mfrac>
+</math></p>
+<p>For three or more repeats, it first calculates the temporal sample variance at each retained pixel and then averages these variances:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub><mi>v</mi><mi>j</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo>(</mo><msub><mi>X</mi><mrow><mi>j</mi><mrow><mo>,</mo><mi>k</mi></mrow></mrow></msub><mo>−</mo><msub><mover><mi>X</mi><mo>¯</mo></mover><mi>j</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>;</mo><mi>v</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>v</mi><mi>j</mi></msub>
+</math></p>
+<p>Here, <code>n</code> is the number of repeated frames and <code>N</code> is the number of retained pixels in the measurement region. Pixels with non-finite values or extreme temporal variance or mean values are excluded. Static spatial structure cancels in the temporal variance.</p>
+</details>
+<details class="info">
+<summary>Details: gain and read noise</summary>
+<p>For each eligible illuminated exposure level, Apertura subtracts the mean bias signal and bias variance from the illuminated-frame statistics:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>S</mi><mo>=</mo><msub><mover><mi>X</mi><mo>¯</mo></mover><mtext>light</mtext></msub><mo>−</mo><msub><mover><mi>X</mi><mo>¯</mo></mover><mtext>bias</mtext></msub><mo>;</mo><msub><mi>v</mi><mtext>shot</mtext></msub><mo>=</mo><msub><mi>v</mi><mtext>light</mtext></msub><mo>−</mo><msub><mi>v</mi><mtext>bias</mtext></msub>
+</math></p>
+<p>Both the resulting signal and shot-noise variance must be positive. When exactly one illuminated level is eligible and produces positive signal and shot variance, gain in electrons per ADU is:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>G</mi><mo>=</mo><mfrac><mi>S</mi><msub><mi>v</mi><mtext>shot</mtext></msub></mfrac>
+</math></p>
+<p>With a series providing at least three valid levels, Apertura robustly fits the photon-transfer relationship with a free intercept, excluding outlying levels using RANSAC. Gain is the inverse slope:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub><mi>v</mi><mtext>shot</mtext></msub><mo>=</mo><mi>a</mi><mi>S</mi><mo>+</mo><mi>b</mi><mo>;</mo><mi>G</mi><mo>=</mo><mfrac><mn>1</mn><mi>a</mi></mfrac>
+</math></p>
+<p>Response samples must lie within the measured usable signal range. Sparse clipped pixels are masked in the illuminated and corresponding bias statistics; levels with more than 0.1% masked clipping are excluded.</p>
+<p>Read noise in electrons per pixel is the square root of the bias-frame variance multiplied by the measured (or existing same-mode) gain:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub><mi>R</mi><mtext>e</mtext></msub><mo>=</mo><mi>G</mi><msqrt><msub><mi>v</mi><mtext>bias</mtext></msub></msqrt>
+</math></p>
+</details>
+<h2 id="dark-current">Dark current</h2>
+<p>Dark current is the accumulation of thermally generated electrons in the detector, even when no light reaches it. It is
+expressed in electrons per pixel per second (e⁻/pixel/s). Dark current contributes additional noise that increases with
+exposure time. It also depends on sensor temperature, which is particularly relevant for uncooled DSLR and mirrorless
+cameras.</p>
+<p>Apertura stores one dark-current characterization per camera and reuses it across ISO settings. You may wish to repeat the
+measurement if your observing temperatures change considerably.</p>
+<h3 id="how-dark-current-is-measured">How dark current is measured</h3>
+<p>Apertura measures dark current from the increase in noise variance with exposure time in repeated dark frames. Gain for
+the ISO at which the dark frames were captured is used to convert the measured variance growth to electrons.</p>
+<h3 id="understanding-the-dark-current-plots">Understanding the dark-current plots</h3>
+<p>The horizontal axis represents exposure time in seconds, and the vertical axis represents temporal variance in ADU². The
+fitted line shows how the detector's noise variance increases with exposure time. For cameras with very low dark
+current, this increase may be difficult to distinguish from measurement scatter. Capturing longer exposures and
+additional frames at each exposure level can help establish the dark current more reliably.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/dark-current-dark.webp#only-dark"><img alt="dark-current-dark.webp" class="on-glb" src="../assets/images/screenshots/add-camera/dark-current-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/dark-current-light.webp#only-light"><img alt="dark-current-light.webp" class="on-glb" src="../assets/images/screenshots/add-camera/dark-current-light.webp#only-light" /></a></p>
+<details class="info">
+<summary>Details: dark current</summary>
+<p>With at least three repeats at each of at least three exposure durations, Apertura robustly fits temporal dark-frame variance against exposure time, in ADU² per second. The effective dark current <code>D</code> in electrons per pixel per second is:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub><mi>v</mi><mtext>dark</mtext></msub><mo>=</mo><mi>a</mi><mi>t</mi><mo>+</mo><mi>b</mi><mo>;</mo><mi>D</mi><mo>=</mo><mi>a</mi><msup><mi>G</mi><mn>2</mn></msup>
+</math></p>
+<p>Only a positive finite slope supported by at least three fitted levels is accepted. The gain used here belongs to the ISO and green mode of the dark frames.</p>
+</details>
+<h2 id="g1-g2-and-combined-green">G1, G2 and Combined green</h2>
+<p>Apertura characterizes the two green channels of the Bayer filter array separately. Although both channels record green
+light, their detector properties may differ. For Combined green, Apertura measures gain, read noise and dark current
+from averaged pairs of G1 and G2 pixels.</p>
+<p>Select the green mode that corresponds to the channel used to prepare your photometric images.</p>
+<h3 id="how-combined-parameters-are-measured">How combined parameters are measured</h3>
+<p>The combined linearity and clipping limits are established using the lower of the corresponding G1 and G2 limits. The
+same principle applies to the RAW white-level estimate. This prevents the better-performing green channel from hiding an
+earlier linearity or clipping boundary in the other channel.</p>
+<details class="info">
+<summary>Details: Combined green</summary>
+<p>For Combined green, the statistics above are calculated directly on the averaged corresponding samples of the two green CFA planes:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub><mi>X</mi><mtext>combined</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mtext>G1</mtext></msub><mo>+</mo><msub><mi>X</mi><mtext>G2</mtext></msub></mrow><mn>2</mn></mfrac>
+</math></p>
+<p>Gain, read noise and dark current are estimated from these combined samples in their own measurement units. The photometric linearity and clipping limits are the lower of the two physical green-channel limits.</p>
+</details>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:aavso-dslr">
+<p>AAVSO, <em>The AAVSO DSLR Observing Manual</em>, Version 1.4 (2016),
+§4.5.2, "Exposure time, saturation, and non-linearity," and Appendix A,
+"Maximum ADU value."
+<a href="https://aavso.org/wp-content/uploads/2026/07/DSLR-English-1.4.pdf">PDF</a>&#160;<a class="footnote-backref" href="#fnref:aavso-dslr" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:emva">
+<p>European Machine Vision Association, <em>EMVA Standard 1288, Release 4.0 Linear</em> (16 June 2021), §6.9, "Linearity." <a href="https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf" rel="noopener" target="_blank">PDF</a>&#160;<a class="footnote-backref" href="#fnref:emva" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="./measure-your-camera.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: How to measure your camera">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                How to measure your camera
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../preparing-images.html" class="md-footer__link md-footer__link--next" aria-label="Next: Preparing images">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Preparing images
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.indexes","navigation.top","navigation.path","toc.follow","search.suggest","search.highlight","navigation.footer","navigation.tracking"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../javascripts/apertura-header.js"></script>
+      
+    
+  </body>
+</html>

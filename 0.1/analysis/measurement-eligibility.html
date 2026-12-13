@@ -1,0 +1,1765 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://h1ckstead.github.io/apertura/0.1/analysis/measurement-eligibility.html">
+      
+      
+      
+        <link rel="prev" href="../reporting-observations.html">
+      
+      
+        <link rel="next" href="./reference-selection.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/branding/logo-light.svg">
+      <meta name="generator" content="zensical-0.1.0">
+    
+    
+      
+        <title>Measurement eligibility - Apertura</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.94dd801d.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-clipboard-list%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%228%22%20y%3D%222%22%20rx%3D%221%22%20ry%3D%221%22/%3E%3Cpath%20d%3D%22M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2M12%2011h4M12%2016h4M8%2011h.01M8%2016h.01%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-bug%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020v-9M14%207a4%204%200%200%201%204%204v3a6%206%200%200%201-12%200v-3a4%204%200%200%201%204-4zM14.12%203.88%2016%202%22/%3E%3Cpath%20d%3D%22M21%2021a4%204%200%200%200-3.81-4M21%205a4%204%200%200%201-3.55%203.97M22%2013h-4M3%2021a4%204%200%200%201%203.81-4M3%205a4%204%200%200%200%203.55%203.97M6%2013H2M8%202l1.88%201.88M9%207.13V6a3%203%200%201%201%206%200v1.13%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-triangle-alert%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3M12%209v4M12%2017h.01%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-flask-conical%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%202v6a2%202%200%200%200%20.245.96l5.51%2010.08A2%202%200%200%201%2018%2022H6a2%202%200%200%201-1.755-2.96l5.51-10.08A2%202%200%200%200%2010%208V2M6.453%2015h11.094M8.5%202h7%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-x%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22m15%209-6%206M9%209l6%206%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-info%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22M12%2016v-4M12%208h.01%22/%3E%3C/svg%3E');--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-notebook-pen%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M13.4%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2v-7.4M2%206h4M2%2010h4M2%2014h4M2%2018h4%22/%3E%3Cpath%20d%3D%22M21.378%205.626a1%201%200%201%200-3.004-3.004l-5.01%205.012a2%202%200%200%200-.506.854l-.837%202.87a.5.5%200%200%200%20.62.62l2.87-.837a2%202%200%200%200%20.854-.506z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-help%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22M9.09%209a3%203%200%200%201%205.83%201c0%202-3%203-3%203M12%2017h.01%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-quote%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M16%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2zM5%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-check%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22m16%209-5.5%205.5L8%2012%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-lightbulb%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M15%2014c.2-1%20.7-1.7%201.5-2.5%201-.9%201.5-2.2%201.5-3.5A6%206%200%200%200%206%208c0%201%20.2%202.2%201.5%203.5.7.7%201.3%201.5%201.5%202.5M9%2018h6M10%2022h4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-triangle-alert%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3M12%209v4M12%2017h.01%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+        <script src="../javascripts/glightbox.min.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/glightbox.min.css">
+    
+      <link rel="stylesheet" href="../stylesheets/fonts.css">
+    
+      <link rel="stylesheet" href="../stylesheets/apertura.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  
+  <script>
+    // Seed Zensical's palette before the body is rendered. The desktop supplies
+    // the initial theme; normal page navigation uses the saved palette.
+    (() => {
+      const url = new URL(location.href);
+      const theme = url.searchParams.get("theme");
+      if (theme !== "light" && theme !== "dark") return;
+      const dark = theme === "dark";
+      __md_set("__palette", {
+        index: dark ? 1 : 0,
+        color: { media: "none", scheme: dark ? "slate" : "default", primary: "custom", accent: "custom" }
+      });
+      url.searchParams.delete("theme");
+      history.replaceState(history.state, "", url);
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  You are viewing an older version of the Apertura documentation.
+  <a href="../.."><strong>Read the latest documentation.</strong></a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL(".."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="Apertura" class="md-header__button md-logo" aria-label="Apertura" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.7773 13.5 297.2664 70" class="apertura-brand-graphic" aria-hidden="true" focusable="false">
+  <g transform="matrix(0.812500000 0 0 0.812500000 0.890625000 19.640625000)">
+    <g class="apertura-symbol" transform="matrix(0.926829268292683 0 0 0.926829268292683 -2.58536585365854 -4.63414634146341)">
+      <g class="apertura-symbol-geometry">
+        <path d="M72.1432 39.1271A27.8866 27.8866 0 1 0 16.3699 39.1271A27.8866 27.8866 0 1 0 72.1432 39.1271ZM63.8568 39.1271A19.6003 19.9456 0 1 1 24.6562 39.1271A19.6003 19.9456 0 1 1 63.8568 39.1271Z" fill="#E3EDF8" fill-rule="evenodd"/>
+        <path d="M68 39.1271 L68 60 C68 78 78 78.58 81 68 L89.16 39.23 L99.01 50.30" fill="none" stroke="#E3EDF8" stroke-width="8.29" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="44.2565" cy="39.1271" r="5.3403" fill="#E3B665"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(-13.9687500,0)">
+    <g class="apertura-lettering"><path d="M335 535Q405 535 459.5 500.0Q514 465 546.0 404.5Q578 344 578 264Q578 184 546.0 122.5Q514 61 460.0 26.0Q406 -9 338 -9Q300 -9 266.0 3.0Q232 15 206.0 34.5Q180 54 163.5 76.0Q147 98 143 117L170 130V-149Q170 -171 155.5 -185.5Q141 -200 120 -200Q98 -200 84.0 -185.5Q70 -171 70 -149V477Q70 498 84.0 513.0Q98 528 120 528Q141 528 155.5 513.0Q170 498 170 477V408L154 417Q157 436 173.0 456.5Q189 477 213.5 495.0Q238 513 269.5 524.0Q301 535 335 535ZM324 443Q276 443 240.5 419.5Q205 396 185.0 356.0Q165 316 165 264Q165 213 185.0 171.5Q205 130 240.5 106.5Q276 83 324 83Q371 83 406.0 106.5Q441 130 461.5 171.5Q482 213 482 264Q482 315 461.5 355.5Q441 396 406.0 419.5Q371 443 324 443Z" fill="#E3EDF8" transform="translate(89.00000 62.50000) scale(0.065 -0.065)"/>
+  <path d="M315 -10Q232 -10 171.0 24.5Q110 59 76.5 119.5Q43 180 43 258Q43 346 78.5 408.5Q114 471 171.0 504.5Q228 538 292 538Q341 538 385.0 518.5Q429 499 463.5 464.5Q498 430 518.0 383.5Q538 337 539 282Q538 262 523.0 249.0Q508 236 488 236H99L75 321H451L432 303V328Q430 363 409.0 389.5Q388 416 357.0 430.5Q326 445 292 445Q262 445 234.5 435.5Q207 426 185.5 405.0Q164 384 151.5 349.5Q139 315 139 264Q139 209 162.0 168.0Q185 127 224.0 104.5Q263 82 310 82Q347 82 371.0 89.5Q395 97 411.0 108.0Q427 119 439 129Q454 138 469 138Q487 138 499.0 125.5Q511 113 511 96Q511 74 489 56Q462 30 414.5 10.0Q367 -10 315 -10Z" fill="#E3EDF8" transform="translate(127.08437 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(162.63750 62.50000) scale(0.065 -0.065)"/>
+  <path d="M63 520H298Q318 520 331.5 506.5Q345 493 345 473Q345 454 331.5 441.0Q318 428 298 428H63Q43 428 29.5 441.5Q16 455 16 474Q16 494 29.5 507.0Q43 520 63 520ZM168 650Q190 650 204.0 635.5Q218 621 218 599V135Q218 117 224.0 106.0Q230 95 240.5 91.0Q251 87 262 87Q273 87 281.5 91.0Q290 95 302 95Q314 95 324.0 84.0Q334 73 334 54Q334 30 308.0 15.0Q282 0 252 0Q235 0 212.0 3.0Q189 6 167.5 18.0Q146 30 132.0 56.5Q118 83 118 131V599Q118 621 132.5 635.5Q147 650 168 650Z" fill="#E3EDF8" transform="translate(187.53438 62.50000) scale(0.065 -0.065)"/>
+  <path d="M462 526Q483 526 497.5 511.5Q512 497 512 475V212Q512 108 454.0 49.5Q396 -9 290 -9Q185 -9 127.5 49.5Q70 108 70 212V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V212Q170 147 200.5 115.0Q231 83 290 83Q350 83 381.0 115.0Q412 147 412 212V475Q412 497 426.0 511.5Q440 526 462 526Z" fill="#E3EDF8" transform="translate(210.35313 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(245.84375 62.50000) scale(0.065 -0.065)"/>
+  <path d="M501 534Q523 534 537.0 519.5Q551 505 551 483V51Q551 29 537.0 14.5Q523 0 501 0Q480 0 465.5 14.5Q451 29 451 51V123L472 120Q472 102 457.5 80.0Q443 58 418.0 37.5Q393 17 359.0 3.5Q325 -10 286 -10Q217 -10 162.0 25.5Q107 61 75.0 123.0Q43 185 43 264Q43 345 75.0 406.5Q107 468 161.5 503.0Q216 538 283 538Q326 538 362.5 524.0Q399 510 426.0 488.0Q453 466 467.5 441.5Q482 417 482 395L451 392V483Q451 504 465.5 519.0Q480 534 501 534ZM297 82Q344 82 380.0 106.0Q416 130 436.0 171.5Q456 213 456 264Q456 316 436.0 357.0Q416 398 380.0 422.0Q344 446 297 446Q251 446 215.5 422.0Q180 398 159.5 357.0Q139 316 139 264Q139 213 159.5 171.5Q180 130 215.5 106.0Q251 82 297 82Z" fill="#E3EDF8" transform="translate(270.74063 62.50000) scale(0.065 -0.065)"/>
+</g>
+  </g>
+</svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Apertura
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Measurement eligibility
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Apertura" class="md-nav__button md-logo" aria-label="Apertura" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.7773 13.5 297.2664 70" class="apertura-brand-graphic" aria-hidden="true" focusable="false">
+  <g transform="matrix(0.812500000 0 0 0.812500000 0.890625000 19.640625000)">
+    <g class="apertura-symbol" transform="matrix(0.926829268292683 0 0 0.926829268292683 -2.58536585365854 -4.63414634146341)">
+      <g class="apertura-symbol-geometry">
+        <path d="M72.1432 39.1271A27.8866 27.8866 0 1 0 16.3699 39.1271A27.8866 27.8866 0 1 0 72.1432 39.1271ZM63.8568 39.1271A19.6003 19.9456 0 1 1 24.6562 39.1271A19.6003 19.9456 0 1 1 63.8568 39.1271Z" fill="#E3EDF8" fill-rule="evenodd"/>
+        <path d="M68 39.1271 L68 60 C68 78 78 78.58 81 68 L89.16 39.23 L99.01 50.30" fill="none" stroke="#E3EDF8" stroke-width="8.29" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="44.2565" cy="39.1271" r="5.3403" fill="#E3B665"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(-13.9687500,0)">
+    <g class="apertura-lettering"><path d="M335 535Q405 535 459.5 500.0Q514 465 546.0 404.5Q578 344 578 264Q578 184 546.0 122.5Q514 61 460.0 26.0Q406 -9 338 -9Q300 -9 266.0 3.0Q232 15 206.0 34.5Q180 54 163.5 76.0Q147 98 143 117L170 130V-149Q170 -171 155.5 -185.5Q141 -200 120 -200Q98 -200 84.0 -185.5Q70 -171 70 -149V477Q70 498 84.0 513.0Q98 528 120 528Q141 528 155.5 513.0Q170 498 170 477V408L154 417Q157 436 173.0 456.5Q189 477 213.5 495.0Q238 513 269.5 524.0Q301 535 335 535ZM324 443Q276 443 240.5 419.5Q205 396 185.0 356.0Q165 316 165 264Q165 213 185.0 171.5Q205 130 240.5 106.5Q276 83 324 83Q371 83 406.0 106.5Q441 130 461.5 171.5Q482 213 482 264Q482 315 461.5 355.5Q441 396 406.0 419.5Q371 443 324 443Z" fill="#E3EDF8" transform="translate(89.00000 62.50000) scale(0.065 -0.065)"/>
+  <path d="M315 -10Q232 -10 171.0 24.5Q110 59 76.5 119.5Q43 180 43 258Q43 346 78.5 408.5Q114 471 171.0 504.5Q228 538 292 538Q341 538 385.0 518.5Q429 499 463.5 464.5Q498 430 518.0 383.5Q538 337 539 282Q538 262 523.0 249.0Q508 236 488 236H99L75 321H451L432 303V328Q430 363 409.0 389.5Q388 416 357.0 430.5Q326 445 292 445Q262 445 234.5 435.5Q207 426 185.5 405.0Q164 384 151.5 349.5Q139 315 139 264Q139 209 162.0 168.0Q185 127 224.0 104.5Q263 82 310 82Q347 82 371.0 89.5Q395 97 411.0 108.0Q427 119 439 129Q454 138 469 138Q487 138 499.0 125.5Q511 113 511 96Q511 74 489 56Q462 30 414.5 10.0Q367 -10 315 -10Z" fill="#E3EDF8" transform="translate(127.08437 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(162.63750 62.50000) scale(0.065 -0.065)"/>
+  <path d="M63 520H298Q318 520 331.5 506.5Q345 493 345 473Q345 454 331.5 441.0Q318 428 298 428H63Q43 428 29.5 441.5Q16 455 16 474Q16 494 29.5 507.0Q43 520 63 520ZM168 650Q190 650 204.0 635.5Q218 621 218 599V135Q218 117 224.0 106.0Q230 95 240.5 91.0Q251 87 262 87Q273 87 281.5 91.0Q290 95 302 95Q314 95 324.0 84.0Q334 73 334 54Q334 30 308.0 15.0Q282 0 252 0Q235 0 212.0 3.0Q189 6 167.5 18.0Q146 30 132.0 56.5Q118 83 118 131V599Q118 621 132.5 635.5Q147 650 168 650Z" fill="#E3EDF8" transform="translate(187.53438 62.50000) scale(0.065 -0.065)"/>
+  <path d="M462 526Q483 526 497.5 511.5Q512 497 512 475V212Q512 108 454.0 49.5Q396 -9 290 -9Q185 -9 127.5 49.5Q70 108 70 212V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V212Q170 147 200.5 115.0Q231 83 290 83Q350 83 381.0 115.0Q412 147 412 212V475Q412 497 426.0 511.5Q440 526 462 526Z" fill="#E3EDF8" transform="translate(210.35313 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(245.84375 62.50000) scale(0.065 -0.065)"/>
+  <path d="M501 534Q523 534 537.0 519.5Q551 505 551 483V51Q551 29 537.0 14.5Q523 0 501 0Q480 0 465.5 14.5Q451 29 451 51V123L472 120Q472 102 457.5 80.0Q443 58 418.0 37.5Q393 17 359.0 3.5Q325 -10 286 -10Q217 -10 162.0 25.5Q107 61 75.0 123.0Q43 185 43 264Q43 345 75.0 406.5Q107 468 161.5 503.0Q216 538 283 538Q326 538 362.5 524.0Q399 510 426.0 488.0Q453 466 467.5 441.5Q482 417 482 395L451 392V483Q451 504 465.5 519.0Q480 534 501 534ZM297 82Q344 82 380.0 106.0Q416 130 436.0 171.5Q456 213 456 264Q456 316 436.0 357.0Q416 398 380.0 422.0Q344 446 297 446Q251 446 215.5 422.0Q180 398 159.5 357.0Q139 316 139 264Q139 213 159.5 171.5Q180 130 215.5 106.0Q251 82 297 82Z" fill="#E3EDF8" transform="translate(270.74063 62.50000) scale(0.065 -0.065)"/>
+</g>
+  </g>
+</svg>
+
+    </a>
+    Apertura
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../downloading-installing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Download & installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started with Apertura
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managing-targets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Managing photometry targets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Camera setup
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Camera setup
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../add-camera/camera-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adding a camera
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../add-camera/measure-your-camera.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to measure your camera
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../add-camera/understanding-camera-parameters.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Understanding camera parameters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preparing-images.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Preparing images
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measuring-stars-with-astroimagej.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Measuring stars with AstroImageJ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Analysis
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Analysis
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./analyzing-an-observation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Analyzing an observation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./understanding-the-result.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Understanding the result
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managing-observations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Managing observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reporting-observations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reporting observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Technical notes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Technical notes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Measurement eligibility
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="measurement-eligibility.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Measurement eligibility
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#checking-the-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Checking the measurements
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking the measurements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#signal-to-noise-ratio-calculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Signal-to-noise ratio calculation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identifying-the-reference-stars" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Identifying the reference stars
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Identifying the reference stars">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#automatic-coordinate-matching-and-field-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Automatic coordinate matching and field correction
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Automatic coordinate matching and field correction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#angular-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Angular separation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#field-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Field correction
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-for-contamination-from-nearby-stars" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Checking for contamination from nearby stars
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking for contamination from nearby stars">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#correcting-known-blends" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Correcting known blends
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Correcting known blends">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estimating-contaminant-flux-from-colour" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Estimating contaminant flux from colour
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subtracting-contaminant-light" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Subtracting contaminant light
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estimating-correction-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Estimating correction uncertainty
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-correction-can-be-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When the correction can be used
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./reference-selection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference star selection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./differential-photometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Differential photometry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./uncertainty.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Magnitude uncertainty
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./scientific-interpretation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Photometry interpretation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#checking-the-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Checking the measurements
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking the measurements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#signal-to-noise-ratio-calculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Signal-to-noise ratio calculation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identifying-the-reference-stars" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Identifying the reference stars
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Identifying the reference stars">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#automatic-coordinate-matching-and-field-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Automatic coordinate matching and field correction
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Automatic coordinate matching and field correction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#angular-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Angular separation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#field-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Field correction
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-for-contamination-from-nearby-stars" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Checking for contamination from nearby stars
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking for contamination from nearby stars">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#correcting-known-blends" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Correcting known blends
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Correcting known blends">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estimating-contaminant-flux-from-colour" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Estimating contaminant flux from colour
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subtracting-contaminant-light" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Subtracting contaminant light
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estimating-correction-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Estimating correction uncertainty
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-correction-can-be-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When the correction can be used
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../index.html" class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="measurement-eligibility.html" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Technical notes
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="measurement-eligibility">Measurement eligibility</h1>
+<p>Before Apertura can calculate a target's magnitude, it needs to establish which imported measurements and reference
+stars can be trusted. It checks the detector measurements, identifies the stars behind the imported aperture labels, and
+looks for light from neighbouring stars that could distort the results. These steps take place before comparison and
+check stars are selected.</p>
+<p>For the imported measurements, practical review steps and blend-detection limitations, see <a href="analyzing-an-observation.html">Analyzing an observation</a>.</p>
+<h2 id="checking-the-measurements">Checking the measurements</h2>
+<p>Instrumental magnitude expresses the measured stellar flux on a logarithmic scale:<sup id="fnref:aavso-magnitude"><a class="footnote-ref" href="#fn:aavso-magnitude">1</a></sup></p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub><mi>m</mi><mi>inst</mi></msub><mo>=</mo><mo>−</mo><mn>2.5</mn><msub><mi>log</mi><mn>10</mn></msub><mo>(</mo><mi>F</mi><mo>)</mo>
+</math>
+
+<p>Here, <code>F</code> is the measured net stellar flux in ADU. The logarithm requires a finite, positive value. Apertura uses the same instrumental scale for stars measured in a given frame; the zero-point calculation later establishes the magnitude scale from catalogue stars.</p>
+<p>Even a positive flux is not necessarily reliable. If the detector response is no longer linear, a change in recorded
+signal no longer represents the corresponding change in the amount of light. Apertura compares the measured peak
+with the linearity boundary in the selected camera profile and records clipping separately. The camera profile also
+provides the detector parameters used to estimate the signal-to-noise ratio (SNR).</p>
+<h3 id="signal-to-noise-ratio-calculation">Signal-to-noise ratio calculation</h3>
+<p>The uncertainty of a flux measurement depends on the number of photons collected, the background and the noise
+introduced by the detector. Estimating SNR allows Apertura to screen reference measurements and assess the target
+signal on the same physical basis.</p>
+<p>Let <code>F</code> be the net source flux in ADU and <code>G</code> the detector gain in electrons per ADU for the selected ISO and green mode. The source signal is <code>S = GF</code> electrons. Let <code>B</code> be the mean sky level per pixel converted from ADU to electrons, <code>D = dt</code> the dark current accumulated per pixel during an exposure of duration <code>t</code>, and <code>Rₑ</code> the read noise in electrons per pixel. Here <code>d</code> is the dark current in electrons per pixel per second.</p>
+<p>Apertura calculates:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>SNR</mi><mo>=</mo><mfrac><mi>S</mi><msqrt><mrow><msub><mi>S</mi><mtext>noise</mtext></msub><mo>+</mo><msub><mi>n</mi><mtext>ap</mtext></msub><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>n</mi><mtext>ap</mtext></msub><msub><mi>n</mi><mtext>sky</mtext></msub></mfrac><mo>)</mo></mrow><mrow><mo>(</mo><mi>B</mi><mo>+</mo><mi>D</mi><mo>+</mo><msup><msub><mi>R</mi><mtext>e</mtext></msub><mn>2</mn></msup><mo>)</mo></mrow></mrow></msqrt></mfrac>
+</math>
+
+<p>Here, <code>nₐₚ</code> is the number of source-aperture pixels and <code>nₛₖᵧ</code> the number of sky-annulus pixels. The factor (1 + nₐₚ/nₛₖᵧ) accounts for noise introduced when estimating the background from the sky annulus.</p>
+<p>Normally <code>S_noise = S</code>. When a target blend correction is applied, <code>S</code> uses the corrected flux, while <code>S_noise</code> uses the original measured flux: photons from the contaminant still contributed shot noise.</p>
+<p>SNR requires a positive source signal, a positive sky-pixel count and positive calculated variance. The minimum reference-star SNR is 20 by default. A lower target SNR is assessed during <a href="scientific-interpretation.html#review-criteria">interpretation</a>.
+The conversion from SNR to magnitude uncertainty is described in <a href="uncertainty.html">Magnitude uncertainty</a>.</p>
+<h2 id="identifying-the-reference-stars">Identifying the reference stars</h2>
+<p>Imported aperture labels identify measurements within a file, not necessarily the same astronomical star across
+different observing sessions. For example, <code>C7</code> tells Apertura which aperture was measured, but does not establish the
+identity of the star inside it.</p>
+<p>Apertura compares each reference aperture's measured sky position with saved reference star catalogue coordinates to
+assign a persistent star identifier (the AUID for stars from an AAVSO chart). It checks for ambiguous matches and
+prevents two retained apertures from being assigned to the same catalogue star.</p>
+<p>The automatic matching limit is <strong>30 arcseconds</strong>. When the field contains enough reliable positional information,
+Apertura can also compensate for a systematic shift or affine distortion between the measured coordinates and the
+catalogue positions.</p>
+<h3 id="automatic-coordinate-matching-and-field-correction">Automatic coordinate matching and field correction</h3>
+<h4 id="angular-separation">Angular separation</h4>
+<p>The position of an imported aperture is the median right ascension and median declination across the measurement table, accounting for the wrap at 0h in right ascension. Apertura compares this position with each saved catalogue position using the haversine form of the great-circle separation. With all angles expressed in radians:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>h</mi><mo>=</mo><msup><mrow><mi>sin</mi><mrow><mo>(</mo><mfrac><mrow><mi>Δ</mi><mi>δ</mi></mrow><mn>2</mn></mfrac><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>+</mo><mrow><mi>cos</mi><mrow><mo>(</mo><msub><mi>δ</mi><mn>1</mn></msub><mo>)</mo></mrow></mrow><mrow><mi>cos</mi><mrow><mo>(</mo><msub><mi>δ</mi><mn>2</mn></msub><mo>)</mo></mrow></mrow><msup><mrow><mi>sin</mi><mrow><mo>(</mo><mfrac><mrow><mi>Δ</mi><mi>α</mi></mrow><mn>2</mn></mfrac><mo>)</mo></mrow></mrow><mn>2</mn></msup>
+</math>
+
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>θ</mi><mo>=</mo><mn>2</mn><mrow><mi>arcsin</mi><mrow><mo>(</mo><msqrt><mi>h</mi></msqrt><mo>)</mo></mrow></mrow>
+</math>
+
+<p>Here Δα and Δδ are the differences in right ascension and declination. The separation θ is converted to arcseconds for matching. By default the nearest catalogue star must be within 30 arcseconds, and its separation must be at least 3 arcseconds smaller than that of the next-nearest candidate.</p>
+<h4 id="field-correction">Field correction</h4>
+<p>A small systematic positional error can affect several stars in the same field. When some reference apertures
+cannot be matched securely, Apertura looks for at least five distinct secure matches to act as anchors. It projects
+the measured and catalogue positions onto a common gnomonic (TAN) tangent plane, where positions can be treated
+as two-dimensional coordinates in arcseconds. It then fits an affine transformation to account for a shift and
+linear distortion of the field:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>q</mi><mo>=</mo><mi>A</mi><mi>p</mi><mo>+</mo><mi>b</mi>
+</math>
+
+<p>Here <code>p</code> and <code>q</code> are the two-component measured and corrected tangent-plane positions, <code>A</code> is a 2 × 2 matrix and <code>b</code> is a two-component translation. Apertura uses random sample consensus (RANSAC), which looks for a transformation supported by the majority of
+anchors rather than allowing a discrepant anchor to determine the fit. The residual is the Euclidean distance
+between the predicted and catalogue positions. A strict majority of at least five anchors must agree within 5 arcseconds, including after the final least-squares fit.</p>
+<p>The anchors must also be distributed across the field so that the transformation is constrained in both dimensions: the smaller principal spatial spread must be at least 10 arcseconds and at least 10% of the larger spread. This requirement applies to both the measured and catalogue anchor sets, before fitting and among the final inliers.</p>
+<p>The correction is applied only to unresolved apertures. Their corrected coordinates are converted back to sky positions and checked using the same angular matching criteria. Secure original matches retain their identities.</p>
+<h2 id="checking-for-contamination-from-nearby-stars">Checking for contamination from nearby stars</h2>
+<p>Apertura uses the saved reference-field information to identify known blends and examine other stars that might
+contaminate the target or reference apertures. It considers their catalogue positions, relative brightness, and
+estimated aperture geometry. References already marked as contaminated are excluded from comparison and check-star
+selection.</p>
+<h3 id="correcting-known-blends">Correcting known blends</h3>
+<p>If an approved contaminant contributes light to the target aperture, Apertura can estimate that contribution and
+subtract it before the comparison ensemble is selected. This is a correction to the measured target flux, not a
+transformation of the final TG magnitude into Johnson V.</p>
+<h4 id="estimating-contaminant-flux-from-colour">Estimating contaminant flux from colour</h4>
+<p>Apertura needs to estimate how bright a contaminating star would appear through the camera's green channel, using its catalogue Johnson V magnitude and B−V colour index. The camera's green-channel response differs from Johnson V, and the difference depends partly on stellar colour.<sup id="fnref:aavso-colour"><a class="footnote-ref" href="#fn:aavso-colour">2</a></sup> Apertura therefore fits a colour-dependent relationship from measured reference stars.</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub><mi>V</mi><mi>j</mi></msub><mo>−</mo>
+  <msub><mi>g</mi><mrow><mi>j</mi><mo>,</mo><mi>t</mi></mrow></msub>
+  <mo>=</mo><msub><mi>Z</mi><mi>t</mi></msub><mo>+</mo>
+  <mi>C</mi><msub><mrow><mo>(</mo><mi>B</mi><mo>−</mo><mi>V</mi><mo>)</mo></mrow><mi>j</mi></msub>
+</math>
+
+<p>In this relationship:</p>
+<ul>
+<li><code>Vⱼ</code> is reference star <code>j</code>'s catalogue Johnson V magnitude.</li>
+<li><code>gⱼ,ₜ</code> is its instrumental green magnitude in frame <code>t</code>, calculated as <code>−2.5 log₁₀(Fⱼ,ₜ)</code>.</li>
+<li><code>Zₜ</code> is the fitted zero point for that frame.</li>
+<li><code>C</code> is the colour coefficient, shared across the observation.</li>
+<li><code>(B−V)ⱼ</code> is the reference star's catalogue colour index.</li>
+</ul>
+<p>Apertura uses a pool of measured reference stars available at this stage, <strong>before the final comparison ensemble has been chosen</strong>. It fits the relationship iteratively, limiting the influence of large residuals. For the fit to be accepted, it needs at least <strong>5 measured references</strong> with known B−V, a colour-index range of at least <strong>0.50 mag</strong>, and a final residual RMS of <strong>0.10 mag or less</strong>. These are Apertura's fit-quality requirements, rather than universal limits for a photometric colour fit.</p>
+<p>Once the model is fitted, the predicted flux of approved contaminant <code>k</code> in frame <code>t</code> is:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msubsup><mi>F</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow><mtext>pred</mtext></msubsup>
+  <mo>=</mo>
+  <msup><mn>10</mn><mrow>
+    <mo>−</mo><mn>0.4</mn><mo>[</mo><msub><mi>V</mi><mi>k</mi></msub>
+    <mo>−</mo><msub><mi>Z</mi><mi>t</mi></msub><mo>−</mo>
+    <mi>C</mi><msub><mrow><mo>(</mo><mi>B</mi><mo>−</mo><mi>V</mi><mo>)</mo></mrow><mi>k</mi></msub>
+    <mo>]</mo>
+  </mrow></msup>
+</math>
+
+<h4 id="subtracting-contaminant-light">Subtracting contaminant light</h4>
+<p>Apertura subtracts the predicted contaminant contributions from the original target flux in each frame:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub><mi>F</mi><mrow><mtext>target, corrected, </mtext><mi>t</mi></mrow></msub>
+  <mo>=</mo><msub><mi>F</mi><mrow><mtext>target, raw, </mtext><mi>t</mi></mrow></msub>
+  <mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder>
+  <msubsup><mi>F</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow><mtext>pred</mtext></msubsup>
+</math>
+
+<p>The corresponding change in instrumental magnitude is:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>Δ</mi><msub><mi>m</mi><mi>t</mi></msub><mo>=</mo><mo>−</mo><mn>2.5</mn>
+  <msub><mi>log</mi><mn>10</mn></msub><mo>(</mo><mfrac>
+    <msub><mi>F</mi><mrow><mtext>target, corrected, </mtext><mi>t</mi></mrow></msub>
+    <msub><mi>F</mi><mrow><mtext>target, raw, </mtext><mi>t</mi></mrow></msub>
+  </mfrac><mo>)</mo>
+</math>
+
+<p>Removing light that came from nearby stars makes the corrected target flux smaller. Since smaller flux corresponds to larger magnitude, the magnitude correction is positive: the corrected measurement indicates a fainter target.</p>
+<h4 id="estimating-correction-uncertainty">Estimating correction uncertainty</h4>
+<p>Apertura estimates the uncertainty of each predicted contaminant flux using the fitted colour model's covariance and the available catalogue magnitude and colour uncertainties. It combines the individual flux uncertainties in quadrature and converts the result into magnitude units:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub><mi>σ</mi><mrow><mtext>blend, </mtext><mi>t</mi></mrow></msub><mo>=</mo>
+  <mfrac><mn>2.5</mn><mrow><mi>ln</mi><mo>(</mo><mn>10</mn><mo>)</mo></mrow></mfrac>
+  <mfrac><msqrt><munder><mo>∑</mo><mi>k</mi></munder>
+  <msubsup><mi>σ</mi><mrow><mi>F</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>t</mi></mrow><mn>2</mn></msubsup>
+  </msqrt><msub><mi>F</mi><mrow><mtext>target, corrected, </mtext><mi>t</mi></mrow></msub></mfrac>
+</math>
+
+<p>This is an approximation: correlations between the predicted flux errors of different contaminants are not propagated separately. The estimated blend-correction uncertainty is a separate systematic contribution and does not become part of the
+measurement uncertainty (MERR).</p>
+<h4 id="when-the-correction-can-be-used">When the correction can be used</h4>
+<p>Every approved contaminant must have catalogue V and B−V information, the reference-star colour fit must pass its quality checks, and the corrected target flux must remain finite and positive in every corrected frame. If these requirements are not met, Apertura cannot apply the correction and stops before photometry.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:aavso-magnitude">
+<p>AAVSO, <em>Guide to CCD/CMOS Photometry with Monochrome Cameras</em>,
+Version 1.0 (July 2022), §5.6, "Measure the magnitude," p. 77.
+<a href="https://aavso.org/wp-content/uploads/2026/07/CCD-CMOS-English.pdf" rel="noopener" target="_blank">PDF</a>&#160;<a class="footnote-backref" href="#fnref:aavso-magnitude" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:aavso-colour">
+<p>AAVSO, <em>The AAVSO DSLR Observing Manual</em>, Version 1.4 (2016),
+§§6.4–6.5, "Spectral response of DSLR color channels" and "Traditional extinction correction and transformation."
+<a href="https://aavso.org/wp-content/uploads/2026/07/DSLR-English-1.4.pdf" rel="noopener" target="_blank">PDF</a>&#160;<a class="footnote-backref" href="#fnref:aavso-colour" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../reporting-observations.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Reporting observations">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Reporting observations
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="./reference-selection.html" class="md-footer__link md-footer__link--next" aria-label="Next: Reference star selection">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Reference star selection
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.indexes","navigation.top","navigation.path","toc.follow","search.suggest","search.highlight","navigation.footer","navigation.tracking"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../javascripts/apertura-header.js"></script>
+      
+    
+  </body>
+</html>

@@ -10,7 +10,7 @@
       <sparkle:shortVersionString>0.1.0rc1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>12.3</sparkle:minimumSystemVersion>
       <description>Apertura 0.1.0rc1 for macOS.</description>
-      <enclosure url="https://github.com/h1ckstead/apertura/releases/download/v0.1rc1/Apertura-0.1.0rc1.zip" length="197762506" type="application/octet-stream" sparkle:edSignature="pYe13u/20YTZ/VYmZLVrCc9VMR3rRot9gnGoV9A5NghUQfzXbvuldIfK0dO2s8EGdCU8HMPMJ5PLOshnyZWhBw==" />
+      <enclosure url="https://github.com/h1ckstead/apertura/releases/download/v0.1.0rc1/Apertura-0.1.0rc1.zip" length="197762506" type="application/octet-stream" sparkle:edSignature="pYe13u/20YTZ/VYmZLVrCc9VMR3rRot9gnGoV9A5NghUQfzXbvuldIfK0dO2s8EGdCU8HMPMJ5PLOshnyZWhBw==" />
     </item>
   </channel>
 </rss>

@@ -10,7 +10,7 @@
       <sparkle:shortVersionString>0.1.0rc1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>10.0.19045</sparkle:minimumSystemVersion>
       <description>Apertura 0.1.0rc1 for Windows x64.</description>
-      <enclosure url="https://github.com/h1ckstead/apertura/releases/download/v0.1rc1/Apertura-0.1.0rc1-Installer.exe" length="99547202" type="application/octet-stream" sparkle:os="windows-x64" sparkle:edSignature="AO6s0xSfsMGqR0cuHnTSOwcSIcsamBbtftuPT/D5uZRqY0LGnD8NdwPRYu/5z1+KW53ApcarAHD9aOZ+GAopCA==" />
+      <enclosure url="https://github.com/h1ckstead/apertura/releases/download/v0.1.0rc1/Apertura-0.1.0rc1-Installer.exe" length="99547202" type="application/octet-stream" sparkle:os="windows-x64" sparkle:edSignature="AO6s0xSfsMGqR0cuHnTSOwcSIcsamBbtftuPT/D5uZRqY0LGnD8NdwPRYu/5z1+KW53ApcarAHD9aOZ+GAopCA==" />
     </item>
   </channel>
 </rss>

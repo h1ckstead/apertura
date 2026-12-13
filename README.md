@@ -4,6 +4,8 @@
 
 Apertura is a desktop application for astronomical photometry, designed to make scientific measurements more accessible to amateur astronomers, students and educators. The project began as a personal effort to address the fragmented workflows and technical complexity of DSLR photometry by bringing camera characterization, photometric analysis, quality assessment and scientific reporting into a single application.
 
+[Website and user documentation](https://h1ckstead.github.io/apertura/)
+
 ## Download
 
 **Current version: 0.1.0 RC1**

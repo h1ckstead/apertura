@@ -125,6 +125,51 @@
     <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
+  
+
+
+  <script>
+  (() => {
+    // Count only public website visits, never local previews or desktop documentation.
+    if (location.origin !== "https://h1ckstead.github.io" ||
+        !location.pathname.startsWith("/apertura/") ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1" ||
+        navigator.globalPrivacyControl === true) return;
+
+    function start() {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://gc.zgo.at/count.js";
+      script.dataset.goatcounter = "https://apertura.goatcounter.com/count";
+      script.dataset.goatcounterSettings = '{"no_onload":true,"no_events":true}';
+
+      script.addEventListener("load", () => {
+        let previousPath;
+        function countPage() {
+          const path = location.pathname;
+          // Ignore repeated document events, query strings and fragment changes.
+          if (path === previousPath) return;
+          previousPath = path;
+          window.goatcounter.count({ path, title: document.title });
+        }
+
+        // Zensical's instant navigation replaces documents without a full reload.
+        if (window.document$?.subscribe) window.document$.subscribe(countPage);
+        countPage();
+      }, { once: true });
+      document.head.appendChild(script);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+      start();
+    }
+  })();
+</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
 
     
     
@@ -1275,6 +1320,9 @@ choice. This includes camera profiles, photometric targets, reference charts, ob
 You can inspect, copy and back up these files independently of Apertura. An internet connection is used for
 functionality such as retrieving astronomical catalogue information and checking for application updates.
 You can copy or synchronize your working directory between computers.</p>
+<p>The public documentation website uses <a href="https://www.goatcounter.com/privacy">GoatCounter</a> for cookie-free aggregate
+visitor and pageview statistics. It respects Do Not Track and Global Privacy Control browser preferences. This applies
+only to the website, not to the desktop application or its built-in documentation.</p>
 <h2 id="where-to-start">Where to start</h2>
 <p>If you haven't installed Apertura yet, see <a href="downloading-installing.html">Download &amp; installation</a>. If you are opening
 Apertura
@@ -1303,6 +1351,8 @@ report saved using <strong>Help → Save Support Report…</strong>.</p>
 
 
 
+
+  
 
 
 

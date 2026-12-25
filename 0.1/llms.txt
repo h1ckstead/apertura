@@ -1,0 +1,30 @@
+# Apertura
+
+> Free astronomical photometry software for Windows and macOS. Characterize DSLR and mirrorless cameras, analyze variable star measurements and prepare AAVSO reports.
+
+## Getting started
+
+- [Home](<https://h1ckstead.github.io/apertura/latest/index.md>)
+- [Download &amp; installation](<https://h1ckstead.github.io/apertura/latest/downloading-installing.md>)
+- [Getting started with Apertura](<https://h1ckstead.github.io/apertura/latest/getting-started.md>)
+
+## Guides
+
+- [Managing photometry targets](<https://h1ckstead.github.io/apertura/latest/managing-targets.md>)
+- [Adding a camera](<https://h1ckstead.github.io/apertura/latest/add-camera/camera-setup.md>)
+- [How to measure your camera](<https://h1ckstead.github.io/apertura/latest/add-camera/measure-your-camera.md>)
+- [Understanding camera parameters](<https://h1ckstead.github.io/apertura/latest/add-camera/understanding-camera-parameters.md>)
+- [Preparing images](<https://h1ckstead.github.io/apertura/latest/preparing-images.md>)
+- [Measuring stars with AstroImageJ](<https://h1ckstead.github.io/apertura/latest/measuring-stars-with-astroimagej.md>)
+- [Analyzing an observation](<https://h1ckstead.github.io/apertura/latest/analysis/analyzing-an-observation.md>)
+- [Understanding the result](<https://h1ckstead.github.io/apertura/latest/analysis/understanding-the-result.md>)
+- [Managing observations](<https://h1ckstead.github.io/apertura/latest/managing-observations.md>)
+- [Reporting observations](<https://h1ckstead.github.io/apertura/latest/reporting-observations.md>)
+
+## Technical notes
+
+- [Measurement eligibility](<https://h1ckstead.github.io/apertura/latest/analysis/measurement-eligibility.md>)
+- [Reference star selection](<https://h1ckstead.github.io/apertura/latest/analysis/reference-selection.md>)
+- [Differential photometry](<https://h1ckstead.github.io/apertura/latest/analysis/differential-photometry.md>)
+- [Magnitude uncertainty](<https://h1ckstead.github.io/apertura/latest/analysis/uncertainty.md>)
+- [Photometry interpretation](<https://h1ckstead.github.io/apertura/latest/analysis/scientific-interpretation.md>)

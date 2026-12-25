@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="724" viewBox="0 0 1000 724" role="img" aria-labelledby="title desc">
+  <title id="title">Camera response</title>
+  <desc id="desc">A camera linearity example showing RAW ADU increasing proportionally with exposure duration before gradually departing from the fitted linear response and reaching the clipping level. The last safe exposure sample is at 0.75 seconds and the first unsafe sample at 0.90 seconds. The measured response eventually clips at approximately 15,440 RAW ADU; unsafe samples need not be clipped.</desc>
+  <defs>
+    <linearGradient id="outerBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffefc" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f0f1ef" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="unsafeFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8e3d38" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#8e3d38" stop-opacity="0.06"/>
+    </linearGradient>
+    <clipPath id="plotClip"><rect x="142" y="246" width="788" height="370"/></clipPath>
+    <style>
+      text { font-family: Geist, 'Segoe UI', Arial, sans-serif; }
+      .title { fill: #29323a; font-size: 23px; font-weight: 700; }
+      .subtitle { fill: #626b72; font-size: 14px; }
+      .legend { fill: #414c54; font-size: 13px; }
+      .tick { fill: #626b72; font-size: 13px; }
+      .axis { fill: #626b72; font-size: 15px; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="998" height="722" rx="16" fill="url(#outerBg)" stroke="#ddd6ca" stroke-width="2"/>
+  <text x="36" y="43" class="title">Camera response</text>
+  <text x="36" y="69" class="subtitle">Measured sensor signal, departure from linearity, and clipping</text>
+
+  <!-- Legend: the original seven distinctions, reflowed above the chart -->
+  <rect x="36" y="91" width="928" height="101" rx="10" fill="#fffefc" stroke="#ddd6ca" stroke-width="1.2"/>
+  <g class="legend">
+    <!-- top row -->
+    <circle cx="61" cy="122" r="5.5" fill="#226b82" stroke="none"/>
+    <text x="78" y="127">Linear response</text>
+    <rect x="271" y="116.5" width="11" height="11" fill="#226b82" stroke="none"/>
+    <text x="294" y="127">Non-linear response</text>
+    <line x1="510" y1="122" x2="541" y2="122" stroke="#164f63" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="550" y="127">Linear fit</text>
+    <line x1="713" y1="122" x2="744" y2="122" stroke="#ab514a" stroke-width="2.5"/>
+    <text x="754" y="127">Clipping level</text>
+    <!-- second row -->
+    <line x1="60" y1="162" x2="91" y2="162" stroke="#976319" stroke-width="2.5" stroke-dasharray="9 4 2 4"/>
+    <text x="101" y="167">Last safe sample</text>
+    <line x1="316" y1="162" x2="347" y2="162" stroke="#8e3d38" stroke-width="2.5" stroke-dasharray="2 5"/>
+    <text x="357" y="167">First unsafe sample</text>
+    <rect x="640" y="153" width="32" height="18" rx="3" fill="#8e3d38" fill-opacity="0.18" stroke="#8e3d38" stroke-opacity="0.6"/>
+    <text x="683" y="167">Unsafe exposures</text>
+  </g>
+
+  <!-- Chart panel -->
+  <rect x="36" y="208" width="928" height="474" rx="10" fill="#fffefc" stroke="#ddd6ca" stroke-width="1.2"/>
+  <g clip-path="url(#plotClip)">
+    <rect x="464.36" y="246" width="465.64" height="370" fill="url(#unsafeFill)"/>
+    <!-- grid -->
+    <g stroke="#c8c1b6" stroke-width="1" stroke-dasharray="3 6">
+      <line x1="142" y1="616.00" x2="930" y2="616.00"/>
+      <line x1="142" y1="542.00" x2="930" y2="542.00"/>
+      <line x1="142" y1="468.00" x2="930" y2="468.00"/>
+      <line x1="142" y1="394.00" x2="930" y2="394.00"/>
+      <line x1="142" y1="320.00" x2="930" y2="320.00"/>
+      <line x1="142" y1="246.00" x2="930" y2="246.00"/>
+      <line x1="321.09" y1="246" x2="321.09" y2="616"/>
+      <line x1="500.18" y1="246" x2="500.18" y2="616"/>
+      <line x1="679.27" y1="246" x2="679.27" y2="616"/>
+      <line x1="858.36" y1="246" x2="858.36" y2="616"/>
+    </g>
+    <!-- Experimental unsafe region begins at the first unsafe sample, not at clipping -->
+    <line x1="410.64" y1="246" x2="410.64" y2="616" stroke="#976319" stroke-width="2.4" stroke-dasharray="10 5 2 5"/>
+    <line x1="464.36" y1="246" x2="464.36" y2="616" stroke="#8e3d38" stroke-width="2.4" stroke-dasharray="2 5"/>
+    <!-- Clipping threshold -->
+    <line x1="142" y1="387.49" x2="930" y2="387.49" stroke="#ab514a" stroke-width="2.5"/>
+    <!-- Dashed extrapolation of the fitted linear response -->
+    <path d="M 
+142.00 616.00 L 661.36 337.02"
+ fill="none" stroke="#164f63" stroke-width="2.1" stroke-dasharray="8 6"/>
+    <!-- Measured signal rises linearly, then bends toward the detector ceiling -->
+    <path d="
+M 142.00 616.00 L 410.64 471.70 
+C 428.55 462.08 448.25 449.80 464.36 444.88 
+C 485.85 435.74 503.76 426.86 518.09 422.52 
+C 539.58 414.72 564.65 405.84 589.73 400.63 
+C 629.13 391.63 664.95 387.49 697.18 387.49 
+C 761.65 387.49 815.38 387.49 930.00 387.49" 
+fill="none" stroke="#226b82" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Open-circle measurements in the linear range -->
+    <g fill="#226b82" stroke="none">
+      <circle cx="177.82" cy="596.76" r="5.4"/>
+      <circle cx="206.47" cy="581.37" r="5.4"/>
+      <circle cx="242.29" cy="562.13" r="5.4"/>
+      <circle cx="285.27" cy="539.04" r="5.4"/>
+      <circle cx="328.25" cy="515.95" r="5.4"/>
+      <circle cx="371.24" cy="492.86" r="5.4"/>
+      <circle cx="410.64" cy="471.70" r="5.4"/>
+    </g>
+    <!-- Open-square measurements from the non-linear/clipping range -->
+    <g fill="#226b82" stroke="none">
+      <rect x="458.96" y="439.48" width="10.8" height="10.8"/>
+      <rect x="512.69" y="417.12" width="10.8" height="10.8"/>
+      <rect x="584.33" y="395.23" width="10.8" height="10.8"/>
+      <rect x="691.78" y="382.09" width="10.8" height="10.8"/>
+      <rect x="852.96" y="382.09" width="10.8" height="10.8"/>
+    </g>
+  </g>
+  <!-- Axes and numeric labels -->
+  <path d="M142 246 V616 H930" fill="none" stroke="#626b72" stroke-width="1.4"/>
+  <g class="tick" text-anchor="end">
+    <text x="128" y="620.00">0</text>
+    <text x="128" y="546.00">5,000</text>
+    <text x="128" y="472.00">10,000</text>
+    <text x="128" y="398.00">15,000</text>
+    <text x="128" y="324.00">20,000</text>
+    <text x="128" y="250.00">25,000</text>
+  </g>
+  <g class="tick" text-anchor="middle">
+    <text x="142.00" y="638">0.0</text>
+    <text x="321.09" y="638">0.5</text>
+    <text x="500.18" y="638">1.0</text>
+    <text x="679.27" y="638">1.5</text>
+    <text x="858.36" y="638">2.0</text>
+  </g>
+  <text x="536" y="667" class="axis" text-anchor="middle">Exposure (s)</text>
+  <text x="73" y="432" class="axis" text-anchor="middle" transform="rotate(-90 73 432)">Signal (RAW ADU)</text>
+</svg>

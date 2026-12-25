@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="452" viewBox="0 0 1000 452" role="img" aria-labelledby="title desc">
+  <title id="title">When formal uncertainty is used</title>
+  <desc id="desc">Illustrative one-exposure measurement. Detector noise for the target contributes 0.012 magnitudes of uncertainty, and the selected comparison ensemble contributes 0.009 magnitudes. These independent noise estimates combine in quadrature to 0.015 magnitudes. With a check-based adjustment factor of one, the formal estimate becomes MERR because a single exposure cannot provide repeated-measurement scatter.</desc>
+
+    <defs>
+    <linearGradient id="outerBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="rgba(21,41,64,0.95)"/>
+      <stop offset="100%" stop-color="rgba(12,28,46,0.98)"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="998" height="450" rx="16" fill="url(#outerBg)" stroke="#263C56" stroke-width="2"/>
+  <g font-family="Geist, Segoe UI, Arial, sans-serif">
+    <text x="36" y="43" fill="#E3EDF8" font-size="23" font-weight="700">When formal uncertainty is used</text>
+    <text x="36" y="70" fill="#93A9C2" font-size="14">One exposure per measurement · uncertainty estimated from detector noise, not repeated scatter</text>
+
+    <!-- Input noise estimates from one exposure -->
+    <rect x="36" y="91" width="444" height="291" rx="10" fill="#0B1B2D" stroke="#263C56" stroke-width="1.2"/>
+    <text x="55" y="120" fill="#E3EDF8" font-size="18" font-weight="700">Noise estimates from one exposure</text>
+    <text x="55" y="145" fill="#93A9C2" font-size="13">Illustrative values, calculated from signal and SNR</text>
+
+    <rect x="55" y="169" width="405" height="82" rx="8" fill="#10243B" stroke="#2B425D" stroke-width="1"/>
+    <circle cx="82" cy="199" r="7" fill="#63BFD6" stroke="#0A1B2B" stroke-width="1"/>
+    <text x="103" y="198" fill="#E3EDF8" font-size="17" font-weight="700">Target</text>
+    <text x="103" y="222" fill="#93A9C2" font-size="13">Target's detector-noise uncertainty</text>
+    <text x="441" y="196" fill="#63BFD6" font-size="20" font-weight="700" text-anchor="end">0.012</text>
+    <text x="441" y="220" fill="#93A9C2" font-size="13" text-anchor="end">mag</text>
+
+    <rect x="55" y="264" width="405" height="82" rx="8" fill="#10243B" stroke="#2B425D" stroke-width="1"/>
+    <circle cx="78" cy="294" r="4" fill="#74C5A8" stroke="#0A1B2B" stroke-width="1"/>
+    <circle cx="87" cy="290" r="4" fill="#74C5A8" stroke="#0A1B2B" stroke-width="1"/>
+    <circle cx="89" cy="301" r="4" fill="#74C5A8" stroke="#0A1B2B" stroke-width="1"/>
+    <text x="103" y="294" fill="#E3EDF8" font-size="17" font-weight="700">Comparison ensemble</text>
+    <text x="103" y="317" fill="#93A9C2" font-size="13">Reference zero-point uncertainty</text>
+    <text x="441" y="291" fill="#74C5A8" font-size="20" font-weight="700" text-anchor="end">0.009</text>
+    <text x="441" y="315" fill="#93A9C2" font-size="13" text-anchor="end">mag</text>
+
+    <!-- Combination and result -->
+    <rect x="498" y="91" width="466" height="291" rx="10" fill="#0B1B2D" stroke="#263C56" stroke-width="1.2"/>
+    <text x="517" y="120" fill="#E3EDF8" font-size="18" font-weight="700">Combine the noise contributions</text>
+    <text x="517" y="145" fill="#93A9C2" font-size="13">Independent uncertainties add in quadrature</text>
+
+    <text x="731" y="198" fill="#E3EDF8" font-family="DejaVu Sans, Segoe UI Symbol, Arial, sans-serif" font-size="23" text-anchor="middle">√(0.012² + 0.009²)</text>
+    <text x="731" y="233" fill="#E3B665" font-size="23" font-weight="700" text-anchor="middle">= 0.015 mag</text>
+
+    <!-- One measurement with an uncertainty interval, not a scatter sample -->
+    <text x="731" y="272" fill="#93A9C2" font-size="13" text-anchor="middle">One measured magnitude with estimated uncertainty</text>
+<!-- Vertical cyan uncertainty bar -->
+    <g stroke="#63BFD6" stroke-width="2.5" stroke-linecap="round">
+      <line x1="731" y1="291" x2="731" y2="327"/>
+      <line x1="721" y1="291" x2="741" y2="291"/>
+      <line x1="721" y1="327" x2="741" y2="327"/>
+    </g>
+    <circle cx="731" cy="309" r="8" fill="#63BFD6" stroke="#0A1B2B" stroke-width="1"/>
+    <text x="731" y="349" text-anchor="middle" font-size="14" fill="#93A9C2">±0.015 mag (example)</text>
+
+    <!-- Outcome, and the bounded qualification of this illustrative case -->
+    <rect x="36" y="399" width="928" height="35" rx="7" fill="#123044" stroke="#28546B" stroke-width="1"/>
+    <text x="500" y="422" font-size="17" fill="#96D6E6" font-weight="700" text-anchor="middle">MERR = adjusted formal uncertainty · 0.015 mag here (adjustment factor 1×)</text>
+  </g>
+</svg>

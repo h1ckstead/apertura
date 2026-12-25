@@ -1,0 +1,492 @@
+/* Apertura documentation: native Zensical classic components with app colours.
+   Typography and the integrated wordmark are the only presentation overrides.
+   Component layout, spacing, borders and scrolling belong to the theme. */
+
+/* Existing documentation typography and wordmark dimensions. */
+:root {
+  --md-text-font: "Geist";
+  --md-code-font: "Geist Mono";
+  --apertura-graphite: #26313C;
+  --apertura-gold: #E5A447;
+  --apertura-navy: #14243B;
+  --apertura-pale: #F4F5F8;
+  --apertura-headings: "Geist", "Inter", "Segoe UI", system-ui, sans-serif;
+  --apertura-body: "Geist", "Inter", "Segoe UI", system-ui, sans-serif;
+  --apertura-mono: "Geist Mono", "Roboto Mono", ui-monospace, Consolas, monospace;
+  --apertura-brand-height: 1.6rem;
+  --apertura-swap-duration: 140ms;
+}
+
+/* Screen styling must not override Zensical's built-in print layout. */
+@media screen {
+/* Colours mirror apertura/desktop/frontend/css/theme-{light,dark}.css. */
+[data-md-color-scheme="default"] {
+  --ap-code-surface: #fbf9f5;
+  --ap-code-text: #29323a;
+  --ap-code-border: #ddd6ca;
+  --ap-inline-code-text: #215f75;
+  --ap-inline-code-bg: #edf3f4;
+  --ap-inline-code-border: #cedde0;
+  --ap-tone-info-background: #eaf3f4;
+  --ap-tone-warning-background: #f8eedc;
+  --ap-tone-warning-text: #73511e;
+  --ap-tone-danger-background: #f9ecea;
+  --ap-tone-danger-text: #8e3d38;
+  --ap-tone-success-background: #eaf4ed;
+  --ap-tone-success-text: #245b4b;
+  --ap-violet: #7961b2;
+
+  --ap-bg: #f6f4f0;
+  --ap-surface: #fffefc;
+  --ap-panel: #f9f7f3;
+  --ap-panel2: #f0ebe2;
+  --ap-line: #ddd6ca;
+  --ap-line-strong: #c8c1b6;
+  --ap-line2: #e9e3d9;
+  --ap-text: #29323a;
+  --ap-text-soft: #414c54;
+  --ap-muted: #626b72;
+  --ap-low: #6b737a;
+  --ap-gold: #ac4d00;
+  --ap-gold-fill: #f3b66f;
+  --ap-on-primary: #49351b;
+  --ap-on-primary-hover: #342716;
+  --ap-primary-border: #ba7436;
+  --ap-gold-hover: #f8ca96;
+  --ap-gold-highlight: #d19156;
+  --ap-gold-active: #eaa15b;
+  --ap-focus-ring: #167c91;
+  --ap-brand-accent: #d86500;
+  --ap-warning-edge: #976319;
+  --ap-cyan: #226b82;
+  --ap-mint: #27715f;
+  --ap-red: #ab514a;
+  --ap-hover-row: #f2f6f6;
+  --ap-selection-bg: #bcd8dc;
+  --ap-selection-text: #29323a;
+  --ap-link-text: #226b82;
+  --ap-cyan-contrast: #164f63;
+  --ap-gradient-card: linear-gradient(150deg, #fffefc, #f0f1ef);
+  --ap-gradient-canvas: radial-gradient(
+    ellipse 1000px 460px at 35% -80px,
+    rgba(129, 155, 165, 0.13),
+    transparent 70%
+  );
+  --ap-gradient-shell-header: linear-gradient(175deg, #fffefc, #e9ecea 82%);
+  --ap-gradient-info: linear-gradient(90deg, #eaf3f4, #fffefc);
+  --ap-gradient-warning: linear-gradient(90deg, #f8eedc, #f9f7f3);
+  --ap-gradient-critical: linear-gradient(90deg, #f9ecea, #f9f7f3);
+  --ap-gradient-success: linear-gradient(90deg, #eaf4ed, #fffefc);
+  --ap-tone-info-text: #225565;
+}
+
+[data-md-color-scheme="slate"] {
+  --ap-code-surface: #081523;
+  --ap-code-text: #b9d2e5;
+  --ap-code-border: #294056;
+  --ap-inline-code-text: #a4dbe8;
+  --ap-inline-code-bg: #14293e;
+  --ap-inline-code-border: #304b62;
+  --ap-tone-info-background: #123044;
+  --ap-tone-warning-background: #332b21;
+  --ap-tone-warning-text: #f1ca84;
+  --ap-tone-danger-background: #3c292c;
+  --ap-tone-danger-text: #f1aea1;
+  --ap-tone-success-background: #193a35;
+  --ap-tone-success-text: #97d7bb;
+  --ap-violet: #b2a0ea;
+
+  --ap-bg: #071321;
+  --ap-surface: #0d1b2d;
+  --ap-panel: #102137;
+  --ap-panel2: #142842;
+  --ap-line: #263c56;
+  --ap-line-strong: #354d67;
+  --ap-line2: #1c3048;
+  --ap-text: #e3edf8;
+  --ap-text-soft: #c6d4e3;
+  --ap-muted: #93a9c2;
+  --ap-low: #68819d;
+  --ap-gold: #e3b665;
+  --ap-gold-fill: #e3b665;
+  --ap-on-primary: #1b2835;
+  --ap-on-primary-hover: #18222f;
+  --ap-primary-border: #f1c983;
+  --ap-gold-hover: #f0c77f;
+  --ap-gold-highlight: #ffe0a0;
+  --ap-gold-active: #dba754;
+  --ap-focus-ring: #94dff0;
+  --ap-brand-accent: var(--ap-gold);
+  --ap-warning-edge: var(--ap-gold);
+  --ap-cyan: #63bfd6;
+  --ap-mint: #74c5a8;
+  --ap-red: #de8e80;
+  --ap-hover-row: #142941;
+  --ap-selection-bg: #254b69;
+  --ap-selection-text: #f4f9ff;
+  --ap-link-text: #88cee0;
+  --ap-cyan-contrast: #c5e6ee;
+  --ap-gradient-card: linear-gradient(150deg, rgba(21, 41, 64, 0.95), rgba(12, 28, 46, 0.98));
+  --ap-gradient-canvas: radial-gradient(
+    ellipse 1000px 460px at 35% -80px,
+    rgba(37, 81, 124, 0.35),
+    transparent 70%
+  );
+  --ap-gradient-shell-header: linear-gradient(175deg, #0e2034, #091727 82%);
+  --ap-gradient-info: linear-gradient(90deg, #17384c, #122239);
+  --ap-gradient-warning: linear-gradient(90deg, #392d26bb, #132135bb);
+  --ap-gradient-critical: linear-gradient(90deg, #352629, #132135bb);
+  --ap-gradient-success: linear-gradient(90deg, #1c3635, #122239);
+  --ap-tone-info-text: #96d6e6;
+}
+
+[data-md-color-scheme] {
+  --md-primary-fg-color: var(--ap-surface);
+  --md-primary-fg-color--light: var(--ap-panel2);
+  --md-primary-fg-color--dark: var(--ap-bg);
+  --md-primary-bg-color: var(--ap-text);
+  --md-primary-bg-color--light: var(--ap-muted);
+  --md-accent-fg-color: var(--ap-cyan);
+  --md-default-bg-color: var(--ap-bg);
+  --md-default-fg-color: var(--ap-text);
+  --md-default-fg-color--light: var(--ap-muted);
+  --md-default-fg-color--lighter: var(--ap-low);
+  --md-default-fg-color--lightest: var(--ap-line2);
+  --md-typeset-color: var(--ap-text-soft);
+  --md-typeset-a-color: var(--ap-link-text);
+  --md-code-bg-color: var(--ap-code-surface);
+  --md-code-fg-color: var(--ap-code-text);
+  --md-typeset-table-color: var(--ap-line);
+  --md-typeset-table-color--light: var(--ap-hover-row);
+  --md-footer-bg-color: var(--ap-surface);
+  --md-footer-bg-color--dark: var(--ap-bg);
+  --md-footer-fg-color: var(--ap-text);
+  --md-footer-fg-color--light: var(--ap-muted);
+  --md-footer-fg-color--lighter: var(--ap-low);
+  --apertura-heading-color: var(--ap-text);
+}
+
+/* Typography: retained independently of native component presentation. */
+body,
+.md-header,
+.md-tabs,
+.md-nav,
+.md-search,
+.md-typeset,
+.md-footer {
+  font-family: var(--apertura-body);
+}
+.md-typeset {
+  /* Material normally sets 0.8rem; at its 20px base, that is 16px. */
+  font-size: .8rem;
+  line-height: 1.72;
+  letter-spacing: 0;
+}
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-header__title {
+  font-family: var(--apertura-headings);
+}
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--apertura-heading-color);
+  font-weight: 670;
+}
+.md-typeset h1 { font-size: 2.05rem; line-height: 1.17; letter-spacing: -.049em; }
+.md-typeset h2 { font-size: 1.43rem; line-height: 1.23; letter-spacing: -.034em; }
+.md-typeset h3 { font-size: 1.04rem; line-height: 1.32; letter-spacing: -.025em; }
+.md-typeset h4 { font-size: .87rem; line-height: 1.38; letter-spacing: -.013em; }
+
+/* Landing-page headline: the existing design-guide hero typography and colours. */
+.md-typeset h1.landing-title {
+  font-size: clamp(34px, 4.5vw, 59px);
+  font-weight: 670;
+  letter-spacing: -.053em;
+  line-height: 1.12;
+  margin: 20px 0 14px;
+}
+.md-typeset .hero-accent {
+  display: block;
+  color: var(--ap-cyan);
+}
+[data-md-color-scheme="slate"] .md-typeset .hero-accent {
+  color: #92b7d3;
+}
+
+/* Group the existing primary buttons with their platform compatibility hints. */
+.md-typeset .download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 16px;
+  margin: 22px 0 12px;
+}
+.md-typeset .download-actions p {
+  margin: 0;
+}
+.md-typeset .download-actions .download-hint {
+  margin-top: 6px;
+  color: var(--ap-muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.md-typeset code,
+.md-typeset pre,
+.md-typeset kbd { font-family: var(--apertura-mono); }
+.md-header__title { letter-spacing: -.02em; }
+
+/* App colour mapping only; existing typography and geometry are unchanged. */
+[data-md-color-scheme] .md-header { background: var(--ap-gradient-shell-header); border-bottom-color: var(--ap-line); }
+[data-md-color-scheme] .md-main { background: var(--ap-gradient-canvas), var(--ap-bg); }
+[data-md-color-scheme] .md-typeset { color: var(--ap-text-soft); }
+[data-md-color-scheme] .md-typeset a { color: var(--ap-link-text); }
+[data-md-color-scheme] .md-typeset a:hover { color: var(--ap-cyan-contrast); }
+
+/* Existing primary action (.ap-btn.primary) mapped to Zensical's button markup.
+   Values match the desktop component and light/dark theme tokens. */
+[data-md-color-scheme] .md-typeset a.md-button.md-button--primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 10px 15px;
+  border: 1px solid var(--ap-primary-border);
+  border-radius: 9px;
+  background: var(--ap-gold-fill);
+  color: var(--ap-on-primary);
+  font-size: 12px;
+  font-weight: 720;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.13s ease;
+}
+[data-md-color-scheme] .md-typeset a.md-button.md-button--primary:hover {
+  background: var(--ap-gold-hover);
+  border-color: var(--ap-gold-highlight);
+  color: var(--ap-on-primary-hover);
+}
+[data-md-color-scheme] .md-typeset a.md-button.md-button--primary:active {
+  background: var(--ap-gold-active);
+  transform: translateY(1px);
+}
+[data-md-color-scheme] .md-typeset a.md-button.md-button--primary:focus-visible {
+  outline: 2px solid var(--ap-focus-ring);
+  outline-offset: 2px;
+}
+[data-md-color-scheme] .md-typeset strong { color: var(--ap-text); }
+[data-md-color-scheme] .md-typeset hr { border-bottom-color: var(--ap-line); }
+[data-md-color-scheme] ::selection { color: var(--ap-selection-text); background: var(--ap-selection-bg); }
+[data-md-color-scheme] .md-sidebar--primary .md-nav__link { color: var(--ap-muted); }
+[data-md-color-scheme] .md-sidebar--secondary .md-nav__link { color: var(--ap-muted); }
+[data-md-color-scheme] .md-sidebar--primary .md-nav__link:hover { color: var(--ap-text); }
+[data-md-color-scheme] .md-sidebar--secondary .md-nav__link:hover { color: var(--ap-text); }
+[data-md-color-scheme] .md-sidebar--primary .md-nav__link--active { color: var(--ap-gold); }
+[data-md-color-scheme] .md-sidebar--primary .md-nav__link--active:hover { color: var(--ap-gold); }
+[data-md-color-scheme] .md-sidebar--secondary .md-nav__link--active { color: var(--ap-gold); }
+[data-md-color-scheme] .md-path__link { color: var(--ap-muted); }
+[data-md-color-scheme] .md-path__current { color: var(--ap-gold); }
+[data-md-color-scheme] .md-typeset table:not([class]) { background: var(--ap-surface); border-color: var(--ap-line); }
+[data-md-color-scheme] .md-typeset table:not([class]) th { color: var(--ap-muted); background: var(--ap-panel2); border-bottom-color: var(--ap-line-strong); }
+[data-md-color-scheme] .md-typeset table:not([class]) td { color: var(--ap-text-soft); border-bottom-color: var(--ap-line2); }
+[data-md-color-scheme] .md-typeset table:not([class]) tbody tr:hover { background: var(--ap-hover-row); }
+[data-md-color-scheme] .md-typeset :not(pre) > code { color: var(--ap-inline-code-text); background: var(--ap-inline-code-bg); border-color: var(--ap-inline-code-border); }
+[data-md-color-scheme] .md-typeset .highlight code { background: var(--ap-code-surface); }
+/* Guide code surface, with an inset edge that does not affect layout. */
+[data-md-color-scheme] .md-typeset pre > code {
+  background: var(--ap-code-surface);
+  color: var(--ap-code-text);
+  box-shadow: inset 0 0 0 1px var(--ap-code-border);
+}
+/* Design-guide callout surfaces retain native title strips and disclosure controls. */
+[data-md-color-scheme] .md-typeset :is(.admonition, details) {
+  --ap-callout-accent: var(--ap-cyan);
+  --ap-callout-surface: var(--ap-tone-info-background);
+  --ap-callout-text: var(--ap-tone-info-text);
+  --ap-callout-gradient: var(--ap-gradient-info);
+  background: var(--ap-callout-gradient);
+  border: 0;
+  border-left: 3px solid var(--ap-callout-accent);
+  border-radius: 0 10px 10px 0;
+  box-shadow: none;
+}
+[data-md-color-scheme] .md-typeset :is(.admonition, details):is(.warning, .caution, .important, .question, .help, .faq) {
+  --ap-callout-accent: var(--ap-warning-edge);
+  --ap-callout-surface: var(--ap-tone-warning-background);
+  --ap-callout-text: var(--ap-tone-warning-text);
+  --ap-callout-gradient: var(--ap-gradient-warning);
+}
+[data-md-color-scheme] .md-typeset :is(.admonition, details):is(.danger, .failure, .fail, .missing, .error, .bug) {
+  --ap-callout-accent: var(--ap-red);
+  --ap-callout-surface: var(--ap-tone-danger-background);
+  --ap-callout-text: var(--ap-tone-danger-text);
+  --ap-callout-gradient: var(--ap-gradient-critical);
+}
+[data-md-color-scheme] .md-typeset :is(.admonition, details):is(.success, .check, .done, .tip, .hint) {
+  --ap-callout-accent: var(--ap-mint);
+  --ap-callout-surface: var(--ap-tone-success-background);
+  --ap-callout-text: var(--ap-tone-success-text);
+  --ap-callout-gradient: var(--ap-gradient-success);
+}
+[data-md-color-scheme] .md-typeset :is(.admonition, details).example {
+  --ap-callout-accent: var(--ap-violet);
+  --ap-callout-surface: color-mix(in srgb, var(--ap-violet) 18%, var(--ap-surface));
+  --ap-callout-text: var(--ap-text);
+  --ap-callout-gradient: linear-gradient(90deg, color-mix(in srgb, var(--ap-violet) 10%, var(--ap-surface)), var(--ap-panel));
+}
+[data-md-color-scheme] .md-typeset :is(.admonition, details):is(.note, .quote, .cite) {
+  --ap-callout-accent: var(--ap-muted);
+  --ap-callout-surface: var(--ap-panel2);
+  --ap-callout-text: var(--ap-text);
+  --ap-callout-gradient: var(--ap-callout-neutral);
+}
+[data-md-color-scheme="default"] { --ap-callout-neutral: #f0eee9; }
+[data-md-color-scheme="slate"] { --ap-callout-neutral: #172638; }
+[data-md-color-scheme] .md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
+  background: var(--ap-callout-surface);
+  color: var(--ap-callout-text);
+}
+[data-md-color-scheme] .md-typeset :is(.admonition, details) > :is(.admonition-title, summary)::before {
+  background-color: var(--ap-callout-accent);
+}
+[data-md-color-scheme] .md-typeset details > summary::after { color: var(--ap-callout-accent); }
+/* The desktop navigation title shares the canvas; mobile keeps its opaque drawer. */
+@media screen and (min-width: 76.25em) {
+  [data-md-color-scheme] .md-sidebar--primary .md-nav--primary > .md-nav__title {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+[data-md-color-scheme] .md-typeset blockquote { color: var(--ap-text-soft); border-left-color: var(--ap-line-strong); }
+[data-md-color-scheme] .md-typeset .grid.cards > ul > li { background: var(--ap-gradient-card); border-color: var(--ap-line); }
+[data-md-color-scheme] .md-footer { border-top-color: var(--ap-line2); }
+/* Wordmark colours, independent of body text. */
+[data-md-color-scheme="default"] { --ap-brand-foreground: #14243b; }
+[data-md-color-scheme="slate"] { --ap-brand-foreground: #e3edf8; }
+[data-md-color-scheme] .apertura-brand-graphic [fill="#E3EDF8"] { fill: var(--ap-brand-foreground); }
+[data-md-color-scheme] .apertura-brand-graphic [stroke="#E3EDF8"] { stroke: var(--ap-brand-foreground); }
+[data-md-color-scheme] .apertura-brand-graphic [fill="#E3B665"] { fill: var(--ap-brand-accent); }
+
+/* ================================================================
+   INTEGRATED WORDMARK TRANSITION — one SVG, NOT SVG + separate site title.
+   The theme renders the wordmark in the initial document.
+   Material's title container remains in its native place. The page title
+   fades in after "pertura" fades out; the symbol is never moved/hidden.
+   ================================================================ */
+.md-header .md-header__button.md-logo {
+  position: relative;
+  box-sizing: border-box;
+}
+.md-header .md-logo > svg.apertura-brand-graphic {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: block;
+  height: var(--apertura-brand-height);
+  width: auto;
+  max-width: none;
+  overflow: visible;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.md-header .apertura-brand-graphic .apertura-symbol { opacity: 1; }
+
+@media screen and (min-width: 52em) {
+  .md-header .md-header__button.md-logo {
+    display: inline-block;
+    width: 2.7rem;
+    min-width: 2.7rem;
+    flex: 0 0 2.7rem;
+    height: 2.4rem;
+    padding: 0;
+    margin-right: .5rem;
+    overflow: visible;
+  }
+  .md-header .apertura-brand-graphic .apertura-lettering {
+    opacity: 1;
+    transition: opacity var(--apertura-swap-duration) ease var(--apertura-swap-duration);
+  }
+  html.apertura-brand-scrolled .md-header .apertura-brand-graphic .apertura-lettering {
+    opacity: 0;
+    transition-delay: 0ms;
+  }
+  /* Material renders a separate site title (Apertura) and a document topic.
+     Hide ONLY the site-title topic. Do not hide the document topic. */
+  .md-header__title .md-header__topic:not([data-md-component="header-topic"]) {
+    display: none !important;
+  }
+  /* The container itself is hidden until the lettering disappears. */
+  .md-header__title {
+    position: relative;
+    opacity: 0 !important;
+    transition: opacity var(--apertura-swap-duration) ease 0ms;
+  }
+  html.apertura-brand-scrolled .md-header__title {
+    opacity: 1 !important;
+    transition-delay: var(--apertura-swap-duration);
+  }
+  /* Override Material's own sliding/visibility state of the header topic,
+     without replacing its content or disrupting search/navigation. */
+  .md-header__title .md-header__topic[data-md-component="header-topic"] {
+    display: flex;
+    position: relative;
+    top: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  html:not(.apertura-brand-scrolled) .md-header__button.md-logo::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--apertura-brand-height) * 307 / 79);
+    height: 100%;
+  }
+}
+@media screen and (max-width: 51.999em) {
+  /* Keep Material's mobile title behaviour and show just the logo-symbol. */
+  .md-header__button.md-logo { overflow: visible; }
+  .md-header .apertura-brand-graphic .apertura-lettering { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-header .apertura-brand-graphic .apertura-lettering,
+  .md-header__title { transition: none; }
+}
+
+@media print {
+  @page { margin: 10mm; }
+  .md-main__inner { margin-top: 0; }
+  .md-content__inner { margin: 0 !important; padding: 0; }
+  [data-md-color-scheme] {
+    color-scheme: light;
+    --md-default-bg-color: #fff;
+    --md-default-fg-color: #000;
+    --md-typeset-color: #000;
+    --md-typeset-a-color: #000;
+  }
+  .md-typeset { line-height: 1.4; }
+  .md-typeset .footnote-backref { font-size: inherit; }
+  .md-typeset .footnote-backref::before { display: none; }
+  .md-typeset img {
+    max-width: min(100%, 140mm);
+    max-height: 100mm;
+    width: auto;
+    height: auto;
+  }
+  .md-typeset img[src$="#only-light"],
+  .md-typeset img[src$="#only-dark"] { display: inline !important; }
+  .md-typeset :is(p, figure):has(img[src$="#only-light"]) img[src$="#only-dark"] {
+    display: none !important;
+  }
+  .md-typeset, .md-typeset :not(svg, svg *) {
+    color: #000 !important;
+    background-color: transparent !important;
+  }
+}

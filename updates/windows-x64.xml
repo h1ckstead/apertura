@@ -5,12 +5,18 @@
     <link>https://github.com/h1ckstead/apertura/releases</link>
     <description>Signed Windows x64 installer updates.</description>
     <item>
-      <title>Apertura 0.1.0rc1</title>
-      <sparkle:version>0.1.0rc1</sparkle:version>
-      <sparkle:shortVersionString>0.1.0rc1</sparkle:shortVersionString>
+      <title>Apertura 0.2.0</title>
+      <sparkle:version>0.2.0</sparkle:version>
+      <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>10.0.19045</sparkle:minimumSystemVersion>
-      <description>Apertura 0.1.0rc1 for Windows x64.</description>
-      <enclosure url="https://github.com/h1ckstead/apertura/releases/download/v0.1.0rc1/Apertura-0.1.0rc1-Installer.exe" length="99547202" type="application/octet-stream" sparkle:os="windows-x64" sparkle:edSignature="AO6s0xSfsMGqR0cuHnTSOwcSIcsamBbtftuPT/D5uZRqY0LGnD8NdwPRYu/5z1+KW53ApcarAHD9aOZ+GAopCA==" />
+      <description><![CDATA[
+        What's new in Apertura 0.2.0<br><br>
+        • Measure your camera directly via USB.<br>
+        • Create AAVSO charts from within Apertura.<br>
+        • Build custom reference star sequences.
+        ]]>
+      </description>
+      <enclosure url="https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Installer.exe" length="109970438" type="application/octet-stream" sparkle:os="windows-x64" sparkle:edSignature="DtqkQC9zcdT6PGTi0nyxQIIufDlZWVsIRom594Wok+9WLN7QlMYADZB1wOX1rtv1qop6iXSeyubT3Nrs3LN2AA==" />
     </item>
   </channel>
 </rss>

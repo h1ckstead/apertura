@@ -5,6 +5,23 @@
     <link>https://github.com/h1ckstead/apertura/releases</link>
     <description>Signed macOS Universal 2 application updates.</description>
     <item>
+      <title>Apertura 0.2.0</title>
+      <sparkle:version>102.0.99</sparkle:version>
+      <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>12.3</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        What's new in Apertura 0.2.0<br><br>
+        • Measure your camera directly via USB.<br>
+        • Create AAVSO charts from within Apertura.<br>
+        • Build custom reference star sequences.
+        ]]>
+      </description>
+      <enclosure url="https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0.zip" length="210633907" type="application/octet-stream" sparkle:edSignature="WISGssELGoxDoaUt7kCp2QP2hOlb0FGjpMqpvhupqELsEpVpW/GTAoBIlmj7+xzFCarZHrILupfOVJIODY52BQ==" />
+      <sparkle:deltas>
+        <enclosure url="https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-from-101.0.67.delta" length="75120810" type="application/octet-stream" sparkle:deltaFrom="101.0.67" sparkle:edSignature="z804OfIzKOasBy1iEbqo0cy5bCokp48gb7lDlGwXsel4eE7TuMMuQd64BsUPJ4Rr6vXj/iWCvTuIQ1nfhFEPAg==" />
+      </sparkle:deltas>
+    </item>
+    <item>
       <title>Apertura 0.1.0rc1</title>
       <sparkle:version>101.0.67</sparkle:version>
       <sparkle:shortVersionString>0.1.0rc1</sparkle:shortVersionString>

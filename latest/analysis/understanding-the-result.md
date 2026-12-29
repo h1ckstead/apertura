@@ -2,7 +2,7 @@
 
 ## Reading the result
 
-A completed measurement includes the target's magnitude, its uncertainty (`MERR`) and observation time, expressed as a Julian Date (JD) in UTC. The report also includes the reference stars, observing details and findings from the analysis.
+A completed measurement includes the target's magnitude, its uncertainty (`MERR`) and observation time, expressed as a Julian Date (JD) in UTC. The report also identifies whether the reference stars were selected automatically or manually.
 
 The measured magnitude is TG: an *untransformed DSLR green-channel measurement anchored to catalogue Johnson V*.[^/apertura/latest/analysis/understanding-the-result.html#aavso-colour] Currently, Apertura does not support TG to V colour transformations. The difference between TG and V may depend on stellar colour.
 
@@ -52,7 +52,7 @@ These ranges apply in both directions: references may be brighter or fainter tha
 
 Illustrative magnitude windows around a target.
 
-Apertura evaluates brightness using **flux measured in the same exposures**, accounting for changes in the target's brightness and any approved blend correction.
+Apertura evaluates brightness using **flux measured in the same exposures**, accounting for changes in the target's brightness and any approved blend correction. These brightness ranges are used during automatic reference selection. When you assign comparison and check stars manually, Apertura does not exclude them based on these brightness preferences.
 
 Every selected comparison and check measurement must have **SNR ≥ 20**. The AAVSO recommends SNR of at least **100** for comparison stars, while acknowledging that stars with SNR above 20 may be needed for faint observations.[^/apertura/latest/analysis/understanding-the-result.html#aavso-ensemble] Apertura favours high SNR when other considerations are comparable, but keeps suitably brightness-matched references in preference to reaching SNR 100. A target with SNR below 20 can still be measured; the low SNR will be noted in the report.
 
@@ -60,13 +60,17 @@ Every selected comparison and check measurement must have **SNR ≥ 20**. The AA
 
 Comparison stars establish the reference magnitude scale against which the target is measured. Check stars are calibrated against the comparisons but are kept out of the comparison ensemble itself. That independence allows their measured behaviour to reveal potential problems with the photometry.[^/apertura/latest/analysis/understanding-the-result.html#aavso-ensemble]
 
-Apertura requires at least **one comparison and one check**. It prefers **three or more comparisons**, uses two when necessary, and accepts a single comparison only when a larger suitable ensemble cannot be retained. Apertura can reserve up to **three checks** when enough suitable references remain, without sacrificing the comparison ensemble unnecessarily.
+Apertura requires at least **one comparison and one check**. It prefers **three or more comparisons**, uses two when necessary, and accepts a single comparison only when a larger suitable ensemble cannot be retained. Apertura can reserve up to **three checks** when enough suitable references remain, without sacrificing the comparison ensemble unnecessarily. When assigning reference stars manually, you are not restricted to these preferred numbers.
 
 All reserved checks have the same scientific purpose. Apertura designates the check **closest to the target in observed brightness** as the *primary check*. This is the check used to estimate time-series measurement uncertainty (MERR) when the necessary repeated measurements are available and for the relevant AAVSO reporting fields.
 
 ### Keeping a consistent set of stars and exposures
 
-Apertura needs the same comparison ensemble throughout the retained observation. Otherwise, a change in reference stars could introduce a change in the magnitude zero point that resembles real target variability. **Every selected comparison and check must have a valid measurement in every retained frame.** Apertura chooses the stars and frames together. It may leave out a reference that is missing from too many exposures, or discard a small number of exposures so that a stronger set of references can be retained.
+Apertura needs the same comparison ensemble throughout the retained observation. Otherwise, a change in reference stars could introduce a change in the magnitude zero point that resembles real target variability. **Every selected comparison and check must have a valid measurement in every retained frame.**
+
+During **automatic selection**, Apertura chooses the stars and frames together. It may leave out a reference that is missing from too many exposures, or discard a small number of exposures so that a stronger set of references can be retained.
+
+With **manual selection**, Apertura retains the exposures in which all suitable assigned comparison and check stars have valid measurements. Depending on your reference selection, this may result in fewer retained exposures than with automatic selection.
 
 The detailed selection and frame-allocation rules are described in [Reference star selection](<https://h1ckstead.github.io/apertura/latest/analysis/reference-selection.html>).
 
@@ -106,7 +110,7 @@ The formal estimate may be increased using observed residual scatter from indepe
 
 ### Scenarios at a glance
 
-The table summarizes the methods described above. Exposure counts refer to those actually contributing to one measurement, not all exposures in the session.
+The table summarises the methods described above. Exposure counts refer to those actually contributing to one measurement, not all exposures in the session.
 
 | Observing situation | When Apertura uses it | How MERR is calculated |
 | --- | --- | --- |
@@ -146,7 +150,7 @@ A check star's measured brightness is expected to vary from exposure to exposure
 
 Because the camera's green response and the Johnson V passband differ, TG can be brighter or fainter than the true Johnson V magnitude, depending on the target's colour relative to the comparison ensemble and the instrument's spectral response.[^/apertura/latest/analysis/understanding-the-result.html#aavso-colour]
 
-When using Ensemble Median, including as a fallback for time series, Apertura can estimate how much of a check star's catalogue offset may be due to its colour. The model requires sufficient colour information for the comparisons and the check star. The measured magnitudes remain unchanged. Check-star scatter and trends are assessed separately. See [Colour model](<https://h1ckstead.github.io/apertura/latest/analysis/scientific-interpretation.html#colour-model>) for the calculation.
+When using Ensemble Median, including as a fallback for time series, Apertura can estimate how much of a check star's catalogue offset may be due to its colour. The model requires sufficient colour information for the comparisons and the check star. The measured magnitudes remain unchanged. Check-star scatter and trends are assessed separately. See [Colour model](<https://h1ckstead.github.io/apertura/latest/analysis/photometry-interpretation.html#colour-model>) for the calculation.
 
 ## Putting the evidence together
 
@@ -159,7 +163,7 @@ Apertura distinguishes findings that **need review** from **other findings** tha
 - **Check-star scatter across exposures:** See [Comparing check-star scatter with expected noise](<#comparing-check-star-scatter-with-expected-noise>).
 - **Low measurement precision:** Consider whether the uncertainty is acceptable for your observing goals. If greater precision is needed, additional observations during a future session may help.
 
-For the diagnostic statistics, see [Photometry interpretation](<https://h1ckstead.github.io/apertura/latest/analysis/scientific-interpretation.html>).
+For the diagnostic statistics, see [Photometry interpretation](<https://h1ckstead.github.io/apertura/latest/analysis/photometry-interpretation.html>).
 
 ## What the status means
 

@@ -4,7 +4,7 @@ Now that your images are ready, it's time to measure the stars in them. In versi
 
 You don't need to select your final comparison and check stars or calculate magnitudes in AstroImageJ. All Apertura needs are the individual measurements of your target and potential reference stars in each exposure. It will take care of reference star selection, magnitude calculations and uncertainty estimation.
 
-If you haven't used AstroImageJ before, its [user guide](<https://astroimagej.com/guides/aij/>) is a good place to familiarize yourself with the application.
+If you haven't used AstroImageJ before, its [user guide](<https://astroimagej.com/guides/aij/>) is a good place to familiarise yourself with the application.
 
 ## Opening your images
 

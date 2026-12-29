@@ -56,9 +56,9 @@ targets:
 
 Right ascension is expressed in hours, minutes and seconds, and declination in degrees, arcminutes and arcseconds. You can add as many targets as you need and select them from the dropdown when running the script.
 
-## Organizing your images
+## Organising your images
 
-Organize your observation folders as follows:
+Organise your observation folders as follows:
 
 ```
 Photometry/
@@ -74,7 +74,7 @@ Only the `lights` folder is mandatory. You can keep calibration frames with each
 
 ### Calibration library
 
-If you already have master calibration frames, you can organize them into a reusable library:
+If you already have master calibration frames, you can organise them into a reusable library:
 
 ```
 Calibration Library/

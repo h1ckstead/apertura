@@ -34,7 +34,7 @@ For each comparison `j`, the method calculates its differential instrumental mag
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">   <msub><mi>d</mi><mrow><mi>j</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>m</mi><mrow><mi>j</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo>   <mfrac><mrow><munder><mo>∑</mo><mrow><mi>k</mi><mo>≠</mo><mi>j</mi></mrow></munder><msub><mi>w</mi><mi>k</mi></msub><msub><mi>m</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow>   <mrow><munder><mo>∑</mo><mrow><mi>k</mi><mo>≠</mo><mi>j</mi></mrow></munder><msub><mi>w</mi><mi>k</mi></msub></mrow></mfrac> </math>
 
-Let `sⱼ` be the sample standard deviation of those differential magnitudes across the retained exposures. The normalized weights are updated as:
+Let `sⱼ` be the sample standard deviation of those differential magnitudes across the retained exposures. The normalised weights are updated as:
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">   <msub><mi>w</mi><mi>j</mi></msub><mo>=</mo><mfrac><msubsup><mi>s</mi><mi>j</mi><mrow><mo>−</mo><mn>2</mn></mrow></msubsup><mrow><munder><mo>∑</mo><mi>k</mi></munder><msubsup><mi>s</mi><mi>k</mi><mrow><mo>−</mo><mn>2</mn></mrow></msubsup></mrow></mfrac> </math>
 

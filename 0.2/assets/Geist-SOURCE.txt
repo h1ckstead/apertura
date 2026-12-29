@@ -1,0 +1,14 @@
+Upstream: https://github.com/vercel/geist-font
+Commit: 10dc7658f13c38a474cde201bb09a4617267545b
+Unmodified upstream static fonts; SIL Open Font License 1.1.
+
+Geist-Regular.ttf SHA256 85a1c6b18a6b0a06dfe9fd4f6d6a5d4979f74ec861eaef4bc7868b5492b8a117
+Geist-Medium.ttf SHA256 3a3b36f0d0b981f4857f7f00eeef4a5ee123605575d362ab31ee7c19e3d11f2f
+Geist-SemiBold.ttf SHA256 b9f52322d6d20a7ff1e7fe1310ff12ec851aebb83d24f8b4f1d4149298f489b2
+LICENSE.txt SHA256 930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137
+
+Variable fonts used by the HTML theme (bundled locally):
+Geist-Variable.ttf: https://github.com/google/fonts/blob/main/ofl/geist/Geist%5Bwght%5D.ttf
+GeistMono-Variable.ttf: https://github.com/google/fonts/blob/main/ofl/geistmono/GeistMono%5Bwght%5D.ttf
+SIL Open Font License 1.1; see LICENSE.txt and GeistMono-LICENSE.txt.
+These files were acquired during frontend development; no runtime downloads occur.

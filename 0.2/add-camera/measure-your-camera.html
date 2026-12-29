@@ -1,0 +1,2037 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Measure gain, read noise, dark current, linearity and clipping from RAW images. Capture frames yourself or let Apertura control your Canon camera.">
+      
+      
+      
+        <link rel="canonical" href="https://h1ckstead.github.io/apertura/latest/add-camera/measure-your-camera.html">
+      
+      
+        <link rel="describedby" href="../llms.txt">
+        
+          <link rel="alternate" type="text/markdown" href="./measure-your-camera.md">
+        
+      
+      
+        <link rel="prev" href="./camera-setup.html">
+      
+      
+        <link rel="next" href="./understanding-camera-parameters.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/branding/favicon.svg">
+      <meta name="generator" content="zensical-0.1.0">
+    
+    
+  
+    
+      
+        <title>How to measure your camera - Apertura</title>
+      
+    
+  
+
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.94dd801d.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-clipboard-list%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%228%22%20y%3D%222%22%20rx%3D%221%22%20ry%3D%221%22/%3E%3Cpath%20d%3D%22M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2M12%2011h4M12%2016h4M8%2011h.01M8%2016h.01%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-bug%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020v-9M14%207a4%204%200%200%201%204%204v3a6%206%200%200%201-12%200v-3a4%204%200%200%201%204-4zM14.12%203.88%2016%202%22/%3E%3Cpath%20d%3D%22M21%2021a4%204%200%200%200-3.81-4M21%205a4%204%200%200%201-3.55%203.97M22%2013h-4M3%2021a4%204%200%200%201%203.81-4M3%205a4%204%200%200%200%203.55%203.97M6%2013H2M8%202l1.88%201.88M9%207.13V6a3%203%200%201%201%206%200v1.13%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-triangle-alert%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3M12%209v4M12%2017h.01%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-flask-conical%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%202v6a2%202%200%200%200%20.245.96l5.51%2010.08A2%202%200%200%201%2018%2022H6a2%202%200%200%201-1.755-2.96l5.51-10.08A2%202%200%200%200%2010%208V2M6.453%2015h11.094M8.5%202h7%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-x%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22m15%209-6%206M9%209l6%206%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-info%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22M12%2016v-4M12%208h.01%22/%3E%3C/svg%3E');--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-notebook-pen%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M13.4%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2v-7.4M2%206h4M2%2010h4M2%2014h4M2%2018h4%22/%3E%3Cpath%20d%3D%22M21.378%205.626a1%201%200%201%200-3.004-3.004l-5.01%205.012a2%202%200%200%200-.506.854l-.837%202.87a.5.5%200%200%200%20.62.62l2.87-.837a2%202%200%200%200%20.854-.506z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-help%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22M9.09%209a3%203%200%200%201%205.83%201c0%202-3%203-3%203M12%2017h.01%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-quote%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M16%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2zM5%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-check%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22m16%209-5.5%205.5L8%2012%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-lightbulb%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M15%2014c.2-1%20.7-1.7%201.5-2.5%201-.9%201.5-2.2%201.5-3.5A6%206%200%200%200%206%208c0%201%20.2%202.2%201.5%203.5.7.7%201.3%201.5%201.5%202.5M9%2018h6M10%2022h4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-triangle-alert%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3M12%209v4M12%2017h.01%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+        <script src="../javascripts/glightbox.min.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/glightbox.min.css">
+    
+      <link rel="stylesheet" href="../stylesheets/fonts.css">
+    
+      <link rel="stylesheet" href="../stylesheets/apertura.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+  
+
+
+  <script>
+  (() => {
+    // Count only public website visits, never local previews or desktop documentation.
+    if (location.origin !== "https://h1ckstead.github.io" ||
+        !location.pathname.startsWith("/apertura/") ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1" ||
+        navigator.globalPrivacyControl === true) return;
+
+    function start() {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://gc.zgo.at/count.js";
+      script.dataset.goatcounter = "https://apertura.goatcounter.com/count";
+      script.dataset.goatcounterSettings = '{"no_onload":true,"no_events":true}';
+
+      script.addEventListener("load", () => {
+        let previousPath;
+        function countPage() {
+          const path = location.pathname;
+          // Ignore repeated document events, query strings and fragment changes.
+          if (path === previousPath) return;
+          previousPath = path;
+          window.goatcounter.count({ path, title: document.title });
+        }
+
+        // Zensical's instant navigation replaces documents without a full reload.
+        if (window.document$?.subscribe) window.document$.subscribe(countPage);
+        countPage();
+      }, { once: true });
+      document.head.appendChild(script);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+      start();
+    }
+  })();
+</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  
+  
+  
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apertura">
+  <meta property="og:title" content="How to measure your camera - Apertura">
+  <meta property="og:description" content="Measure gain, read noise, dark current, linearity and clipping from RAW images. Capture frames yourself or let Apertura control your Canon camera.">
+  <meta property="og:url" content="https://h1ckstead.github.io/apertura/latest/add-camera/measure-your-camera.html">
+  <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  You are viewing an older version of the Apertura documentation.
+  <a href="../.."><strong>Read the latest documentation.</strong></a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL(".."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="Apertura" class="md-header__button md-logo" aria-label="Apertura" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.7773 13.5 297.2664 70" class="apertura-brand-graphic" aria-hidden="true" focusable="false">
+  <g transform="matrix(0.812500000 0 0 0.812500000 0.890625000 19.640625000)">
+    <g class="apertura-symbol" transform="matrix(0.926829268292683 0 0 0.926829268292683 -2.58536585365854 -4.63414634146341)">
+      <g class="apertura-symbol-geometry">
+        <path d="M72.1432 39.1271A27.8866 27.8866 0 1 0 16.3699 39.1271A27.8866 27.8866 0 1 0 72.1432 39.1271ZM63.8568 39.1271A19.6003 19.9456 0 1 1 24.6562 39.1271A19.6003 19.9456 0 1 1 63.8568 39.1271Z" fill="#E3EDF8" fill-rule="evenodd"/>
+        <path d="M68 39.1271 L68 60 C68 78 78 78.58 81 68 L89.16 39.23 L99.01 50.30" fill="none" stroke="#E3EDF8" stroke-width="8.29" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="44.2565" cy="39.1271" r="5.3403" fill="#E3B665"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(-13.9687500,0)">
+    <g class="apertura-lettering"><path d="M335 535Q405 535 459.5 500.0Q514 465 546.0 404.5Q578 344 578 264Q578 184 546.0 122.5Q514 61 460.0 26.0Q406 -9 338 -9Q300 -9 266.0 3.0Q232 15 206.0 34.5Q180 54 163.5 76.0Q147 98 143 117L170 130V-149Q170 -171 155.5 -185.5Q141 -200 120 -200Q98 -200 84.0 -185.5Q70 -171 70 -149V477Q70 498 84.0 513.0Q98 528 120 528Q141 528 155.5 513.0Q170 498 170 477V408L154 417Q157 436 173.0 456.5Q189 477 213.5 495.0Q238 513 269.5 524.0Q301 535 335 535ZM324 443Q276 443 240.5 419.5Q205 396 185.0 356.0Q165 316 165 264Q165 213 185.0 171.5Q205 130 240.5 106.5Q276 83 324 83Q371 83 406.0 106.5Q441 130 461.5 171.5Q482 213 482 264Q482 315 461.5 355.5Q441 396 406.0 419.5Q371 443 324 443Z" fill="#E3EDF8" transform="translate(89.00000 62.50000) scale(0.065 -0.065)"/>
+  <path d="M315 -10Q232 -10 171.0 24.5Q110 59 76.5 119.5Q43 180 43 258Q43 346 78.5 408.5Q114 471 171.0 504.5Q228 538 292 538Q341 538 385.0 518.5Q429 499 463.5 464.5Q498 430 518.0 383.5Q538 337 539 282Q538 262 523.0 249.0Q508 236 488 236H99L75 321H451L432 303V328Q430 363 409.0 389.5Q388 416 357.0 430.5Q326 445 292 445Q262 445 234.5 435.5Q207 426 185.5 405.0Q164 384 151.5 349.5Q139 315 139 264Q139 209 162.0 168.0Q185 127 224.0 104.5Q263 82 310 82Q347 82 371.0 89.5Q395 97 411.0 108.0Q427 119 439 129Q454 138 469 138Q487 138 499.0 125.5Q511 113 511 96Q511 74 489 56Q462 30 414.5 10.0Q367 -10 315 -10Z" fill="#E3EDF8" transform="translate(127.08437 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(162.63750 62.50000) scale(0.065 -0.065)"/>
+  <path d="M63 520H298Q318 520 331.5 506.5Q345 493 345 473Q345 454 331.5 441.0Q318 428 298 428H63Q43 428 29.5 441.5Q16 455 16 474Q16 494 29.5 507.0Q43 520 63 520ZM168 650Q190 650 204.0 635.5Q218 621 218 599V135Q218 117 224.0 106.0Q230 95 240.5 91.0Q251 87 262 87Q273 87 281.5 91.0Q290 95 302 95Q314 95 324.0 84.0Q334 73 334 54Q334 30 308.0 15.0Q282 0 252 0Q235 0 212.0 3.0Q189 6 167.5 18.0Q146 30 132.0 56.5Q118 83 118 131V599Q118 621 132.5 635.5Q147 650 168 650Z" fill="#E3EDF8" transform="translate(187.53438 62.50000) scale(0.065 -0.065)"/>
+  <path d="M462 526Q483 526 497.5 511.5Q512 497 512 475V212Q512 108 454.0 49.5Q396 -9 290 -9Q185 -9 127.5 49.5Q70 108 70 212V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V212Q170 147 200.5 115.0Q231 83 290 83Q350 83 381.0 115.0Q412 147 412 212V475Q412 497 426.0 511.5Q440 526 462 526Z" fill="#E3EDF8" transform="translate(210.35313 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(245.84375 62.50000) scale(0.065 -0.065)"/>
+  <path d="M501 534Q523 534 537.0 519.5Q551 505 551 483V51Q551 29 537.0 14.5Q523 0 501 0Q480 0 465.5 14.5Q451 29 451 51V123L472 120Q472 102 457.5 80.0Q443 58 418.0 37.5Q393 17 359.0 3.5Q325 -10 286 -10Q217 -10 162.0 25.5Q107 61 75.0 123.0Q43 185 43 264Q43 345 75.0 406.5Q107 468 161.5 503.0Q216 538 283 538Q326 538 362.5 524.0Q399 510 426.0 488.0Q453 466 467.5 441.5Q482 417 482 395L451 392V483Q451 504 465.5 519.0Q480 534 501 534ZM297 82Q344 82 380.0 106.0Q416 130 436.0 171.5Q456 213 456 264Q456 316 436.0 357.0Q416 398 380.0 422.0Q344 446 297 446Q251 446 215.5 422.0Q180 398 159.5 357.0Q139 316 139 264Q139 213 159.5 171.5Q180 130 215.5 106.0Q251 82 297 82Z" fill="#E3EDF8" transform="translate(270.74063 62.50000) scale(0.065 -0.065)"/>
+</g>
+  </g>
+</svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Apertura
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              How to measure your camera
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Apertura" class="md-nav__button md-logo" aria-label="Apertura" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.7773 13.5 297.2664 70" class="apertura-brand-graphic" aria-hidden="true" focusable="false">
+  <g transform="matrix(0.812500000 0 0 0.812500000 0.890625000 19.640625000)">
+    <g class="apertura-symbol" transform="matrix(0.926829268292683 0 0 0.926829268292683 -2.58536585365854 -4.63414634146341)">
+      <g class="apertura-symbol-geometry">
+        <path d="M72.1432 39.1271A27.8866 27.8866 0 1 0 16.3699 39.1271A27.8866 27.8866 0 1 0 72.1432 39.1271ZM63.8568 39.1271A19.6003 19.9456 0 1 1 24.6562 39.1271A19.6003 19.9456 0 1 1 63.8568 39.1271Z" fill="#E3EDF8" fill-rule="evenodd"/>
+        <path d="M68 39.1271 L68 60 C68 78 78 78.58 81 68 L89.16 39.23 L99.01 50.30" fill="none" stroke="#E3EDF8" stroke-width="8.29" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="44.2565" cy="39.1271" r="5.3403" fill="#E3B665"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(-13.9687500,0)">
+    <g class="apertura-lettering"><path d="M335 535Q405 535 459.5 500.0Q514 465 546.0 404.5Q578 344 578 264Q578 184 546.0 122.5Q514 61 460.0 26.0Q406 -9 338 -9Q300 -9 266.0 3.0Q232 15 206.0 34.5Q180 54 163.5 76.0Q147 98 143 117L170 130V-149Q170 -171 155.5 -185.5Q141 -200 120 -200Q98 -200 84.0 -185.5Q70 -171 70 -149V477Q70 498 84.0 513.0Q98 528 120 528Q141 528 155.5 513.0Q170 498 170 477V408L154 417Q157 436 173.0 456.5Q189 477 213.5 495.0Q238 513 269.5 524.0Q301 535 335 535ZM324 443Q276 443 240.5 419.5Q205 396 185.0 356.0Q165 316 165 264Q165 213 185.0 171.5Q205 130 240.5 106.5Q276 83 324 83Q371 83 406.0 106.5Q441 130 461.5 171.5Q482 213 482 264Q482 315 461.5 355.5Q441 396 406.0 419.5Q371 443 324 443Z" fill="#E3EDF8" transform="translate(89.00000 62.50000) scale(0.065 -0.065)"/>
+  <path d="M315 -10Q232 -10 171.0 24.5Q110 59 76.5 119.5Q43 180 43 258Q43 346 78.5 408.5Q114 471 171.0 504.5Q228 538 292 538Q341 538 385.0 518.5Q429 499 463.5 464.5Q498 430 518.0 383.5Q538 337 539 282Q538 262 523.0 249.0Q508 236 488 236H99L75 321H451L432 303V328Q430 363 409.0 389.5Q388 416 357.0 430.5Q326 445 292 445Q262 445 234.5 435.5Q207 426 185.5 405.0Q164 384 151.5 349.5Q139 315 139 264Q139 209 162.0 168.0Q185 127 224.0 104.5Q263 82 310 82Q347 82 371.0 89.5Q395 97 411.0 108.0Q427 119 439 129Q454 138 469 138Q487 138 499.0 125.5Q511 113 511 96Q511 74 489 56Q462 30 414.5 10.0Q367 -10 315 -10Z" fill="#E3EDF8" transform="translate(127.08437 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(162.63750 62.50000) scale(0.065 -0.065)"/>
+  <path d="M63 520H298Q318 520 331.5 506.5Q345 493 345 473Q345 454 331.5 441.0Q318 428 298 428H63Q43 428 29.5 441.5Q16 455 16 474Q16 494 29.5 507.0Q43 520 63 520ZM168 650Q190 650 204.0 635.5Q218 621 218 599V135Q218 117 224.0 106.0Q230 95 240.5 91.0Q251 87 262 87Q273 87 281.5 91.0Q290 95 302 95Q314 95 324.0 84.0Q334 73 334 54Q334 30 308.0 15.0Q282 0 252 0Q235 0 212.0 3.0Q189 6 167.5 18.0Q146 30 132.0 56.5Q118 83 118 131V599Q118 621 132.5 635.5Q147 650 168 650Z" fill="#E3EDF8" transform="translate(187.53438 62.50000) scale(0.065 -0.065)"/>
+  <path d="M462 526Q483 526 497.5 511.5Q512 497 512 475V212Q512 108 454.0 49.5Q396 -9 290 -9Q185 -9 127.5 49.5Q70 108 70 212V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V212Q170 147 200.5 115.0Q231 83 290 83Q350 83 381.0 115.0Q412 147 412 212V475Q412 497 426.0 511.5Q440 526 462 526Z" fill="#E3EDF8" transform="translate(210.35313 62.50000) scale(0.065 -0.065)"/>
+  <path d="M120 0Q98 0 84.0 14.5Q70 29 70 51V475Q70 497 84.0 511.5Q98 526 120 526Q141 526 155.5 511.5Q170 497 170 475V363L160 406Q168 434 184.5 458.0Q201 482 224.0 500.0Q247 518 275.5 528.0Q304 538 335 538Q361 538 380.0 524.0Q399 510 399 489Q399 462 385.0 449.5Q371 437 354 437Q339 437 325.0 443.5Q311 450 292 450Q271 450 249.0 439.0Q227 428 209.0 406.5Q191 385 180.5 356.0Q170 327 170 291V51Q170 29 155.5 14.5Q141 0 120 0Z" fill="#E3EDF8" transform="translate(245.84375 62.50000) scale(0.065 -0.065)"/>
+  <path d="M501 534Q523 534 537.0 519.5Q551 505 551 483V51Q551 29 537.0 14.5Q523 0 501 0Q480 0 465.5 14.5Q451 29 451 51V123L472 120Q472 102 457.5 80.0Q443 58 418.0 37.5Q393 17 359.0 3.5Q325 -10 286 -10Q217 -10 162.0 25.5Q107 61 75.0 123.0Q43 185 43 264Q43 345 75.0 406.5Q107 468 161.5 503.0Q216 538 283 538Q326 538 362.5 524.0Q399 510 426.0 488.0Q453 466 467.5 441.5Q482 417 482 395L451 392V483Q451 504 465.5 519.0Q480 534 501 534ZM297 82Q344 82 380.0 106.0Q416 130 436.0 171.5Q456 213 456 264Q456 316 436.0 357.0Q416 398 380.0 422.0Q344 446 297 446Q251 446 215.5 422.0Q180 398 159.5 357.0Q139 316 139 264Q139 213 159.5 171.5Q180 130 215.5 106.0Q251 82 297 82Z" fill="#E3EDF8" transform="translate(270.74063 62.50000) scale(0.065 -0.065)"/>
+</g>
+  </g>
+</svg>
+
+    </a>
+    Apertura
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../downloading-installing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Download & installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started with Apertura
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managing-targets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Managing photometry targets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Camera setup
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Camera setup
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./camera-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adding a camera
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to measure your camera
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="measure-your-camera.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to measure your camera
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-begin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Before you begin
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Before you begin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choose-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Choose mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gather-equipment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gather equipment
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prepare-your-camera-and-light" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prepare your camera and light
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capturing-with-a-connected-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Capturing with a connected camera
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capturing with a connected camera">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prepare-your-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prepare your camera
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capture-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Capture frames
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taking-the-frames-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Taking the frames yourself
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Taking the frames yourself">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-folder-for-the-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create a folder for the camera
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#find-the-clipping-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Find the clipping time
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#full-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Full measurement
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fast-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fast measurement
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#partial-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Partial measurement
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capture-bias-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Capture bias frames
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capture-dark-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Capture dark frames
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measure-and-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measure and save
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./understanding-camera-parameters.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Understanding camera parameters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preparing-images.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Preparing images
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measuring-stars-with-astroimagej.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Measuring stars with AstroImageJ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Analysis
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Analysis
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/analyzing-an-observation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Analysing an observation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/understanding-the-result.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Understanding the result
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managing-observations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Managing observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reporting-observations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reporting observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Technical notes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Technical notes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./supported-cameras.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported Canon cameras
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/measurement-eligibility.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Measurement eligibility
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/reference-selection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference star selection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/differential-photometry.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Differential photometry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/uncertainty.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Magnitude uncertainty
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/photometry-interpretation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Photometry interpretation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-begin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Before you begin
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Before you begin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choose-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Choose mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gather-equipment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gather equipment
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prepare-your-camera-and-light" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prepare your camera and light
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capturing-with-a-connected-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Capturing with a connected camera
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capturing with a connected camera">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prepare-your-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prepare your camera
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capture-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Capture frames
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taking-the-frames-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Taking the frames yourself
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Taking the frames yourself">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-folder-for-the-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create a folder for the camera
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#find-the-clipping-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Find the clipping time
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#full-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Full measurement
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fast-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fast measurement
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#partial-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Partial measurement
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capture-bias-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Capture bias frames
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capture-dark-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Capture dark frames
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measure-and-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measure and save
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../index.html" class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="./camera-setup.html" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Camera setup
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="how-to-measure-your-camera">How to measure your camera</h1>
+<p>Measuring your camera helps you choose suitable exposures for photometry. Apertura uses the results to flag stars that
+may be too bright for reliable measurements and to calculate the uncertainty of your observations. Camera
+characteristics vary with ISO, so start with the ISO you expect to use most often. Apertura saves the results in your
+camera profile, and you can always add more ISOs later. You can take the frames yourself or let Apertura control a
+<a href="supported-cameras.html">supported Canon camera</a>.</p>
+<h2 id="before-you-begin">Before you begin</h2>
+<h3 id="choose-mode">Choose mode</h3>
+<ul>
+<li>
+<p><strong>Full.</strong> Start here for a new camera or a new ISO. Apertura measures gain, read noise, linearity and clipping.
+  Allow about 13–35 minutes per ISO with three frames at each exposure time.</p>
+</li>
+<li>
+<p><strong>Fast.</strong> Clear skies tonight and you'd rather get straight to observing? Measure gain and read noise with just
+  five frames per ISO and use an estimated linearity limit (about 1–2 minutes per ISO).</p>
+</li>
+<li>
+<p><strong>Partial.</strong> Already know some of your camera's parameters? <a href="#partial-measurement">Measure only the missing ones</a>.
+  If you already know the gain at the relevant ISOs, you can measure read noise, dark current or both
+  without setting up a light.</p>
+</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Allow extra time for setup. Both Full and Fast also include dark frames unless you've already measured
+dark current. One set takes about 21 minutes of exposure time and covers all ISOs.</p>
+</div>
+<h3 id="gather-equipment">Gather equipment</h3>
+<p>To get started, you'll need:</p>
+<ul>
+<li>camera and lens</li>
+<li>stable, evenly illuminated surface if you're measuring gain or linearity</li>
+<li>tripod or something to keep the camera fixed</li>
+<li>a fully charged battery or an external power supply</li>
+<li>a lens cap and a way to cover the optical viewfinder, if your camera has one</li>
+<li>a USB cable or another way to transfer the images to your computer</li>
+<li>enough free space for the RAW files</li>
+<li>a little bit of free time and patience</li>
+</ul>
+<h3 id="prepare-your-camera-and-light">Prepare your camera and light</h3>
+<p>Turn off long-exposure noise reduction, highlight protection, multiple exposure, HDR and bracketing.
+Set the lens to <strong>manual focus</strong>. If you're taking the frames yourself, set the camera to shoot <strong>RAW images</strong>
+(not JPEG) in <strong>Manual</strong> or <strong>Bulb</strong> mode. If you're setting the aperture yourself, avoid f-numbers higher
+than about f/7.<sup id="fnref:aavso-aperture"><a class="footnote-ref" href="#fn:aavso-aperture">1</a></sup></p>
+<p>To measure gain or linearity at each ISO, you'll need to take a series of photographs of a <strong>stable, evenly illuminated
+surface</strong> (a wall, an empty e-reader page, a tracing panel, etc.). Mount the camera on a tripod or otherwise keep
+it fixed. Fill the frame with the surface and avoid shadows and reflections. If you're using a screen, turn off
+automatic brightness and make sure it won't go to sleep.</p>
+<p>Exact focus is not important for this measurement. If the illuminated surface has visible texture or pixels,
+defocus it slightly so that this structure is not visible.</p>
+<p>Continue with <a href="#capturing-with-a-connected-camera">a connected camera</a> or
+<a href="#taking-the-frames-yourself">take the frames yourself</a>.</p>
+<h2 id="capturing-with-a-connected-camera">Capturing with a connected camera</h2>
+<p>Connect your camera with a USB cable, turn it on and choose <strong>Measure with a connected camera</strong> when
+<a href="camera-setup.html">adding a camera</a>.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/choose-method-auto-dark.webp#only-dark"><img alt="Add camera wizard with Measure with a connected camera selected for a Canon camera" class="on-glb" src="../assets/images/screenshots/add-camera/choose-method-auto-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/choose-method-auto-light.webp#only-light"><img alt="Add camera wizard with Measure with a connected camera selected for a Canon camera" class="on-glb" src="../assets/images/screenshots/add-camera/choose-method-auto-light.webp#only-light" /></a></p>
+<p>If Apertura doesn't see your camera, close any other software that might be using it, such
+as EOS Utility.</p>
+<h3 id="prepare-your-camera">Prepare your camera</h3>
+<p>Choose the measurement mode (Full, Fast or Partial), the ISOs to measure and a folder where the images will be saved.
+Apertura shows the minimum capture time before you start.</p>
+<p><a class="glightbox" data-gallery="prepare-dark" data-type="image" href="../assets/images/screenshots/add-camera/connected-mode-dark.webp#only-dark"><img alt="Choosing the measurement mode" class="on-glb" src="../assets/images/screenshots/add-camera/connected-mode-dark.webp#only-dark" width="31%" /></a>
+<a class="glightbox" data-gallery="prepare-light" data-type="image" href="../assets/images/screenshots/add-camera/connected-mode-light.webp#only-light"><img alt="Choosing the measurement mode" class="on-glb" src="../assets/images/screenshots/add-camera/connected-mode-light.webp#only-light" width="31%" /></a>
+<a class="glightbox" data-gallery="prepare-dark" data-type="image" href="../assets/images/screenshots/add-camera/connected-iso-dark.webp#only-dark"><img alt="Selecting the ISOs to measure" class="on-glb" src="../assets/images/screenshots/add-camera/connected-iso-dark.webp#only-dark" width="31%" /></a>
+<a class="glightbox" data-gallery="prepare-light" data-type="image" href="../assets/images/screenshots/add-camera/connected-iso-light.webp#only-light"><img alt="Selecting the ISOs to measure" class="on-glb" src="../assets/images/screenshots/add-camera/connected-iso-light.webp#only-light" width="31%" /></a>
+<a class="glightbox" data-gallery="prepare-dark" data-type="image" href="../assets/images/screenshots/add-camera/connceted-folder-dark.webp#only-dark"><img alt="Choosing where to save the captured images" class="on-glb" src="../assets/images/screenshots/add-camera/connceted-folder-dark.webp#only-dark" width="31%" /></a>
+<a class="glightbox" data-gallery="prepare-light" data-type="image" href="../assets/images/screenshots/add-camera/connceted-folder-light.webp#only-light"><img alt="Choosing where to save the captured images" class="on-glb" src="../assets/images/screenshots/add-camera/connceted-folder-light.webp#only-light" width="31%" /></a></p>
+<p>Click <strong>Next</strong> and the capture window opens.</p>
+<h3 id="capture-frames">Capture frames</h3>
+<p>From here on, Apertura runs the camera. It sets RAW, the ISO and every exposure, and puts your original settings back
+when it's done. If it needs your hand, for example to turn the mode dial, it tells you exactly what to do and carries
+on as soon as the camera reports the change.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/mode-dial-b-dark.webp#only-dark"><img alt="Apertura waiting for the camera's mode dial to be turned to B" class="on-glb" src="../assets/images/screenshots/add-camera/mode-dial-b-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/mode-dial-b-light.webp#only-light"><img alt="Apertura waiting for the camera's mode dial to be turned to B" class="on-glb" src="../assets/images/screenshots/add-camera/mode-dial-b-light.webp#only-light" /></a></p>
+<p>If you're taking response frames, you'll need to <strong>Test light</strong> at each ISO. Apertura takes short test exposures to
+estimate when the camera will clip and adjusts the aperture as needed if your lens allows it. If aperture adjustments
+are not enough you'll be asked to adjust the lighting. This allows to quickly set required light</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/light-setup-dark.webp#only-dark"><img alt="Light setup at ISO 400 showing clipping at about 85 seconds and suggesting more light" class="on-glb" src="../assets/images/screenshots/add-camera/light-setup-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/light-setup-light.webp#only-light"><img alt="Light setup at ISO 400 showing clipping at about 85 seconds and suggesting more light" class="on-glb" src="../assets/images/screenshots/add-camera/light-setup-light.webp#only-light" /></a></p>
+<p>While it works, you can watch the green response and camera temperature plots fill in, or just carry on using Apertura.
+Before the dark and bias frames, you'll be asked once to cover the lens and viewfinder.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/cc-series-dark.webp#only-dark"><img alt="ISO 200 response capture with live green response and camera temperature plots" class="on-glb" src="../assets/images/screenshots/add-camera/cc-series-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/cc-series-light.webp#only-light"><img alt="ISO 400 response capture with live green response and camera temperature plots" class="on-glb" src="../assets/images/screenshots/add-camera/cc-series-light.webp#only-light" /></a></p>
+<details class="info">
+<summary>Interruptions and recovery</summary>
+<p>If the light goes out, the cable comes loose or the disk fills up, Apertura pauses and tells you what to fix.
+Reconnect the same camera if needed. Capture resumes with the interrupted frame.</p>
+</details>
+<h3 id="measure">Measure</h3>
+<p>When capture is complete, select <strong>Measure</strong> to start measuring the captured frames.
+Your RAW files stay in the capture folder, so you can always measure them again from files.
+Once Apertura finishes, click <strong>Save</strong>.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/capture-complete-dark.webp#only-dark"><img alt="Completed capture at ISO 800 with the Measure button enabled" class="on-glb" src="../assets/images/screenshots/add-camera/capture-complete-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/capture-complete-light.webp#only-light"><img alt="Completed capture at ISO 800 with the Measure button enabled" class="on-glb" src="../assets/images/screenshots/add-camera/capture-complete-light.webp#only-light" /></a></p>
+<h2 id="taking-the-frames-yourself">Taking the frames yourself</h2>
+<h3 id="create-a-folder-for-the-camera">Create a folder for the camera</h3>
+<p>Start by choosing or creating one root folder for the photos. Every subfolder and frame will live inside it.
+For Full or Fast at two ISOs, you'll end up with something like this:</p>
+<div class="highlight"><pre><span></span><code>Canon EOS R8/
+    iso200/
+        response/
+        bias/
+    iso400/
+        response/
+        bias/
+    dark/
+</code></pre></div>
+<p>Apertura reads the ISO and exposure time from the RAW metadata. You can name the ISO folders however you like.
+Keep the folder names <code>response/</code>, <code>bias/</code> and <code>dark/</code> as shown.</p>
+<p>For <a href="#partial-measurement">Partial</a>, create only the folders you need. If you're measuring just read noise,
+dark current or both, skip the clipping check.</p>
+<h3 id="find-the-clipping-time">Find the clipping time</h3>
+<p>Choose the ISO and aperture. For each ISO, aim for clipping between <strong>20 and 60 seconds</strong>.
+Clipping at 10 seconds? Reduce the brightness of
+your light source. Still not clipping at 60 seconds? You'll need a little more light. You can also adjust the
+aperture within the recommended range.</p>
+<p>Use the camera's histogram or highlight warning (“blinkies”) to check for clipping. At the clipping point, the
+histogram reaches the right edge and the illuminated surface begins to flash if highlight warnings are enabled.
+Keep in mind that these are based on the JPEG preview, so use them as a rough guide.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can also connect the camera to your computer and use tethered capture to check for RAW clipping live in
+an image editor or Siril. Check the central part of the image rather than the edges.</p>
+</div>
+<p>Once you've set up the light, <strong>do not change the aperture, focus, camera position or illumination during the series.</strong>
+Follow the instructions for your chosen measurement mode (<a href="#full-measurement">Full</a>, <a href="#fast-measurement">Fast</a>
+or <a href="#partial-measurement">Partial</a>), then continue with <a href="#capture-bias-frames">bias frames</a> and
+<a href="#capture-dark-frames">dark frames</a> as needed.</p>
+<h3 id="full-measurement">Full measurement</h3>
+<p>Start with a short exposure of 1–2 seconds and gradually increase the exposure time,
+aiming for around 20 different exposure times across the series. You can use equal intervals throughout or take smaller
+steps at the beginning and at the end (as you approach clipping), with larger steps in between. Continue for a few
+steps beyond clipping so that both green channels have a chance to saturate.</p>
+<p>Take <strong>at least 3 RAW frames at each exposure time</strong> before moving on to the next setting. Leave the test shots
+out of the series. Save the frames in the <code>response/</code> folder for that ISO.</p>
+<div class="admonition example">
+<p class="admonition-title">Example exposure times for one ISO</p>
+<p>You can choose the example closest to what you saw in your test shots. All exposure times are in seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Clipping begins around</th>
+<th>Exposure times</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 seconds</td>
+<td>1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 19, 20, 21, 22, 24</td>
+</tr>
+<tr>
+<td>40 seconds</td>
+<td>2, 3, 5, 6, 8, 10, 11, 13, 16, 20, 24, 28, 32, 36, 38, 40, 42, 44, 48</td>
+</tr>
+<tr>
+<td>60 seconds</td>
+<td>2, 5, 7, 10, 12, 14, 17, 19, 24, 30, 36, 42, 48, 54, 57, 60, 63, 66, 72</td>
+</tr>
+</tbody>
+</table>
+<p>For example, if clipping begins at around 40 seconds, take three shots at 2 seconds, three at 3 seconds
+and so on up to 48 seconds. That's <strong>57 frames</strong> in total.</p>
+</div>
+<p>The exact shutter speeds depend on your camera. Use available settings rather than trying to match the example
+exactly. If you're not sure where clipping starts, take a few extra levels. Apertura checks the measured values
+in both green channels to determine the actual RAW clipping level.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Why so many frames? Apertura does not only measure how bright each exposure is. It also measures the small
+differences between repeated response frames to estimate gain. It uses the bias frames for read noise and the dark
+frames for dark current. Three frames at each level is the minimum Apertura requires, but taking a few more can help.</p>
+</div>
+<h3 id="fast-measurement">Fast measurement</h3>
+<p>Take two RAW frames at the same exposure time, without clipping.
+Use <strong>two-thirds of the estimated clipping time</strong>, rounded to the nearest whole second (at least 1 second).
+For example, if clipping begins at 40 seconds, take both frames at 27 seconds.
+Save them in the <code>response/</code> folder for that ISO.</p>
+<p>Apertura can estimate the linearity limit as 75% of a known clipping value, the nominal ADC maximum or the RAW
+white level, depending on the available information. You can measure the full RAW response later to obtain an
+experimentally verified linearity limit.</p>
+<h3 id="partial-measurement">Partial measurement</h3>
+<p>Measuring linearity as well as gain? The full response series replaces the pair of response frames.</p>
+<table>
+<thead>
+<tr>
+<th>What to measure</th>
+<th>Frames to capture</th>
+<th>Known gain needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linearity and clipping</td>
+<td><a href="#full-measurement">Complete response series</a></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Gain and read noise</td>
+<td><a href="#fast-measurement">Two matching response frames</a> and <a href="#capture-bias-frames">three bias frames</a></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Read noise only</td>
+<td><a href="#capture-bias-frames">Three bias frames</a></td>
+<td>Gain at the same ISO</td>
+</tr>
+<tr>
+<td>Dark current</td>
+<td><a href="#capture-dark-frames">One set of dark frames</a></td>
+<td>Gain at the ISO used for dark frames</td>
+</tr>
+</tbody>
+</table>
+<p>If the gain you need isn't saved, you can enter it or measure it in the same session.</p>
+<h3 id="capture-bias-frames">Capture bias frames</h3>
+<p>Take bias frames for Full, Fast or any Partial measurement that includes read noise.</p>
+<ul>
+<li>cover the lens and the viewfinder</li>
+<li>use the <strong>shortest exposure time your camera allows</strong></li>
+<li>capture at least <strong>3 RAW frames</strong></li>
+</ul>
+<p>Repeat this for each ISO you're measuring and save the frames in its <code>bias/</code> folder.</p>
+<h3 id="capture-dark-frames">Capture dark frames</h3>
+<p>Take dark frames for Full or Fast if you haven't already measured dark current, or if you chose it in Partial.
+Apertura stores one dark-current characterisation <strong>per camera</strong> and can reuse it when you add another ISO.
+Dark current depends on sensor temperature, so try to keep the temperature reasonably stable during the series.
+You may want to measure it again if your observing conditions change considerably.</p>
+<ul>
+<li>cover the lens and the viewfinder</li>
+<li>choose an ISO for which gain is already available or will be measured</li>
+<li>use exposure times of <strong>20, 40, 60, 80, 100 and 120 seconds</strong></li>
+<li>capture <strong>3 RAW frames at each exposure time</strong> (18 frames in total)</li>
+</ul>
+<p>If you took more than three frames at each exposure time in the response series, use the same number for the dark frames.
+Save these frames in the <code>dark/</code> folder at the root of your camera folder.</p>
+<p>Why such a wide range of exposure times? Apertura is looking for how the camera's dark noise changes as the
+exposure gets longer, so several very similar exposure times are less useful than measurements spread across
+the range. For cameras with very low dark current, the change may be difficult to measure over shorter intervals.</p>
+<h3 id="measure-and-save">Measure and save</h3>
+<p>In <strong>Add camera</strong>, choose <strong>Measure from files</strong> and click <strong>Next</strong>. Select the root folder containing your frames
+(<code>Canon EOS R8/</code> in the example). Apertura automatically identifies the available ISOs and their frames.</p>
+<p>Select the ISOs you want to measure, tick <strong>Measure dark current from this folder</strong> if applicable and click
+<strong>Next</strong>. Once the measurement is complete, click <strong>Save</strong>.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:aavso-aperture">
+<p>AAVSO, <em>The AAVSO DSLR Observing Manual</em>, Version 1.4 (2016),
+<a href="https://aavso.org/wp-content/uploads/2026/07/DSLR-English-1.4.pdf#page=23" rel="noopener" target="_blank">Section 2.4.2, “f-stop”, p. 23</a>.&#160;<a class="footnote-backref" href="#fnref:aavso-aperture" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="./camera-setup.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Adding a camera">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Adding a camera
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="./understanding-camera-parameters.html" class="md-footer__link md-footer__link--next" aria-label="Next: Understanding camera parameters">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Understanding camera parameters
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.indexes","navigation.top","navigation.path","toc.follow","search.suggest","search.highlight","navigation.footer","navigation.tracking"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+        <script src="../javascripts/apertura-header.js"></script>
+      
+    
+  </body>
+</html>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Manage variable star targets in Apertura: target details, AAVSO reference charts, known blends and aperture lists for AstroImageJ.">
+        <meta name="description" content="Choose comparison and check stars for variable star photometry. Evaluate reference sequences and generate AstroImageJ aperture lists for your field of view.">
       
       
       
@@ -28,7 +28,7 @@
         
       
       
-      <link rel="icon" href="./assets/branding/logo-light.svg">
+      <link rel="icon" href="./assets/branding/favicon.svg">
       <meta name="generator" content="zensical-0.1.0">
     
     
@@ -196,7 +196,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apertura">
   <meta property="og:title" content="Managing photometry targets - Apertura">
-  <meta property="og:description" content="Manage variable star targets in Apertura: target details, AAVSO reference charts, known blends and aperture lists for AstroImageJ.">
+  <meta property="og:description" content="Choose comparison and check stars for variable star photometry. Evaluate reference sequences and generate AstroImageJ aperture lists for your field of view.">
   <meta property="og:url" content="https://h1ckstead.github.io/apertura/latest/managing-targets.html">
   <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -568,6 +568,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Reference charts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assigning-comparison-and-check-stars-manually" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assigning comparison and check stars manually
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -861,7 +878,7 @@
   <span class="md-ellipsis">
     
   
-  Analyzing an observation
+  Analysing an observation
 
     
   </span>
@@ -980,6 +997,8 @@
       
         
       
+        
+      
     
     
     
@@ -1018,6 +1037,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./add-camera/supported-cameras.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported Canon cameras
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -1134,7 +1180,7 @@
   
   
     <li class="md-nav__item">
-      <a href="./analysis/scientific-interpretation.html" class="md-nav__link">
+      <a href="./analysis/photometry-interpretation.html" class="md-nav__link">
         
   
   
@@ -1210,6 +1256,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Reference charts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assigning-comparison-and-check-stars-manually" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assigning comparison and check stars manually
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1260,7 +1323,7 @@
 
 
 <h1 id="managing-photometry-targets">Managing photometry targets</h1>
-<p>As your observing program grows, you may find yourself following several variable stars with different variability
+<p>As your observing programme grows, you may find yourself following several variable stars with different variability
 periods and observing requirements. Apertura keeps information about each target, its reference charts and your personal
 notes together in one place.</p>
 <h2 id="target-details">Target details</h2>
@@ -1269,35 +1332,53 @@ magnitude range, amplitude, colour index and period, where available. If you wou
 you can open its catalogue entry in SIMBAD directly from this window.</p>
 <p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/targets/del-cep-dark.webp#only-dark"><img alt="del-cep-dark.webp" class="on-glb" src="assets/images/screenshots/targets/del-cep-dark.webp#only-dark" /></a>
 <a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/targets/del-cep-light.webp#only-light"><img alt="del-cep-light.webp" class="on-glb" src="assets/images/screenshots/targets/del-cep-light.webp#only-light" /></a></p>
-<p>Apertura also provides a suggested observing interval based on the AAVSO recommendations for different types of 
-variable stars.<sup id="fnref:aavso-cadence"><a class="footnote-ref" href="#fn:aavso-cadence">1</a></sup> For eclipsing binaries with sufficient catalogue data, Apertura can suggest how 
+<p>Apertura also provides a suggested observing interval based on the AAVSO recommendations for different types of
+variable stars.<sup id="fnref:aavso-cadence"><a class="footnote-ref" href="#fn:aavso-cadence">1</a></sup> For eclipsing binaries with sufficient catalogue data, Apertura can suggest how
 frequently to take measurements during the primary eclipse.</p>
 <p>You can also keep a personal notebook for each target, for example, to record your preferred acquisition settings,
 interesting publications, finder charts or plans for future observations.</p>
 <h2 id="reference-charts">Reference charts</h2>
 <p>You do not need to use the same AAVSO chart for every observation of a star. If you observe with different focal
-lengths, you may find it useful to keep several charts with different fields of view. You can add more charts from the
-target details window and select the one you use most often as the default.</p>
-<p>When you import a chart, Apertura evaluates its reference stars and checks them against the Variable Star Index (VSX).
-Reference stars are divided into three groups:</p>
+lengths, you may find it useful to keep several charts with different fields of view. Click <strong>Add sequence</strong> in the
+target details window to import or create another AAVSO chart, or to create a
+<a href="getting-started.html#creating-a-custom-sequence">custom sequence</a>. Select the one you use most often as the default.</p>
+<p>When you import or add a chart, Apertura evaluates its reference stars and checks them against the Variable Star Index
+(VSX). Reference stars are divided into three groups:</p>
 <ul>
 <li><strong>Preferred</strong> — eligible reference stars within 2.5 magnitudes of the target's catalogue magnitude range.</li>
 <li><strong>Reserve</strong> — eligible reference stars outside this range, which may still be useful when there are few preferred
   references.</li>
-<li><strong>Non-eligible</strong> — stars that do not meet the requirements for use as either comp or check stars.</li>
+<li><strong>Non-eligible</strong> — stars that do not meet the requirements for instrumental use.</li>
 </ul>
-<p>Click <strong>View stars</strong> to inspect the catalogue information, eligibility, warnings and reasons for exclusion of individual
-stars.</p>
+<h3 id="assigning-comparison-and-check-stars-manually">Assigning comparison and check stars manually</h3>
+<p>Apertura normally selects comparison and check stars automatically. However, you may need to use specific reference
+stars recommended for an observing campaign or maintain the same reference selection across several observations.</p>
+<p>Click <strong>Manage stars</strong> to inspect the catalogue information, eligibility, warnings and reasons for exclusion of
+individual stars. The <strong>Rank</strong> column shows how well each star suits your target, with the most suitable stars
+ranking highest. For custom sequences, click <strong>Edit sequence</strong> instead, where you can also add or remove stars and
+rename the sequence.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/targets/del-cep-ref-dark.webp#only-dark"><img alt="del-cep-ref-dark.webp" class="on-glb" src="assets/images/screenshots/targets/del-cep-ref-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/targets/del-cep-ref-light.webp#only-light"><img alt="del-cep-ref-light.webp" class="on-glb" src="assets/images/screenshots/targets/del-cep-ref-light.webp#only-light" /></a></p>
+<p>To help narrow down your selection, you can filter stars by eligibility, magnitude difference, colour difference,
+catalogue V uncertainty and angular distance from the target. Each star can be <strong>Auto</strong>, <strong>Comparison</strong>, <strong>Check</strong> or
+<strong>Excluded</strong>. You can also select several stars and assign them the same role using <strong>Set as comparison</strong>,
+<strong>Set as check</strong> or <strong>Exclude</strong>. You can assign as many or as few roles as you like. Apertura will never use excluded
+stars and fills in any missing roles from the <strong>Auto</strong> stars. If an observing campaign specifies both the comparison
+and check stars, assign them both. If you just don't trust a particular star, exclude it and let Apertura take care
+of everything else.</p>
+<p>Click <strong>Save changes</strong> to use these assignments in subsequent analyses with this reference chart. Each chart can have
+its own reference selection. To return to automatic selection, select the stars, click <strong>Clear role</strong> and save your
+changes. Changing the saved roles does not affect previously completed observations.</p>
 <h2 id="configuring-known-blends">Configuring known blends</h2>
 <p>Depending on your focal length and image resolution, neighbouring stars may appear so close together that their light
 falls within the same photometric aperture. This makes the measured star appear brighter than it actually is. If you
-notice this in your images, you can double-click a reference star in the <strong>View stars</strong> window and record one of two types
-of blends:</p>
+notice this in your images, you can double-click a reference star in the <strong>Manage stars</strong> window and record one of two
+types of blends:</p>
 <ul>
 <li><strong>Target blend</strong> — the reference star contaminates the measurements of your target. Apertura excludes this star from
   aperture exports and can use its catalogue magnitude to estimate and correct the contaminating flux during analysis.</li>
 <li><strong>Reference blend</strong> — the reference star itself is contaminated by another star and should not be used for photometry.
-  You do not need to know the identity of the contaminating star. It is enough to recognize from your images that the
+  You do not need to know the identity of the contaminating star. It is enough to recognise from your images that the
   reference cannot be measured reliably.</li>
 </ul>
 <p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/targets/del-cep-blend-dark.webp#only-dark"><img alt="del-cep-blend-dark.webp" class="on-glb" src="assets/images/screenshots/targets/del-cep-blend-dark.webp#only-dark" /></a>
@@ -1306,10 +1387,10 @@ of blends:</p>
 the target.</p>
 <h2 id="exporting-apertures">Exporting apertures</h2>
 <p>Apertura can save you the time of locating and placing apertures on individual reference stars in your photometry
-software or help with studying the field. Click <strong>Export apertures</strong> and choose between AstroImageJ apertures (<code>.txt</code>) 
+software or help with studying the field. Click <strong>Export apertures</strong> and choose between AstroImageJ apertures (<code>.txt</code>)
 and Siril annotations (<code>.csv</code>).</p>
-<p>You can export stars from the entire reference chart or limit the selection to a plate-solved FITS image. The latter is
-particularly useful when your image covers only part of the chart. You can also specify a border margin to avoid
+<p>You can export stars from the entire reference sequence or limit the selection to a plate-solved FITS image. The latter
+is particularly useful when your image covers only part of the chart. You can also specify a border margin to avoid
 including stars too close to the edges of the image.</p>
 <p>Depending on the number of reference stars available, you can choose one of the following selection modes:</p>
 <ul>
@@ -1320,6 +1401,7 @@ including stars too close to the edges of the image.</p>
 <li><strong>All eligible references</strong> — useful when you have relatively few reference stars available.</li>
 <li><strong>Custom</strong> — allows you to select individual stars yourself.</li>
 </ul>
+<p>The export list shows the roles you have assigned, and excluded stars are never exported.</p>
 <p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/targets/del-cep-export-ap-dark.webp#only-dark"><img alt="del-cep-export-ap-dark.webp" class="on-glb" src="assets/images/screenshots/targets/del-cep-export-ap-dark.webp#only-dark" /></a>
 <a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/targets/del-cep-export-ap-light.webp#only-light"><img alt="del-cep-export-ap-light.webp" class="on-glb" src="assets/images/screenshots/targets/del-cep-export-ap-light.webp#only-light" /></a></p>
 <p>Once you have exported the aperture list, see <a href="measuring-stars-with-astroimagej.html">Measuring stars with AstroImageJ</a>

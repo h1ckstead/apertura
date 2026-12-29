@@ -14,6 +14,14 @@ Click any observation in the table to highlight its measurements on the light cu
 
 By default, rejected measurements are hidden from the light curve. You can display them by selecting **Show rejected**.
 
+## Importing historical photometry
+
+Observed your target long before Apertura came along, or curious how your measurements compare with those of other observers? Click **Import…** and choose a file downloaded from [AAVSO Photometry Search](<https://apps.aavso.org/v2/data/search/photometry/>) (CSV or JSON) or [BAA VSS](<https://britastro.org/vssdb/data.php>) (CSV). The imported measurements appear on the light curve alongside your own.
+
+[![obs-imported-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark>) [![obs-imported-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-light.webp#only-light>)
+
+Click **Imported data…** to browse the imported measurements and hide or delete the ones you don't need.
+
 ## Revisiting an observation
 
 Click the eye icon to open the saved photometry report. You can also use the notebook icon to update your observing conditions and notes, perhaps after taking another look at your science images.
@@ -28,8 +36,12 @@ Apertura keeps one observation per target per observing date. A time series can 
 
 ## Reporting your measurements
 
-If you would like to contribute your observations to the AAVSO, you can prepare reports covering several targets and observing nights at once by clicking **Report measurements**.
+If you would like to contribute your observations to the AAVSO, you can prepare reports covering several targets and observing nights at once by clicking **Report…**.
 
 [![aavso-report-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-dark.webp#only-dark>) [![aavso-report-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-light.webp#only-light>)
 
 See [Reporting observations](<https://h1ckstead.github.io/apertura/latest/reporting-observations.html>) for more information.
+
+## Exporting your measurements
+
+You can export your measurements from several targets and observing nights as a single CSV file by clicking **Export…**.

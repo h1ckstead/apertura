@@ -7,6 +7,9 @@
         <loc>https://h1ckstead.github.io/apertura/latest/add-camera/measure-your-camera.html</loc>
       </url>
       <url>
+        <loc>https://h1ckstead.github.io/apertura/latest/add-camera/supported-cameras.html</loc>
+      </url>
+      <url>
         <loc>https://h1ckstead.github.io/apertura/latest/add-camera/understanding-camera-parameters.html</loc>
       </url>
       <url>
@@ -19,10 +22,10 @@
         <loc>https://h1ckstead.github.io/apertura/latest/analysis/measurement-eligibility.html</loc>
       </url>
       <url>
-        <loc>https://h1ckstead.github.io/apertura/latest/analysis/reference-selection.html</loc>
+        <loc>https://h1ckstead.github.io/apertura/latest/analysis/photometry-interpretation.html</loc>
       </url>
       <url>
-        <loc>https://h1ckstead.github.io/apertura/latest/analysis/scientific-interpretation.html</loc>
+        <loc>https://h1ckstead.github.io/apertura/latest/analysis/reference-selection.html</loc>
       </url>
       <url>
         <loc>https://h1ckstead.github.io/apertura/latest/analysis/uncertainty.html</loc>

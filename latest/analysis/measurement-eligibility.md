@@ -2,7 +2,7 @@
 
 Before Apertura can calculate a target's magnitude, it needs to establish which imported measurements and reference stars can be trusted. It checks the detector measurements, identifies the stars behind the imported aperture labels, and looks for light from neighbouring stars that could distort the results. These steps take place before comparison and check stars are selected.
 
-For the imported measurements, practical review steps and blend-detection limitations, see [Analyzing an observation](<https://h1ckstead.github.io/apertura/latest/analysis/analyzing-an-observation.html>).
+For the imported measurements, practical review steps and blend-detection limitations, see [Analysing an observation](<https://h1ckstead.github.io/apertura/latest/analysis/analyzing-an-observation.html>).
 
 ## Checking the measurements
 
@@ -28,7 +28,7 @@ Here, `nₐₚ` is the number of source-aperture pixels and `nₛₖᵧ` the num
 
 Normally `S_noise = S`. When a target blend correction is applied, `S` uses the corrected flux, while `S_noise` uses the original measured flux: photons from the contaminant still contributed shot noise.
 
-SNR requires a positive source signal, a positive sky-pixel count and positive calculated variance. The minimum reference-star SNR is 20 by default. A lower target SNR is assessed during [interpretation](<https://h1ckstead.github.io/apertura/latest/analysis/scientific-interpretation.html#review-criteria>). The conversion from SNR to magnitude uncertainty is described in [Magnitude uncertainty](<https://h1ckstead.github.io/apertura/latest/analysis/uncertainty.html>).
+SNR requires a positive source signal, a positive sky-pixel count and positive calculated variance. The minimum reference-star SNR is 20 by default. A lower target SNR is assessed during [interpretation](<https://h1ckstead.github.io/apertura/latest/analysis/photometry-interpretation.html#review-criteria>). The conversion from SNR to magnitude uncertainty is described in [Magnitude uncertainty](<https://h1ckstead.github.io/apertura/latest/analysis/uncertainty.html>).
 
 ## Identifying the reference stars
 
@@ -46,7 +46,7 @@ The position of an imported aperture is the median right ascension and median de
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">   <mi>h</mi><mo>=</mo><msup><mrow><mi>sin</mi><mrow><mo>(</mo><mfrac><mrow><mi>Δ</mi><mi>δ</mi></mrow><mn>2</mn></mfrac><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>+</mo><mrow><mi>cos</mi><mrow><mo>(</mo><msub><mi>δ</mi><mn>1</mn></msub><mo>)</mo></mrow></mrow><mrow><mi>cos</mi><mrow><mo>(</mo><msub><mi>δ</mi><mn>2</mn></msub><mo>)</mo></mrow></mrow><msup><mrow><mi>sin</mi><mrow><mo>(</mo><mfrac><mrow><mi>Δ</mi><mi>α</mi></mrow><mn>2</mn></mfrac><mo>)</mo></mrow></mrow><mn>2</mn></msup> </math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">   <mi>θ</mi><mo>=</mo><mn>2</mn><mrow><mi>arcsin</mi><mrow><mo>(</mo><msqrt><mi>h</mi></msqrt><mo>)</mo></mrow></mrow> </math>
 
-Here Δα and Δδ are the differences in right ascension and declination. The separation θ is converted to arcseconds for matching. By default the nearest catalogue star must be within 30 arcseconds, and its separation must be at least 3 arcseconds smaller than that of the next-nearest candidate.
+Here Δα and Δδ are the differences in right ascension and declination. The separation θ is converted to arcseconds for matching. By default, the nearest catalogue star must be within 30 arcseconds, and its separation must be at least 3 arcseconds smaller than that of the next-nearest candidate.
 
 #### Field correction
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="How Apertura selects comparison and check stars for differential photometry, automatically or manually, and which exposures the selection can use.">
+        <meta name="description" content="How Apertura uses brightness, signal-to-noise ratio and coverage across exposures to select comparison and check stars for differential photometry.">
       
       
       
@@ -28,7 +28,7 @@
         
       
       
-      <link rel="icon" href="../assets/branding/logo-light.svg">
+      <link rel="icon" href="../assets/branding/favicon.svg">
       <meta name="generator" content="zensical-0.1.0">
     
     
@@ -196,7 +196,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apertura">
   <meta property="og:title" content="Reference star selection - Apertura">
-  <meta property="og:description" content="How Apertura selects comparison and check stars for differential photometry, automatically or manually, and which exposures the selection can use.">
+  <meta property="og:description" content="How Apertura uses brightness, signal-to-noise ratio and coverage across exposures to select comparison and check stars for differential photometry.">
   <meta property="og:url" content="https://h1ckstead.github.io/apertura/latest/analysis/reference-selection.html">
   <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -768,7 +768,7 @@
   <span class="md-ellipsis">
     
   
-  Analyzing an observation
+  Analysing an observation
 
     
   </span>
@@ -889,6 +889,8 @@
       
         
       
+        
+      
     
     
     
@@ -927,6 +929,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../add-camera/supported-cameras.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported Canon cameras
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -1023,6 +1052,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#automatic-reference-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Automatic reference selection
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Automatic reference selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#finding-references-of-suitable-brightness" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1032,8 +1073,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#assigning-comparisons-and-checks" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1043,8 +1084,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#keeping-a-consistent-set-of-stars-and-exposures" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1080,6 +1121,22 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-reference-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manual reference selection
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -1153,7 +1210,7 @@
   
   
     <li class="md-nav__item">
-      <a href="./scientific-interpretation.html" class="md-nav__link">
+      <a href="./photometry-interpretation.html" class="md-nav__link">
         
   
   
@@ -1210,6 +1267,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#automatic-reference-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Automatic reference selection
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Automatic reference selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#finding-references-of-suitable-brightness" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1219,8 +1288,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#assigning-comparisons-and-checks" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1230,8 +1299,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#keeping-a-consistent-set-of-stars-and-exposures" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1267,6 +1336,22 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-reference-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manual reference selection
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -1324,12 +1409,14 @@
       
         
       
+        
+      
     
     
     
     
       <li class="md-path__item">
-        <a href="./measurement-eligibility.html" class="md-path__link">
+        <a href="../add-camera/supported-cameras.html" class="md-path__link">
           
   
   <span class="md-ellipsis">
@@ -1353,6 +1440,7 @@
 
 
 <h1 id="reference-star-selection">Reference star selection</h1>
+<h2 id="automatic-reference-selection">Automatic reference selection</h2>
 <p>After the imported measurements have passed technical screening, the reference apertures have been identified, and any
 approved target-blend correction has been applied, Apertura needs to decide which stars will support the magnitude
 calculation. It chooses comparison stars to establish the magnitude scale and check stars to assess the result
@@ -1360,7 +1448,7 @@ independently. It also determines which exposures can be used with that selectio
 <p>These decisions are closely related. A star may be suitable in brightness and signal-to-noise ratio but missing from
 several exposures. Keeping it could mean discarding otherwise usable target measurements. Apertura considers these
 trade-offs together before calculating any magnitudes.</p>
-<h2 id="finding-references-of-suitable-brightness">Finding references of suitable brightness</h2>
+<h3 id="finding-references-of-suitable-brightness">Finding references of suitable brightness</h3>
 <p>A reference star of similar brightness to the target is more likely to provide a useful measurement under the same
 observing conditions. Apertura first considers stars within 1.0 mag of the target, then expands the range to 2.5 mag
 if necessary, and finally allows an unrestricted brightness range when a suitable ensemble cannot otherwise be
@@ -1383,7 +1471,7 @@ differences across exposures where both stars have usable measurements:</p>
 <p>Taking the absolute difference before calculating the median prevents brighter and fainter measurements from
 cancelling one another. Apertura applies its brightness ranges to this distance. For practical examples and the
 AAVSO recommendations, see <a href="understanding-the-result.html#finding-references-of-suitable-brightness">Understanding the result</a>.</p>
-<h2 id="assigning-comparisons-and-checks">Assigning comparisons and checks</h2>
+<h3 id="assigning-comparisons-and-checks">Assigning comparisons and checks</h3>
 <p>Comparison stars establish the magnitude scale. Check stars are measured against that same scale, but none of them
 contributes to the comparison ensemble. This allows their measured behaviour to provide an independent assessment of
 the result.</p>
@@ -1396,7 +1484,7 @@ separation and catalogue V uncertainty also taken into account. Of the reserved 
 target in observed brightness becomes the primary check. It provides the repeatability estimate used for time-series
 measurement uncertainty when the conditions in <a href="uncertainty.html">Magnitude uncertainty</a> are met. All checks remain independent and are
 evaluated when interpreting the results.</p>
-<h2 id="keeping-a-consistent-set-of-stars-and-exposures">Keeping a consistent set of stars and exposures</h2>
+<h3 id="keeping-a-consistent-set-of-stars-and-exposures">Keeping a consistent set of stars and exposures</h3>
 <p>Changing the comparison ensemble between exposures can introduce a change in zero point that resembles real target
 variability. Apertura therefore selects stars and exposures together: every selected comparison and check must have a
 valid measurement in every retained frame.</p>
@@ -1453,7 +1541,7 @@ counted across the entire selected set of references. The budget is shared: it i
 Apertura can do so only if that frame fits within the <strong>total</strong> loss budget. If the entire observation consisted of just
 these five frames, the normal 5% budget would permit <strong>no</strong> discarded frames, so Apertura would need to choose a
 different reference set unless the minimum-configuration exception applied.</p>
-<h3 id="selecting-the-common-frames">Selecting the common frames</h3>
+<h4 id="selecting-the-common-frames">Selecting the common frames</h4>
 <p>Let <code>N</code> be the number of frames with a valid target measurement before reference stars and exposures are selected. Apertura calculates the normal frame-loss budget and the minimum retained count as follows:</p>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <mi>B</mi><mo>=</mo><mo>⌊</mo><mn>0.05</mn><mi>N</mi><mo>⌋</mo>
@@ -1469,7 +1557,7 @@ whether a suitable comparison/check pair is available to avoid falling back unne
 <p>Apertura makes these decisions from measurement validity, brightness and reference evidence. It does <strong>not</strong> choose a
 comparison set because it happens to produce the smoothest-looking target light curve. The same input produces the
 same selection, although the search does not guarantee the largest mathematically possible subset of stars.</p>
-<h3 id="when-the-field-has-too-little-shared-coverage">When the field has too little shared coverage</h3>
+<h4 id="when-the-field-has-too-little-shared-coverage">When the field has too little shared coverage</h4>
 <p>Some observations cannot retain even the minimum combination of one comparison and one check within the normal budget.
 Apertura has a narrowly defined exception for such cases: <strong>only when every eligible comparison/check pair would exceed
 the 5% limit</strong>, it chooses the pair sharing the greatest number of valid frames. More references can then be added only
@@ -1479,6 +1567,17 @@ rule. It does not relax the requirements for valid measurements or make changing
 frame acceptable.</p>
 <p>Once this step is complete, Apertura fixes the selected comparisons, checks, and retained frames for the subsequent
 differential-photometry calculation.</p>
+<h2 id="manual-reference-selection">Manual reference selection</h2>
+<p>When comparison and check stars are assigned manually, Apertura does not apply the automatic brightness ranges,
+preferred reference counts or the 5% frame-loss budget.</p>
+<p>The requirements for reference eligibility and measurement validity remain unchanged. An assigned reference that does
+not meet these requirements is excluded, and the reason is included in the photometry report. Apertura does not replace
+excluded references with automatically selected stars.</p>
+<p>Apertura retains all eligible assigned references with usable measurements and selects the common frames in which the
+target and all these references have valid measurements. The analysis cannot proceed if no comparison, no independent
+check or no common valid frame remains.</p>
+<p>The primary check is selected in the same way as during automatic selection. The calculation of magnitudes and their
+uncertainties also follows the same rules.</p>
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Browse your variable star observations in Apertura: historical light curves for each target, saved analysis results and measurements ready for AAVSO reporting.">
+        <meta name="description" content="Explore your targets&#x27; light curves, revisit previous analyses and compare your observations with historical photometry from the AAVSO and BAA.">
       
       
       
@@ -28,7 +28,7 @@
         
       
       
-      <link rel="icon" href="./assets/branding/logo-light.svg">
+      <link rel="icon" href="./assets/branding/favicon.svg">
       <meta name="generator" content="zensical-0.1.0">
     
     
@@ -196,7 +196,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apertura">
   <meta property="og:title" content="Managing observations - Apertura">
-  <meta property="og:description" content="Browse your variable star observations in Apertura: historical light curves for each target, saved analysis results and measurements ready for AAVSO reporting.">
+  <meta property="og:description" content="Explore your targets&#x27; light curves, revisit previous analyses and compare your observations with historical photometry from the AAVSO and BAA.">
   <meta property="og:url" content="https://h1ckstead.github.io/apertura/latest/managing-observations.html">
   <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -768,7 +768,7 @@
   <span class="md-ellipsis">
     
   
-  Analyzing an observation
+  Analysing an observation
 
     
   </span>
@@ -895,6 +895,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#importing-historical-photometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Importing historical photometry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#revisiting-an-observation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -910,6 +921,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Reporting your measurements
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exporting-your-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exporting your measurements
       </span>
     </span>
   </a>
@@ -969,6 +991,8 @@
       
         
       
+        
+      
     
     
     
@@ -1007,6 +1031,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./add-camera/supported-cameras.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported Canon cameras
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -1123,7 +1174,7 @@
   
   
     <li class="md-nav__item">
-      <a href="./analysis/scientific-interpretation.html" class="md-nav__link">
+      <a href="./analysis/photometry-interpretation.html" class="md-nav__link">
         
   
   
@@ -1191,6 +1242,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#importing-historical-photometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Importing historical photometry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#revisiting-an-observation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1206,6 +1268,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Reporting your measurements
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exporting-your-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exporting your measurements
       </span>
     </span>
   </a>
@@ -1253,6 +1326,14 @@ curve and hover over individual measurements to see their magnitudes and uncerta
 <p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/my-observations/my-obs-selected-dark.webp#only-dark"><img alt="my-obs-selected-dark.webp" class="on-glb" src="assets/images/screenshots/my-observations/my-obs-selected-dark.webp#only-dark" /></a>
 <a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/my-observations/my-obs-selected-light.webp#only-light"><img alt="my-obs-selected-light.webp" class="on-glb" src="assets/images/screenshots/my-observations/my-obs-selected-light.webp#only-light" /></a></p>
 <p>By default, rejected measurements are hidden from the light curve. You can display them by selecting <strong>Show rejected</strong>.</p>
+<h2 id="importing-historical-photometry">Importing historical photometry</h2>
+<p>Observed your target long before Apertura came along, or curious how your measurements compare with those of other
+observers? Click <strong>Import…</strong> and choose a file downloaded from
+<a href="https://apps.aavso.org/v2/data/search/photometry/">AAVSO Photometry Search</a> (CSV or JSON) or
+<a href="https://britastro.org/vssdb/data.php">BAA VSS</a> (CSV). The imported measurements appear on the light curve alongside your own.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark"><img alt="obs-imported-dark.webp" class="on-glb" src="assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/my-observations/obs-imported-light.webp#only-light"><img alt="obs-imported-light.webp" class="on-glb" src="assets/images/screenshots/my-observations/obs-imported-light.webp#only-light" /></a></p>
+<p>Click <strong>Imported data…</strong> to browse the imported measurements and hide or delete the ones you don't need.</p>
 <h2 id="revisiting-an-observation">Revisiting an observation</h2>
 <p>Click the eye icon to open the saved photometry report. You can also use the notebook icon to update your observing
 conditions and notes, perhaps after taking another look at your science images.</p>
@@ -1267,10 +1348,13 @@ within that observation. If you analyse the same target and date again, Apertura
 previously saved observation.</p>
 <h2 id="reporting-your-measurements">Reporting your measurements</h2>
 <p>If you would like to contribute your observations to the AAVSO, you can prepare reports covering several targets and
-observing nights at once by clicking <strong>Report measurements</strong>.</p>
+observing nights at once by clicking <strong>Report…</strong>.</p>
 <p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/my-observations/aavso-report-dark.webp#only-dark"><img alt="aavso-report-dark.webp" class="on-glb" src="assets/images/screenshots/my-observations/aavso-report-dark.webp#only-dark" /></a>
 <a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/my-observations/aavso-report-light.webp#only-light"><img alt="aavso-report-light.webp" class="on-glb" src="assets/images/screenshots/my-observations/aavso-report-light.webp#only-light" /></a></p>
 <p>See <a href="reporting-observations.html">Reporting observations</a> for more information.</p>
+<h2 id="exporting-your-measurements">Exporting your measurements</h2>
+<p>You can export your measurements from several targets and observing nights as a single CSV file by clicking
+<strong>Export…</strong>.</p>
 
 
 

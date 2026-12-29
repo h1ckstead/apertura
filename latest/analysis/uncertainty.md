@@ -58,11 +58,11 @@ The formal model assumes the fitted iterative weights are fixed. It does not pro
 
 Apertura compares the observed check-star residual scatter with the scatter predicted by the detector model. This produces a **check-based inflation factor** with a minimum of one. It can increase the formal uncertainty but cannot shrink it. The factor is estimated from available check measurements across the session; it does **not** require three exposures in every time-series measurement. Because the same factor applies across the session, it does not change the relative exposure weights within a measurement. It is not applied a second time to an already valid empirical MERR.
 
-For each check star with at least three valid residuals and positive formal uncertainties, Apertura normalizes its median-centred residuals by the formal uncertainty of that check (including the comparison ensemble):
+For each check star with at least three valid residuals and positive formal uncertainties, Apertura normalises its median-centred residuals by the formal uncertainty of that check (including the comparison ensemble):
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">   <msub><mi>z</mi><mrow><mi>j</mi><mrow><mo>,</mo><mi>t</mi></mrow></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>j</mi><mrow><mo>,</mo><mi>t</mi></mrow></mrow></msub><mo>−</mo><mrow><mi>median</mi><mrow><mo>(</mo><msub><mi>r</mi><mi>j</mi></msub><mo>)</mo></mrow></mrow></mrow><msub><mi>σ</mi><mrow><mtext>check, formal</mtext><mrow><mo>,</mo><mi>j</mi></mrow><mrow><mo>,</mo><mi>t</mi></mrow></mrow></msub></mfrac> </math>
 
-For each check, Apertura estimates the scatter of the normalized residuals using the median absolute deviation (MAD). This gives a robust measure of how much the observed scatter differs from the noise prediction:
+For each check, Apertura estimates the scatter of the normalised residuals using the median absolute deviation (MAD). This gives a robust measure of how much the observed scatter differs from the noise prediction:
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">   <msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><mn>1.4826</mn><mo>×</mo><mrow><mi>median</mi><mrow><mo>(</mo><mrow><mo>|</mo><mrow><msub><mi>z</mi><mrow><mi>j</mi><mrow><mo>,</mo><mi>t</mi></mrow></mrow></msub><mo>−</mo><mrow><mi>median</mi><mrow><mo>(</mo><msub><mi>z</mi><mi>j</mi></msub><mo>)</mo></mrow></mrow></mrow><mo>|</mo></mrow><mo>)</mo></mrow></mrow> </math>
 
@@ -88,7 +88,7 @@ When a repeatability estimate is unavailable, Apertura uses the formal estimate,
 
 ## Systematic contributions
 
-MERR describes random measurement uncertainty. The formal model does not account for all possible systematic effects, such as shared catalogue-scale offsets or colour-related TG–V differences. Apertura records the uncertainty of an applied blend correction separately and assesses it during [interpretation](<https://h1ckstead.github.io/apertura/latest/analysis/scientific-interpretation.html#review-criteria>).
+MERR describes random measurement uncertainty. The formal model does not account for all possible systematic effects, such as shared catalogue-scale offsets or colour-related TG–V differences. Apertura records the uncertainty of an applied blend correction separately and assesses it during [interpretation](<https://h1ckstead.github.io/apertura/latest/analysis/photometry-interpretation.html#review-criteria>).
 
 For guidance on interpreting systematic effects and measurement uncertainty, see [Understanding the result](<https://h1ckstead.github.io/apertura/latest/analysis/understanding-the-result.html#other-uncertainty-evidence>).
 

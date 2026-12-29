@@ -1,10 +1,12 @@
 # Reference star selection
 
+## Automatic reference selection
+
 After the imported measurements have passed technical screening, the reference apertures have been identified, and any approved target-blend correction has been applied, Apertura needs to decide which stars will support the magnitude calculation. It chooses comparison stars to establish the magnitude scale and check stars to assess the result independently. It also determines which exposures can be used with that selection.
 
 These decisions are closely related. A star may be suitable in brightness and signal-to-noise ratio but missing from several exposures. Keeping it could mean discarding otherwise usable target measurements. Apertura considers these trade-offs together before calculating any magnitudes.
 
-## Finding references of suitable brightness
+### Finding references of suitable brightness
 
 A reference star of similar brightness to the target is more likely to provide a useful measurement under the same observing conditions. Apertura first considers stars within 1.0 mag of the target, then expands the range to 2.5 mag if necessary, and finally allows an unrestricted brightness range when a suitable ensemble cannot otherwise be retained. Each selected reference measurement must have SNR of at least 20.
 
@@ -22,7 +24,7 @@ Here, `Fref` is the candidate's net flux and `Ftarget` is the target's net flux,
 
 Taking the absolute difference before calculating the median prevents brighter and fainter measurements from cancelling one another. Apertura applies its brightness ranges to this distance. For practical examples and the AAVSO recommendations, see [Understanding the result](<https://h1ckstead.github.io/apertura/latest/analysis/understanding-the-result.html#finding-references-of-suitable-brightness>).
 
-## Assigning comparisons and checks
+### Assigning comparisons and checks
 
 Comparison stars establish the magnitude scale. Check stars are measured against that same scale, but none of them contributes to the comparison ensemble. This allows their measured behaviour to provide an independent assessment of the result.
 
@@ -30,7 +32,7 @@ Apertura requires at least one comparison and one distinct check. It prefers at 
 
 The choice of checks is guided primarily by observed brightness similarity to the target, with colour, angular separation and catalogue V uncertainty also taken into account. Of the reserved checks, the one closest to the target in observed brightness becomes the primary check. It provides the repeatability estimate used for time-series measurement uncertainty when the conditions in [Magnitude uncertainty](<https://h1ckstead.github.io/apertura/latest/analysis/uncertainty.html>) are met. All checks remain independent and are evaluated when interpreting the results.
 
-## Keeping a consistent set of stars and exposures
+### Keeping a consistent set of stars and exposures
 
 Changing the comparison ensemble between exposures can introduce a change in zero point that resembles real target variability. Apertura therefore selects stars and exposures together: every selected comparison and check must have a valid measurement in every retained frame.
 
@@ -47,7 +49,7 @@ The following example shows why the frame decision depends on the full set of se
 
 If these were five exposures within a longer observation, retaining all three stars would require removing frame 3. Apertura can do so only if that frame fits within the **total** loss budget. If the entire observation consisted of just these five frames, the normal 5% budget would permit **no** discarded frames, so Apertura would need to choose a different reference set unless the minimum-configuration exception applied.
 
-### Selecting the common frames
+#### Selecting the common frames
 
 Let `N` be the number of frames with a valid target measurement before reference stars and exposures are selected. Apertura calculates the normal frame-loss budget and the minimum retained count as follows:
 
@@ -59,10 +61,20 @@ Apertura compares the frames in which each candidate has a valid measurement to 
 
 Apertura makes these decisions from measurement validity, brightness and reference evidence. It does **not** choose a comparison set because it happens to produce the smoothest-looking target light curve. The same input produces the same selection, although the search does not guarantee the largest mathematically possible subset of stars.
 
-### When the field has too little shared coverage
+#### When the field has too little shared coverage
 
 Some observations cannot retain even the minimum combination of one comparison and one check within the normal budget. Apertura has a narrowly defined exception for such cases: **only when every eligible comparison/check pair would exceed the 5% limit**, it chooses the pair sharing the greatest number of valid frames. More references can then be added only if they require no additional frame loss.
 
 This avoids rejecting an observation solely because its sparse reference coverage cannot meet the ordinary allocation rule. It does not relax the requirements for valid measurements or make changing reference membership from frame to frame acceptable.
 
 Once this step is complete, Apertura fixes the selected comparisons, checks, and retained frames for the subsequent differential-photometry calculation.
+
+## Manual reference selection
+
+When comparison and check stars are assigned manually, Apertura does not apply the automatic brightness ranges, preferred reference counts or the 5% frame-loss budget.
+
+The requirements for reference eligibility and measurement validity remain unchanged. An assigned reference that does not meet these requirements is excluded, and the reason is included in the photometry report. Apertura does not replace excluded references with automatically selected stars.
+
+Apertura retains all eligible assigned references with usable measurements and selects the common frames in which the target and all these references have valid measurements. The analysis cannot proceed if no comparison, no independent check or no common valid frame remains.
+
+The primary check is selected in the same way as during automatic selection. The calculation of magnitudes and their uncertainties also follows the same rules.

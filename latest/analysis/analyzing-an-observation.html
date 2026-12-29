@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Analyze a variable star observation in Apertura: load AstroImageJ measurements, choose single observation or time series, run the analysis and review the results.">
+        <meta name="description" content="Analyse AstroImageJ measurements with automatic reference star selection, ensemble differential photometry, uncertainty estimates and measurement quality checks.">
       
       
       
@@ -28,14 +28,14 @@
         
       
       
-      <link rel="icon" href="../assets/branding/logo-light.svg">
+      <link rel="icon" href="../assets/branding/favicon.svg">
       <meta name="generator" content="zensical-0.1.0">
     
     
   
     
       
-        <title>Analyzing an observation - Apertura</title>
+        <title>Analysing an observation - Apertura</title>
       
     
   
@@ -195,8 +195,8 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apertura">
-  <meta property="og:title" content="Analyzing an observation - Apertura">
-  <meta property="og:description" content="Analyze a variable star observation in Apertura: load AstroImageJ measurements, choose single observation or time series, run the analysis and review the results.">
+  <meta property="og:title" content="Analysing an observation - Apertura">
+  <meta property="og:description" content="Analyse AstroImageJ measurements with automatic reference star selection, ensemble differential photometry, uncertainty estimates and measurement quality checks.">
   <meta property="og:url" content="https://h1ckstead.github.io/apertura/latest/analysis/analyzing-an-observation.html">
   <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -292,7 +292,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Analyzing an observation
+              Analysing an observation
             
           </span>
         </div>
@@ -781,7 +781,7 @@
   <span class="md-ellipsis">
     
   
-  Analyzing an observation
+  Analysing an observation
 
     
   </span>
@@ -798,7 +798,7 @@
   <span class="md-ellipsis">
     
   
-  Analyzing an observation
+  Analysing an observation
 
     
   </span>
@@ -869,6 +869,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#choosing-reference-stars" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Choosing reference stars
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#observing-conditions-and-notes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -924,10 +935,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#review-your-results" class="md-nav__link">
+  <a href="#analysis-results" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Review your results
+        Analysis results
       </span>
     </span>
   </a>
@@ -1049,6 +1060,8 @@
       
         
       
+        
+      
     
     
     
@@ -1087,6 +1100,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../add-camera/supported-cameras.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported Canon cameras
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -1203,7 +1243,7 @@
   
   
     <li class="md-nav__item">
-      <a href="./scientific-interpretation.html" class="md-nav__link">
+      <a href="./photometry-interpretation.html" class="md-nav__link">
         
   
   
@@ -1305,6 +1345,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#choosing-reference-stars" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Choosing reference stars
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#observing-conditions-and-notes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1360,10 +1411,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#review-your-results" class="md-nav__link">
+  <a href="#analysis-results" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Review your results
+        Analysis results
       </span>
     </span>
   </a>
@@ -1446,12 +1497,12 @@
                   
 
 
-<h1 id="analyzing-an-observation">Analyzing an observation</h1>
+<h1 id="analysing-an-observation">Analysing an observation</h1>
 <p>Once you have prepared your images and performed aperture photometry in AstroImageJ, you are ready to analyse your
 observation in Apertura. If you still need to prepare your measurement table, see
 <a href="../measuring-stars-with-astroimagej.html">Measuring stars with AstroImageJ</a>.</p>
 <h2 id="load-your-measurements">Load your measurements</h2>
-<p>Open the <strong>Analyzer</strong> tab, click <strong>Load AIJ measurements</strong> and select the measurements table exported from AstroImageJ. Apertura
+<p>Open the <strong>Analyser</strong> tab, click <strong>Load AIJ measurements</strong> and select the measurement table exported from AstroImageJ. Apertura
 will try to identify your target using its coordinates and select the corresponding default reference chart and camera
 profile.</p>
 <p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/analysis-empty-dark.webp#only-dark"><img alt="analysis-empty-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/analysis-empty-dark.webp#only-dark" /></a>
@@ -1475,7 +1526,7 @@ and reference chart to analyse the observation.</p>
 You can choose a different mode each time you observe the same star.</p>
 <h3 id="time-series-binning">Time-series binning</h3>
 <p>When analysing a time series, use the <strong>Bin</strong> field to choose the maximum number of consecutive retained exposures to
-combine into one measurement. </p>
+combine into one measurement.</p>
 <p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/time-series-dark.webp#only-dark"><img alt="time-series-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/time-series-dark.webp#only-dark" /></a>
 <a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/time-series-light.webp#only-light"><img alt="time-series-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/time-series-light.webp#only-light" /></a></p>
 <p>The default is <strong>1</strong>, meaning one exposure per measurement. This suits a typical DSLR
@@ -1494,6 +1545,20 @@ exposure interval</strong>. At the end of each observing segment, a shorter inco
 burst. A short or irregular series may therefore yield fewer points than the exposure count divided by bin size would
 suggest.</p>
 </div>
+<h3 id="choosing-reference-stars">Choosing reference stars</h3>
+<p>By default, Apertura selects comparison and check stars automatically. If you have assigned roles to the stars in your
+reference chart, Apertura uses them instead. If you would like a different reference selection for this observation,
+click <strong>Star roles…</strong>, change the roles and choose how to apply them:</p>
+<ul>
+<li><strong>Use for this analysis only</strong> — useful when you need a different set of references for a particular observation
+  without changing the saved roles.</li>
+<li><strong>Save permanently to sequence</strong> — saves your selection for this and subsequent observations with the same reference
+  chart.</li>
+<li><strong>Use automatic selection</strong> — lets Apertura select references automatically for this observation without changing
+  the saved roles.</li>
+</ul>
+<p>To restore automatic selection permanently, clear all assigned roles and click <strong>Clear saved sequence roles</strong>. Regardless
+of how you select your reference stars, their measurements must meet the same scientific eligibility requirements.</p>
 <h3 id="observing-conditions-and-notes">Observing conditions and notes</h3>
 <p>You can include information about the observing conditions and keep notes about your session by clicking
 <strong>Add conditions &amp; notes</strong>. Perhaps you encountered some clouds or haze, your target was low on the horizon, or you were
@@ -1505,39 +1570,40 @@ worth remembering about the session. If you want to include your notes in the AA
 <a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/conditions-light.webp#only-light"><img alt="conditions-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/conditions-light.webp#only-light" /></a></p>
 <p>Conditions and notes are optional and have no effect on the calculated magnitudes.</p>
 <h2 id="run-the-analysis">Run the analysis</h2>
-<p>Click <strong>Analyze</strong> to start photometry. Apertura will evaluate your measurements, select suitable comparison and check
-stars, calculate the magnitude of your target and prepare a photometry report.</p>
+<p>Click <strong>Analyse</strong> to start photometry. Apertura will evaluate your measurements, establish the comparison ensemble and
+independent check stars, calculate the magnitude of your target and prepare a photometry report.</p>
 <p>Depending on your data, Apertura may occasionally need your help before it can continue.</p>
 <h3 id="identifying-unknown-stars">Identifying unknown stars</h3>
-<p>Apertura uses the coordinates of the stars measured in AstroImageJ to identify them in your reference chart. Sometimes 
+<p>Apertura uses the coordinates of the stars measured in AstroImageJ to identify them in your reference chart. Sometimes
 it may not be able to identify a star confidently and will ask you to help.</p>
 <p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/unmatched-ref-dark.webp#only-dark"><img alt="unmatched-ref-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/unmatched-ref-dark.webp#only-dark" /></a>
 <a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/unmatched-ref-light.webp#only-light"><img alt="unmatched-ref-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/unmatched-ref-light.webp#only-light" /></a></p>
-<p>Use the aperture label (for example, <code>C7</code>) to locate the star in AstroImageJ. Apertura will suggest nearby catalogue 
-stars to help you identify it. Once you have identified the star, enter its AUID in the <strong>Star ID</strong> field and click 
-<strong>Resolve</strong>. Remember that the magnitude labels on an AAVSO chart are not unique star identifiers. If you cannot 
+<p>Use the aperture label (for example, <code>C7</code>) to locate the star in AstroImageJ. Apertura will suggest nearby catalogue
+stars to help you identify it. Once you have identified the star, enter its AUID in the <strong>Star ID</strong> field and click
+<strong>Resolve</strong>. Remember that the magnitude labels on an AAVSO chart are not unique star identifiers. If you cannot
 confidently identify a star, simply skip it. It is better to work with fewer reference stars than to use the wrong ones.</p>
-<p>Click <strong>Continue</strong> analysis when you are ready.</p>
+<p>Click <strong>Continue analysis</strong> when you are ready.</p>
 <h3 id="blend-review">Blend review</h3>
-<p>Depending on your equipment and the density of the star field, some stars may appear so close together that their light 
-falls within the same photometric aperture. This is known as blending and can make a star appear brighter than 
+<p>Depending on your equipment and the density of the star field, some stars may appear so close together that their light
+falls within the same photometric aperture. This is known as blending and can make a star appear brighter than
 it really is.<sup id="fnref:aavso-blends"><a class="footnote-ref" href="#fn:aavso-blends">2</a></sup> If Apertura detects a potential blend, it will ask you to review it.
-Take a look at your science images in AstroImageJ to determine whether the suspected blend is actually present. </p>
+Take a look at your science images in AstroImageJ to determine whether the suspected blend is actually present.</p>
 <p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/blend-review-dark.webp#only-dark"><img alt="blend-review-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/blend-review-dark.webp#only-dark" /></a>
 <a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/blend-review-light.webp#only-light"><img alt="blend-review-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/blend-review-light.webp#only-light" /></a></p>
-<p>If a reference star is contaminated, you can exclude it from the analysis. If your target is affected, Apertura may be 
+<p>If a reference star is contaminated, you can exclude it from the analysis. If your target is affected, Apertura may be
 able to correct its measured brightness by estimating and subtracting the light contributed by the neighbouring star.
-Keep in mind that this correction assumes that all of the neighbouring star's light falls within the target aperture. 
-If the stars are only partially blended, the correction may not be appropriate. If you regularly observe the same 
-field with the same equipment, select <strong>Remember for this chart</strong> to save your decision for future observations. 
+Keep in mind that this correction assumes that all of the neighbouring star's light falls within the target aperture.
+If the stars are only partially blended, the correction may not be appropriate. If you regularly observe the same
+field with the same equipment, select <strong>Remember for this chart</strong> to save your decision for future observations.
+Otherwise, your decision applies to this observation only.
 You can also <a href="../managing-targets.html#configuring-known-blends">configure known blends</a> when preparing your reference chart.</p>
 <div class="admonition warning">
 <p class="admonition-title">Limitations of blend detection</p>
 <p>Apertura can only screen the neighbours represented in its available catalogue data. An uncatalogued contaminant may go unnoticed. The correction also does not fit the stars' point-spread functions (PSFs): it assumes that all predicted light from each approved contaminant enters the target aperture. Always check the original images to make sure this assumption is reasonable for your observation.</p>
 </div>
-<p>For more information about how Apertura evaluates measurements, identifies stars and corrects blends, 
+<p>For more information about how Apertura evaluates measurements, identifies stars and corrects blends,
 see <a href="measurement-eligibility.html">Measurement eligibility</a>.</p>
-<h2 id="review-your-results">Review your results</h2>
+<h2 id="analysis-results">Analysis results</h2>
 <p>When the analysis is complete, Apertura will display the photometry report alongside plots of your target and check
 stars. The compact report gives you an overview of the result and highlights anything that may require your attention.
 It is worth taking a moment to look at the check stars as well as the target. Their behaviour can help you distinguish
@@ -1547,8 +1613,8 @@ genuine changes in your target's brightness from variations introduced by your o
 <p>Click <strong>See full report</strong> if you would like to take a closer look at the measurements, selected reference stars and other
 details of the analysis. <a href="understanding-the-result.html">Understanding the result</a> explains the scientific evidence in the
 report in more detail.</p>
-<p>If Apertura recommends reviewing an observation, read through the findings and decide whether the identified issues
-affect the reliability of your measurements. You can then accept the observation for reporting or reject it.</p>
+<p>If Apertura flags an observation for review, you must accept it before reporting it to the AAVSO.
+Read through the findings and decide whether to accept or reject the observation.</p>
 <p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/analysis-full-dark.webp#only-dark"><img alt="analysis-full-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/analysis-full-dark.webp#only-dark" /></a>
 <a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/analysis-full-light.webp#only-light"><img alt="analysis-full-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/analysis-full-light.webp#only-light" /></a></p>
 <p>Your completed analysis is saved automatically and can be accessed later from <a href="../managing-observations.html"><strong>My Observations</strong></a>,

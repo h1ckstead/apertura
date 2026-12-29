@@ -77,7 +77,6 @@
   --ap-gradient-warning: linear-gradient(90deg, #f8eedc, #f9f7f3);
   --ap-gradient-critical: linear-gradient(90deg, #f9ecea, #f9f7f3);
   --ap-gradient-success: linear-gradient(90deg, #eaf4ed, #fffefc);
-  --ap-tone-info-text: #225565;
 }
 
 [data-md-color-scheme="slate"] {
@@ -137,7 +136,6 @@
   --ap-gradient-warning: linear-gradient(90deg, #392d26bb, #132135bb);
   --ap-gradient-critical: linear-gradient(90deg, #352629, #132135bb);
   --ap-gradient-success: linear-gradient(90deg, #1c3635, #122239);
-  --ap-tone-info-text: #96d6e6;
 }
 
 [data-md-color-scheme] {
@@ -307,7 +305,7 @@ body,
 [data-md-color-scheme] .md-typeset :is(.admonition, details) {
   --ap-callout-accent: var(--ap-cyan);
   --ap-callout-surface: var(--ap-tone-info-background);
-  --ap-callout-text: var(--ap-tone-info-text);
+  --ap-callout-text: var(--ap-link-text);
   --ap-callout-gradient: var(--ap-gradient-info);
   background: var(--ap-callout-gradient);
   border: 0;

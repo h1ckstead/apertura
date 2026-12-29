@@ -1,16 +1,16 @@
 # Download &amp; installation
 
-[Windows Installer](<https://github.com/h1ckstead/apertura/releases/download/v0.1.0rc1/Apertura-0.1.0rc1-Installer.zip>)
+[Windows Installer](<https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Installer.zip>)
 
 Windows 10 (22H2) or later  
 64-bit (x64)
 
-[Windows Portable](<https://github.com/h1ckstead/apertura/releases/download/v0.1.0rc1/Apertura-0.1.0rc1-Portable.zip>)
+[Windows Portable](<https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Portable.zip>)
 
 Windows 10 (22H2) or later  
 64-bit (x64)
 
-[Download for macOS](<https://github.com/h1ckstead/apertura/releases/download/v0.1.0rc1/Apertura-0.1.0rc1.dmg>)
+[Download for macOS](<https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0.dmg>)
 
 macOS 12.3 or later  
 Intel &amp; Apple silicon

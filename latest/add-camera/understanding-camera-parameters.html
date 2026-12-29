@@ -28,7 +28,7 @@
         
       
       
-      <link rel="icon" href="../assets/branding/logo-light.svg">
+      <link rel="icon" href="../assets/branding/favicon.svg">
       <meta name="generator" content="zensical-0.1.0">
     
     
@@ -707,17 +707,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#understanding-the-raw-response-plots" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Understanding the RAW response plots
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -740,17 +729,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         How gain and read noise are measured
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#understanding-the-photon-transfer-plots" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Understanding the photon-transfer plots
       </span>
     </span>
   </a>
@@ -785,17 +763,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#understanding-the-dark-current-plots" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Understanding the dark-current plots
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -809,23 +776,6 @@
       </span>
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="G1, G2 and Combined green">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#how-combined-parameters-are-measured" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        How combined parameters are measured
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -964,7 +914,7 @@
   <span class="md-ellipsis">
     
   
-  Analyzing an observation
+  Analysing an observation
 
     
   </span>
@@ -1083,6 +1033,8 @@
       
         
       
+        
+      
     
     
     
@@ -1121,6 +1073,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./supported-cameras.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported Canon cameras
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -1237,7 +1216,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../analysis/scientific-interpretation.html" class="md-nav__link">
+      <a href="../analysis/photometry-interpretation.html" class="md-nav__link">
         
   
   
@@ -1316,17 +1295,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#understanding-the-raw-response-plots" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Understanding the RAW response plots
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1349,17 +1317,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         How gain and read noise are measured
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#understanding-the-photon-transfer-plots" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Understanding the photon-transfer plots
       </span>
     </span>
   </a>
@@ -1394,17 +1351,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#understanding-the-dark-current-plots" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Understanding the dark-current plots
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1418,23 +1364,6 @@
       </span>
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="G1, G2 and Combined green">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#how-combined-parameters-are-measured" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        How combined parameters are measured
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1530,11 +1459,10 @@ linearly.</p>
 <div class="admonition tip">
 <p class="admonition-title">Using the limits during observations</p>
 <p>When taking photometric observations, make sure the entire ensemble — the target,
-comparison and check stars — stays within the camera's linear response range.</p>
+comparison and check stars — stay within the camera's linear response range.</p>
 </div>
-<p>Capturing more closely spaced exposure levels around this boundary can help establish the limit more precisely.</p>
-<div class="admonition info">
-<p class="admonition-title">What if my camera stays linear almost up to clipping?</p>
+<details class="info">
+<summary>What if my camera stays linear almost up to clipping?</summary>
 <p>Many DSLR and mirrorless cameras remain nearly linear until they reach clipping, so your measured
 response may look quite different from the illustrative plot above, with an abrupt transition from
 a straight line to a plateau rather than a gradual curve. This is normal and does not indicate
@@ -1543,55 +1471,39 @@ a problem with your measurements.</p>
 limit. However, even if your camera remains linear almost up to clipping, it is advisable to
 leave some margin when taking photometric observations. The AAVSO recommends keeping peak pixel
 values below 75% of the camera's maximum value to allow for changes in seeing and
-atmospheric transparency.<sup id="fnref:aavso-dslr"><a class="footnote-ref" href="#fn:aavso-dslr">1</a></sup></p>
-<p>You can select 75% of measured clipping as your operating limit in Apertura while retaining
-the original measured linearity limit.</p>
-</div>
+atmospheric transparency.<sup id="fnref:aavso-dslr"><a class="footnote-ref" href="#fn:aavso-dslr">1</a></sup> When the RAW bit depth is known, another option is to use <strong>75% of ADC
+maximum</strong> as linearity limit instead of 75% of clipping.</p>
+</details>
 <h3 id="how-linearity-and-clipping-are-measured">How linearity and clipping are measured</h3>
-<p>Apertura fits a reference response using black-subtracted measurements at low signal levels (5–30% of measured
-clipping above the black level). It calculates percentage deviations from that reference and applies a <strong>±3% tolerance</strong>.
-The last accepted measurement before the first departure beyond the tolerance or clipping determines the linearity limit.
+<p>Apertura fits a straight line to your black-subtracted measurements between 5% and 95% of measured clipping, following
+the EMVA 1288 standard.<sup id="fnref:emva"><a class="footnote-ref" href="#fn:emva">2</a></sup> Each level is weighted by its brightness, so faint levels count as much as bright ones.
+Apertura then checks how far each measurement sits from the line. The linearity limit is the last measurement within
+<strong>±2%</strong> of the line, before the first one that's further off or clipped. A 2% error in signal is about 0.02 mag.
 Clipping is determined independently by measuring when the recorded RAW values reach the sensor white level or stop
 increasing with longer exposures.</p>
-<h3 id="understanding-the-raw-response-plots">Understanding the RAW response plots</h3>
-<p>Apertura displays the response plots for G1 and G2 separately, using matching scales so that differences between the two
-channels can be compared directly. The horizontal axis represents exposure time in seconds, and the vertical axis
-represents RAW ADU. Each plot shows:</p>
-<ul>
-<li>Measured RAW response at each exposure level.</li>
-<li>Fitted linear response.</li>
-<li>Reference measurements and measurements classified by the saved relative tolerance and verified range.</li>
-<li>Measured linearity and clipping limits.</li>
-<li>75% of measured clipping as a reference.</li>
-<li>The shaded region beyond the last verified-linear measurement.</li>
-</ul>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/raw-response-dark.webp#only-dark"><img alt="raw-response-dark.webp" class="on-glb" src="../assets/images/screenshots/add-camera/raw-response-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/raw-response-light.webp#only-light"><img alt="raw-response-light.webp" class="on-glb" src="../assets/images/screenshots/add-camera/raw-response-light.webp#only-light" /></a></p>
-<p>The plots allow you to see how closely the measurements follow the fitted line, where the response departs from
-linearity and where the detector reaches saturation.</p>
 <details class="info">
 <summary>Details: response and linearity</summary>
-<p>Let <code>yₜ</code> be the black-subtracted signal in ADU at exposure duration <code>t</code>. Apertura fits a straight line to at least five consecutive, non-clipped exposure levels between 5% and 30% of the median black-subtracted clipping signal:</p>
+<p>Let <code>yₜ</code> be the black-subtracted signal in ADU at exposure duration <code>t</code>. Apertura fits a straight line to the consecutive, non-clipped exposure levels between 5% and 95% of the median black-subtracted clipping signal:<sup id="fnref2:emva"><a class="footnote-ref" href="#fn:emva">2</a></sup></p>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <msub><mi>ŷ</mi><mi>t</mi></msub><mo>=</mo><mi>a</mi><mi>t</mi><mo>+</mo><mi>b</mi>
+</math></p>
+<p>It finds <code>a</code> and <code>b</code> by minimising the weighted squared residuals:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow><mi>min</mi><mrow><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo>)</mo></mrow></mrow><munder><mo>∑</mo><mi>t</mi></munder><mfrac><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><mi>a</mi><mi>t</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><msup><msub><mi>y</mi><mi>t</mi></msub><mn>2</mn></msup></mfrac>
 </math></p>
 <p>The signed deviation from that line, in percent, is:</p>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <msub><mi>δ</mi><mi>t</mi></msub><mo>=</mo><mn>100</mn><mfrac><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>ŷ</mi><mi>t</mi></msub></mrow><msub><mi>ŷ</mi><mi>t</mi></msub></mfrac>
 </math></p>
-<p>Apertura requires the entire reference interval to satisfy |δ| ≤ 3%. It then follows the ordered measurements from the start of that interval until the first deviation beyond 3% or the onset of clipping. The last accepted level's measured RAW ADU is the linearity limit.</p>
+<p>Starting at the first fitted level with |δ| ≤ 2%, Apertura follows the measurements until the first deviation beyond 2% or the onset of clipping. The last accepted level's measured RAW ADU is the linearity limit.</p>
 <p>Clipping is identified at the first measured RAW level at or above 99.5% of the sensor white level. If this evidence is unavailable, the final three or more increasing exposure durations must form a positive plateau whose signal range is at most 0.5% of its median and whose minimum is within 0.5% of the maximum recorded signal. The lowest RAW signal on that plateau is used as the clipping limit.</p>
-<p>Apertura also calculates an EMVA 1288-style diagnostic using at least nine non-clipped levels between 5% and 95% of the clipping signal.<sup id="fnref:emva"><a class="footnote-ref" href="#fn:emva">2</a></sup> It fits the same linear model by minimizing the weighted squared residuals:</p>
-<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mrow><mi>min</mi><mrow><mo>(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo>)</mo></mrow></mrow><munder><mo>∑</mo><mi>t</mi></munder><mfrac><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><mi>a</mi><mi>t</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><msup><msub><mi>y</mi><mi>t</mi></msub><mn>2</mn></msup></mfrac>
-</math></p>
-<p>The measured linearity error is the mean absolute percentage deviation from the weighted fit over these levels. A second fit constrains the intercept to zero. These diagnostic fits use exposure time as a proxy for radiant exposure under constant illumination and do not determine the 3% operating boundary.</p>
+<p>The linearity error is the mean absolute percentage deviation over the fitted levels. For comparison, Apertura also fits the same levels with the intercept fixed at zero. Both fits use exposure time as a stand-in for the amount of light, which holds under constant illumination.</p>
 </details>
 <h2 id="gain-and-read-noise">Gain and read noise</h2>
 <p><strong>Gain</strong> describes the relationship between the number of electrons collected by a pixel and the digital value recorded
 by the camera. It is expressed in electrons per ADU (e⁻/ADU). For example, with a gain of 2 e⁻/ADU, a signal of 1,000
 ADU above the black level corresponds to approximately 2,000 electrons.</p>
-<p><strong>Read noise</strong> is the electronic noise introduced when the camera reads and digitizes the collected signal. It is
+<p><strong>Read noise</strong> is the electronic noise introduced when the camera reads and digitises the collected signal. It is
 expressed in electrons (e⁻). Both properties depend on the camera's ISO setting and are used to calculate the
 signal-to-noise ratio and measurement uncertainty.</p>
 <h3 id="how-gain-and-read-noise-are-measured">How gain and read noise are measured</h3>
@@ -1601,13 +1513,6 @@ determine gain from the relationship between signal and shot-noise variance. Gai
 frames at a single exposure level.</p>
 <p>Read noise is measured from the variation between repeated bias frames and converted to electrons using the gain for the
 corresponding ISO and green mode.</p>
-<h3 id="understanding-the-photon-transfer-plots">Understanding the photon-transfer plots</h3>
-<p>The horizontal axis represents signal in ADU, and the vertical axis represents shot-noise variance in ADU². The slope of
-the fitted line determines the gain: a steeper slope corresponds to a lower gain in e⁻/ADU. Measurements that depart
-significantly from the fitted line may indicate unstable illumination, saturation or other acquisition problems. When
-gain is measured using a single exposure level, the plot shows the measured signal and variance without a fitted line.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/photon-transfer-dark.webp#only-dark"><img alt="photon-transfer-dark.webp" class="on-glb" src="../assets/images/screenshots/add-camera/photon-transfer-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/photon-transfer-light.webp#only-light"><img alt="photon-transfer-light.webp" class="on-glb" src="../assets/images/screenshots/add-camera/photon-transfer-light.webp#only-light" /></a></p>
 <details class="info">
 <summary>Details: temporal variance</summary>
 <p>Let <code>Xⱼ,ₖ</code> be the black-subtracted value in ADU at pixel <code>j</code> in repeat <code>k</code>. For two repeats of the same exposure, Apertura calculates the single-frame variance from the spatial sample variance of their difference:</p>
@@ -1640,23 +1545,23 @@ gain is measured using a single exposure level, the plot shows the measured sign
   <msub><mi>R</mi><mtext>e</mtext></msub><mo>=</mo><mi>G</mi><msqrt><msub><mi>v</mi><mtext>bias</mtext></msub></msqrt>
 </math></p>
 </details>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/camera-profile-dark.webp#only-dark"><img alt="Camera profile showing ISO 100 detector values, RAW response and photon-transfer noise with 75% of clipping selected" class="on-glb" src="../assets/images/screenshots/add-camera/camera-profile-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/camera-profile-light.webp#only-light"><img alt="Camera profile showing ISO 100 detector values, RAW response and photon-transfer noise with 75% of clipping selected" class="on-glb" src="../assets/images/screenshots/add-camera/camera-profile-light.webp#only-light" /></a></p>
+<p>In camera profile the <strong>RAW response</strong> plot shows how closely G1 and G2 follow the fitted lines, where the detector
+reaches clipping and which linearity limit is active for the selected ISO and green channel.</p>
+<p>In the <strong>Photon-transfer noise</strong> plot, a steeper fitted line corresponds to a lower gain in e⁻/ADU. When gain is
+measured using a single exposure level, the plot shows the measured signal and variance without a fitted line.</p>
 <h2 id="dark-current">Dark current</h2>
 <p>Dark current is the accumulation of thermally generated electrons in the detector, even when no light reaches it. It is
 expressed in electrons per pixel per second (e⁻/pixel/s). Dark current contributes additional noise that increases with
 exposure time. It also depends on sensor temperature, which is particularly relevant for uncooled DSLR and mirrorless
 cameras.</p>
-<p>Apertura stores one dark-current characterization per camera and reuses it across ISO settings. You may wish to repeat the
-measurement if your observing temperatures change considerably.</p>
+<p>Apertura stores one dark-current characterisation per camera and reuses it across ISO settings. You may wish to repeat the
+measurement if your observing temperatures change considerably. To help you judge this, Apertura shows the camera
+temperature recorded in your RAW frames.</p>
 <h3 id="how-dark-current-is-measured">How dark current is measured</h3>
 <p>Apertura measures dark current from the increase in noise variance with exposure time in repeated dark frames. Gain for
 the ISO at which the dark frames were captured is used to convert the measured variance growth to electrons.</p>
-<h3 id="understanding-the-dark-current-plots">Understanding the dark-current plots</h3>
-<p>The horizontal axis represents exposure time in seconds, and the vertical axis represents temporal variance in ADU². The
-fitted line shows how the detector's noise variance increases with exposure time. For cameras with very low dark
-current, this increase may be difficult to distinguish from measurement scatter. Capturing longer exposures and
-additional frames at each exposure level can help establish the dark current more reliably.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/dark-current-dark.webp#only-dark"><img alt="dark-current-dark.webp" class="on-glb" src="../assets/images/screenshots/add-camera/dark-current-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/dark-current-light.webp#only-light"><img alt="dark-current-light.webp" class="on-glb" src="../assets/images/screenshots/add-camera/dark-current-light.webp#only-light" /></a></p>
 <details class="info">
 <summary>Details: dark current</summary>
 <p>With at least three repeats at each of at least three exposure durations, Apertura robustly fits temporal dark-frame variance against exposure time, in ADU² per second. The effective dark current <code>D</code> in electrons per pixel per second is:</p>
@@ -1665,22 +1570,24 @@ additional frames at each exposure level can help establish the dark current mor
 </math></p>
 <p>Only a positive finite slope supported by at least three fitted levels is accepted. The gain used here belongs to the ISO and green mode of the dark frames.</p>
 </details>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/add-camera/dc-dark.webp#only-dark"><img alt="Camera profile showing dark-current measurements for each green channel, the dark-current fit and dark-frame temperature" class="on-glb" src="../assets/images/screenshots/add-camera/dc-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/add-camera/dc-light.webp#only-light"><img alt="Camera profile showing dark-current measurements for each green channel, the dark-current fit and dark-frame temperature" class="on-glb" src="../assets/images/screenshots/add-camera/dc-light.webp#only-light" /></a></p>
+<p>The <strong>Dark-current fit</strong> shows how the detector's noise variance increases with exposure time. For cameras with very
+low dark current, this increase may be difficult to distinguish from measurement scatter. Longer exposures and
+additional frames at each exposure level can help.</p>
 <h2 id="g1-g2-and-combined-green">G1, G2 and Combined green</h2>
-<p>Apertura characterizes the two green channels of the Bayer filter array separately. Although both channels record green
-light, their detector properties may differ. For Combined green, Apertura measures gain, read noise and dark current
+<p>Apertura characterises the two green channels of the Bayer filter array separately. Although both channels record green
+light, their detector properties may differ. For <strong>Combined green</strong>, Apertura measures gain, read noise and dark current
 from averaged pairs of G1 and G2 pixels.</p>
-<p>Select the green mode that corresponds to the channel used to prepare your photometric images.</p>
-<h3 id="how-combined-parameters-are-measured">How combined parameters are measured</h3>
-<p>The combined linearity and clipping limits are established using the lower of the corresponding G1 and G2 limits. The
-same principle applies to the RAW white-level estimate. This prevents the better-performing green channel from hiding an
-earlier linearity or clipping boundary in the other channel.</p>
+<p>For linearity and clipping, Apertura uses the lower of the two channel limits for each parameter. The same principle
+applies to the RAW white-level estimate. This prevents the better-performing channel from hiding an earlier linearity
+or clipping boundary in the other channel.</p>
 <details class="info">
 <summary>Details: Combined green</summary>
-<p>For Combined green, the statistics above are calculated directly on the averaged corresponding samples of the two green CFA planes:</p>
+<p>Apertura averages the corresponding G1 and G2 pixel values in each Bayer block:</p>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <msub><mi>X</mi><mtext>combined</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mtext>G1</mtext></msub><mo>+</mo><msub><mi>X</mi><mtext>G2</mtext></msub></mrow><mn>2</mn></mfrac>
 </math></p>
-<p>Gain, read noise and dark current are estimated from these combined samples in their own measurement units. The photometric linearity and clipping limits are the lower of the two physical green-channel limits.</p>
 </details>
 <div class="footnote">
 <hr />
@@ -1692,7 +1599,7 @@ earlier linearity or clipping boundary in the other channel.</p>
 <a href="https://aavso.org/wp-content/uploads/2026/07/DSLR-English-1.4.pdf">PDF</a>&#160;<a class="footnote-backref" href="#fnref:aavso-dslr" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:emva">
-<p>European Machine Vision Association, <em>EMVA Standard 1288, Release 4.0 Linear</em> (16 June 2021), §6.9, "Linearity." <a href="https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf" rel="noopener" target="_blank">PDF</a>&#160;<a class="footnote-backref" href="#fnref:emva" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p>European Machine Vision Association, <em>EMVA Standard 1288, Release 4.0 Linear</em> (16 June 2021), §6.9, "Linearity." <a href="https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf" rel="noopener" target="_blank">PDF</a>&#160;<a class="footnote-backref" href="#fnref:emva" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:emva" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

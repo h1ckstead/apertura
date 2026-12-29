@@ -1,10 +1,10 @@
-# Analyzing an observation
+# Analysing an observation
 
 Once you have prepared your images and performed aperture photometry in AstroImageJ, you are ready to analyse your observation in Apertura. If you still need to prepare your measurement table, see [Measuring stars with AstroImageJ](<https://h1ckstead.github.io/apertura/latest/measuring-stars-with-astroimagej.html>).
 
 ## Load your measurements
 
-Open the **Analyzer** tab, click **Load AIJ measurements** and select the measurements table exported from AstroImageJ. Apertura will try to identify your target using its coordinates and select the corresponding default reference chart and camera profile.
+Open the **Analyser** tab, click **Load AIJ measurements** and select the measurement table exported from AstroImageJ. Apertura will try to identify your target using its coordinates and select the corresponding default reference chart and camera profile.
 
 [![analysis-empty-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/analysis-empty-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/analysis-empty-dark.webp#only-dark>) [![analysis-empty-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/analysis-empty-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/analysis-empty-light.webp#only-light>)
 
@@ -43,6 +43,16 @@ Larger bin sizes are particularly useful when taking short bursts of exposures a
 >
 > For bin sizes greater than one, Apertura separates long observing breaks when a gap exceeds **five times the typical exposure interval**. At the end of each observing segment, a shorter incomplete bin is kept only if it contains at least **50% of the configured bin size**. Apertura detects observing breaks from timestamps, not from labels identifying a burst. A short or irregular series may therefore yield fewer points than the exposure count divided by bin size would suggest.
 
+### Choosing reference stars
+
+By default, Apertura selects comparison and check stars automatically. If you have assigned roles to the stars in your reference chart, Apertura uses them instead. If you would like a different reference selection for this observation, click **Star roles…**, change the roles and choose how to apply them:
+
+- **Use for this analysis only** — useful when you need a different set of references for a particular observation without changing the saved roles.
+- **Save permanently to sequence** — saves your selection for this and subsequent observations with the same reference chart.
+- **Use automatic selection** — lets Apertura select references automatically for this observation without changing the saved roles.
+
+To restore automatic selection permanently, clear all assigned roles and click **Clear saved sequence roles**. Regardless of how you select your reference stars, their measurements must meet the same scientific eligibility requirements.
+
 ### Observing conditions and notes
 
 You can include information about the observing conditions and keep notes about your session by clicking **Add conditions &amp; notes**. Perhaps you encountered some clouds or haze, your target was low on the horizon, or you were observing under a bright sky due to light pollution, moonlight, twilight or aurora. The selected observing conditions will automatically be included in your AAVSO report, providing additional context for anyone using your measurements. You can also keep personal notes about tracking problems, changes in focus or your acquisition setup, or anything else worth remembering about the session. If you want to include your notes in the AAVSO report, click **Copy observation notes** when preparing your report. You can also edit the copied notes or enter your own comment before exporting.
@@ -53,7 +63,7 @@ Conditions and notes are optional and have no effect on the calculated magnitude
 
 ## Run the analysis
 
-Click **Analyze** to start photometry. Apertura will evaluate your measurements, select suitable comparison and check stars, calculate the magnitude of your target and prepare a photometry report.
+Click **Analyse** to start photometry. Apertura will evaluate your measurements, establish the comparison ensemble and independent check stars, calculate the magnitude of your target and prepare a photometry report.
 
 Depending on your data, Apertura may occasionally need your help before it can continue.
 
@@ -65,7 +75,7 @@ Apertura uses the coordinates of the stars measured in AstroImageJ to identify t
 
 Use the aperture label (for example, `C7`) to locate the star in AstroImageJ. Apertura will suggest nearby catalogue stars to help you identify it. Once you have identified the star, enter its AUID in the **Star ID** field and click **Resolve**. Remember that the magnitude labels on an AAVSO chart are not unique star identifiers. If you cannot confidently identify a star, simply skip it. It is better to work with fewer reference stars than to use the wrong ones.
 
-Click **Continue** analysis when you are ready.
+Click **Continue analysis** when you are ready.
 
 ### Blend review
 
@@ -73,7 +83,7 @@ Depending on your equipment and the density of the star field, some stars may ap
 
 [![blend-review-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/blend-review-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/blend-review-dark.webp#only-dark>) [![blend-review-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/blend-review-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/blend-review-light.webp#only-light>)
 
-If a reference star is contaminated, you can exclude it from the analysis. If your target is affected, Apertura may be able to correct its measured brightness by estimating and subtracting the light contributed by the neighbouring star. Keep in mind that this correction assumes that all of the neighbouring star's light falls within the target aperture. If the stars are only partially blended, the correction may not be appropriate. If you regularly observe the same field with the same equipment, select **Remember for this chart** to save your decision for future observations. You can also [configure known blends](<https://h1ckstead.github.io/apertura/latest/managing-targets.html#configuring-known-blends>) when preparing your reference chart.
+If a reference star is contaminated, you can exclude it from the analysis. If your target is affected, Apertura may be able to correct its measured brightness by estimating and subtracting the light contributed by the neighbouring star. Keep in mind that this correction assumes that all of the neighbouring star's light falls within the target aperture. If the stars are only partially blended, the correction may not be appropriate. If you regularly observe the same field with the same equipment, select **Remember for this chart** to save your decision for future observations. Otherwise, your decision applies to this observation only. You can also [configure known blends](<https://h1ckstead.github.io/apertura/latest/managing-targets.html#configuring-known-blends>) when preparing your reference chart.
 
 > [!WARNING]
 >
@@ -83,7 +93,7 @@ If a reference star is contaminated, you can exclude it from the analysis. If yo
 
 For more information about how Apertura evaluates measurements, identifies stars and corrects blends, see [Measurement eligibility](<https://h1ckstead.github.io/apertura/latest/analysis/measurement-eligibility.html>).
 
-## Review your results
+## Analysis results
 
 When the analysis is complete, Apertura will display the photometry report alongside plots of your target and check stars. The compact report gives you an overview of the result and highlights anything that may require your attention. It is worth taking a moment to look at the check stars as well as the target. Their behaviour can help you distinguish genuine changes in your target's brightness from variations introduced by your observing conditions or equipment.
 
@@ -91,7 +101,7 @@ When the analysis is complete, Apertura will display the photometry report along
 
 Click **See full report** if you would like to take a closer look at the measurements, selected reference stars and other details of the analysis. [Understanding the result](<https://h1ckstead.github.io/apertura/latest/analysis/understanding-the-result.html>) explains the scientific evidence in the report in more detail.
 
-If Apertura recommends reviewing an observation, read through the findings and decide whether the identified issues affect the reliability of your measurements. You can then accept the observation for reporting or reject it.
+If Apertura flags an observation for review, you must accept it before reporting it to the AAVSO. Read through the findings and decide whether to accept or reject the observation.
 
 [![analysis-full-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/analysis-full-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/analysis-full-dark.webp#only-dark>) [![analysis-full-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/analysis-full-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/analysis-full-light.webp#only-light>)
 

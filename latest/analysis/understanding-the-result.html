@@ -28,7 +28,7 @@
         
       
       
-      <link rel="icon" href="../assets/branding/logo-light.svg">
+      <link rel="icon" href="../assets/branding/favicon.svg">
       <meta name="generator" content="zensical-0.1.0">
     
     
@@ -770,7 +770,7 @@
   <span class="md-ellipsis">
     
   
-  Analyzing an observation
+  Analysing an observation
 
     
   </span>
@@ -1187,6 +1187,8 @@
       
         
       
+        
+      
     
     
     
@@ -1225,6 +1227,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../add-camera/supported-cameras.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported Canon cameras
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -1341,7 +1370,7 @@
   
   
     <li class="md-nav__item">
-      <a href="./scientific-interpretation.html" class="md-nav__link">
+      <a href="./photometry-interpretation.html" class="md-nav__link">
         
   
   
@@ -1725,7 +1754,8 @@
 <h1 id="understanding-the-result">Understanding the result</h1>
 <h2 id="reading-the-result">Reading the result</h2>
 <p>A completed measurement includes the target's magnitude, its uncertainty (<code>MERR</code>) and observation time, expressed as a
-Julian Date (JD) in UTC. The report also includes the reference stars, observing details and findings from the analysis.</p>
+Julian Date (JD) in UTC. The report also identifies whether the reference stars were selected automatically or
+manually.</p>
 <p>The measured magnitude is TG: an <em>untransformed DSLR green-channel measurement anchored to catalogue Johnson V</em>.<sup id="fnref:aavso-colour"><a class="footnote-ref" href="#fn:aavso-colour">4</a></sup>
 Currently, Apertura does not support TG to V colour transformations. The difference between TG and V may depend
 on stellar colour.</p>
@@ -1798,7 +1828,7 @@ target of instrumental magnitude 6, the preferred range extends from <strong>5 t
      role="img"
      aria-labelledby="brightness-title brightness-desc">
 <title id="brightness-title">Preferred and expanded brightness windows around a target at magnitude six</title>
-<desc id="brightness-desc">On an instrumental-magnitude axis from 3.5 to 8.5, the expanded window covers the whole displayed axis and the preferred window covers magnitudes 5 through 7, centered at 6.</desc>
+<desc id="brightness-desc">On an instrumental-magnitude axis from 3.5 to 8.5, the expanded window covers the whole displayed axis and the preferred window covers magnitudes 5 through 7, centred at 6.</desc>
 <line x1="70" y1="132" x2="690" y2="132" stroke="currentColor" stroke-width="1.5"/>
 <rect x="70" y="40" width="620" height="27" rx="3" fill="#7c9ddc" fill-opacity="0.28" stroke="#638acb" />
 <rect x="256" y="78" width="248" height="27" rx="3" fill="#61ad90" fill-opacity="0.34" stroke="#458c72"/>
@@ -1812,7 +1842,9 @@ target of instrumental magnitude 6, the preferred range extends from <strong>5 t
 <figcaption>Illustrative magnitude windows around a target.</figcaption>
 </figure>
 <p>Apertura evaluates brightness using <strong>flux measured in the same exposures</strong>, accounting for changes in the target's
-brightness and any approved blend correction.</p>
+brightness and any approved blend correction. These brightness ranges are used during automatic reference selection.
+When you assign comparison and check stars manually, Apertura does not exclude them based on these brightness
+preferences.</p>
 <p>Every selected comparison and check measurement must have <strong>SNR ≥ 20</strong>.
 The AAVSO recommends SNR of at least <strong>100</strong> for comparison stars, while acknowledging that stars with SNR above 20 may be
 needed for faint observations.<sup id="fnref2:aavso-ensemble"><a class="footnote-ref" href="#fn:aavso-ensemble">1</a></sup> Apertura favours high SNR when other considerations are comparable, but
@@ -1824,17 +1856,21 @@ calibrated against the comparisons but are kept out of the comparison ensemble i
 measured behaviour to reveal potential problems with the photometry.<sup id="fnref3:aavso-ensemble"><a class="footnote-ref" href="#fn:aavso-ensemble">1</a></sup></p>
 <p>Apertura requires at least <strong>one comparison and one check</strong>. It prefers <strong>three or more comparisons</strong>, uses two when
 necessary, and accepts a single comparison only when a larger suitable ensemble cannot be retained. Apertura can reserve
-up to <strong>three checks</strong> when enough
-suitable references remain, without sacrificing the comparison ensemble unnecessarily.</p>
+up to <strong>three checks</strong> when enough suitable references remain, without sacrificing the comparison ensemble
+unnecessarily. When assigning reference stars manually, you are not restricted to these preferred numbers.</p>
 <p>All reserved checks have the same scientific purpose. Apertura designates the check <strong>closest to the target in observed
 brightness</strong> as the <em>primary check</em>. This is the check used to estimate time-series measurement uncertainty (MERR) when the necessary
 repeated measurements are available and for the relevant AAVSO reporting fields.</p>
 <h3 id="keeping-a-consistent-set-of-stars-and-exposures">Keeping a consistent set of stars and exposures</h3>
 <p>Apertura needs the same comparison ensemble throughout the retained observation. Otherwise, a change in reference stars
 could introduce a change in the magnitude zero point that resembles real target variability. <strong>Every selected comparison
-and check must have a valid measurement in every retained frame.</strong> Apertura chooses the stars and frames together.
-It may leave out a reference that is missing from too many exposures, or discard a small number of exposures so that a
-stronger set of references can be retained.</p>
+and check must have a valid measurement in every retained frame.</strong></p>
+<p>During <strong>automatic selection</strong>, Apertura chooses the stars and frames together. It may leave out a reference that is
+missing from too many exposures, or discard a small number of exposures so that a stronger set of references
+can be retained.</p>
+<p>With <strong>manual selection</strong>, Apertura retains the exposures in which all suitable assigned comparison and check stars have
+valid measurements. Depending on your reference selection, this may result in fewer retained exposures than with
+automatic selection.</p>
 <p>The detailed selection and frame-allocation rules are described in <a href="reference-selection.html">Reference star selection</a>.</p>
 <h2 id="how-apertura-calculates-magnitude-uncertainty">How Apertura calculates magnitude uncertainty</h2>
 <p>The uncertainty estimate (<code>MERR</code>) indicates how precisely the magnitude has been measured. Apertura chooses the method
@@ -1876,7 +1912,7 @@ that point.</p>
 even if the formal estimate is larger.</p>
 </div>
 <h3 id="scenarios-at-a-glance">Scenarios at a glance</h3>
-<p>The table summarizes the methods described above. Exposure counts refer to those actually contributing to one
+<p>The table summarises the methods described above. Exposure counts refer to those actually contributing to one
 measurement, not all exposures in the session.</p>
 <table>
 <thead>
@@ -1949,7 +1985,7 @@ response.<sup id="fnref2:aavso-colour"><a class="footnote-ref" href="#fn:aavso-c
 <p>When using Ensemble Median, including as a fallback for time series, Apertura can estimate how much of a check star's
 catalogue offset may be due to its colour. The model requires sufficient colour information for the comparisons and the
 check star. The measured magnitudes remain unchanged. Check-star scatter and trends are assessed separately. See
-<a href="scientific-interpretation.html#colour-model">Colour model</a> for the calculation.</p>
+<a href="photometry-interpretation.html#colour-model">Colour model</a> for the calculation.</p>
 <h2 id="putting-the-evidence-together">Putting the evidence together</h2>
 <p>Apertura distinguishes findings that <strong>need review</strong> from <strong>other findings</strong> that provide useful context. Here are some
 of the things you might see in your report:</p>
@@ -1969,7 +2005,7 @@ of the things you might see in your report:</p>
 <li><strong>Low measurement precision:</strong> Consider whether the uncertainty is acceptable for your observing goals. If greater
   precision is needed, additional observations during a future session may help.</li>
 </ul>
-<p>For the diagnostic statistics, see <a href="scientific-interpretation.html">Photometry interpretation</a>.</p>
+<p>For the diagnostic statistics, see <a href="photometry-interpretation.html">Photometry interpretation</a>.</p>
 <h2 id="what-the-status-means">What the status means</h2>
 <p>The initial status indicates whether Apertura recommends reviewing the completed measurement. Subsequent statuses
 record what you have decided to do with it.</p>
@@ -2109,7 +2145,7 @@ Technique 4, "CCD Equation," and Technique 5, "1/SNR," pp. 15–16.
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="./analyzing-an-observation.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Analyzing an observation">
+          <a href="./analyzing-an-observation.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Analysing an observation">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2119,7 +2155,7 @@ Technique 4, "CCD Equation," and Technique 5, "1/SNR," pp. 15–16.
                 Previous
               </span>
               <div class="md-ellipsis">
-                Analyzing an observation
+                Analysing an observation
               </div>
             </div>
           </a>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Set up Apertura for DSLR variable star photometry: choose a working directory, add targets from AAVSO charts and create camera and reporting profiles.">
+        <meta name="description" content="Set up Apertura for DSLR variable star photometry: choose a working directory, add targets from AAVSO charts or custom sequences and create camera and reporting profiles.">
       
       
       
@@ -28,7 +28,7 @@
         
       
       
-      <link rel="icon" href="./assets/branding/logo-light.svg">
+      <link rel="icon" href="./assets/branding/favicon.svg">
       <meta name="generator" content="zensical-0.1.0">
     
     
@@ -196,7 +196,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apertura">
   <meta property="og:title" content="Getting started with Apertura - Apertura">
-  <meta property="og:description" content="Set up Apertura for DSLR variable star photometry: choose a working directory, add targets from AAVSO charts and create camera and reporting profiles.">
+  <meta property="og:description" content="Set up Apertura for DSLR variable star photometry: choose a working directory, add targets from AAVSO charts or custom sequences and create camera and reporting profiles.">
   <meta property="og:url" content="https://h1ckstead.github.io/apertura/latest/getting-started.html">
   <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -542,6 +542,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Add photometric targets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#importing-aavso-charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Importing AAVSO charts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-an-aavso-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Creating an AAVSO chart
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-custom-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Creating a custom sequence
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -861,7 +900,7 @@
   <span class="md-ellipsis">
     
   
-  Analyzing an observation
+  Analysing an observation
 
     
   </span>
@@ -980,6 +1019,8 @@
       
         
       
+        
+      
     
     
     
@@ -1018,6 +1059,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./add-camera/supported-cameras.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported Canon cameras
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -1134,7 +1202,7 @@
   
   
     <li class="md-nav__item">
-      <a href="./analysis/scientific-interpretation.html" class="md-nav__link">
+      <a href="./analysis/photometry-interpretation.html" class="md-nav__link">
         
   
   
@@ -1210,6 +1278,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Add photometric targets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#importing-aavso-charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Importing AAVSO charts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-an-aavso-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Creating an AAVSO chart
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-custom-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Creating a custom sequence
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1260,8 +1367,12 @@
 
 
 <h1 id="getting-started-with-apertura">Getting started with Apertura</h1>
-<p>If you are new to photometry, the <a href="https://aavso.org/wp-content/uploads/2026/07/DSLR-English-1.4.pdf">AAVSO DSLR Observing Manual</a>
-is a useful guide to choosing equipment, acquiring images and making variable-star measurements.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>If you are new to photometry, the 
+<a href="https://aavso.org/wp-content/uploads/2026/07/DSLR-English-1.4.pdf">AAVSO DSLR Observing Manual</a> is a useful guide
+to choosing equipment, acquiring images and making variable-star measurements.</p>
+</div>
 <h2 id="set-up-your-working-directory">Set up your working directory</h2>
 <p>When you first open Apertura, you will find yourself in <strong>Mission Control</strong>, where you can manage your photometric
 targets, camera profiles and reporting profiles.</p>
@@ -1274,42 +1385,66 @@ previously saved data.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>To back up your data or transfer it to another computer, copy the entire working directory.
-You can also keep working directory in a cloud service such as dropbox and keep your data synced between
+You can also keep your working directory in a cloud service such as Dropbox and keep your data synced between
 computers.</p>
 </div>
 <h2 id="add-photometric-targets">Add photometric targets</h2>
 <p>Once you have set up your working directory, you can start building your own collection of variable stars to observe.
 The AAVSO has already narrowed the universe of stars down to a useful selection of reference stars for your target.
-Apertura narrows this selection further, helping you find the stars best suited to your observations. You can benefit
-from this even if you have no intention of reporting your measurements to the AAVSO.</p>
-<p>You can keep several charts for the same star, which is particularly useful if you observe with different lenses or
-telescopes.</p>
+Apertura narrows this selection further by excluding stars prohibited for instrumental use, helping you find the stars
+best suited to your observations. You can benefit from this even if you have no intention of reporting your
+measurements to the AAVSO.</p>
 <div class="admonition tip">
 <p class="admonition-title">Don't know what to observe?</p>
-<p>You can find more information on choosing suitable targets in the AAVSO
+<p>For a few ideas, take a look at Sky &amp; Telescope's
+<a href="https://skyandtelescope.org/stargazing-and-observing/celestial-objects-to-watch/the-top-12-naked-eye-variable-stars/">The Top 12 Naked-Eye Variable Stars</a>.
+You can find more information on choosing suitable targets in the AAVSO
 guides: <a href="https://aavso.org/your-first-observing-target">Your First Observing Target</a> and <a href="https://aavso.org/creating-a-target-list">Creating
 a Target List</a>. You can create charts for your selected targets using the
 <a href="https://apps.aavso.org/vsp">AAVSO's Variable Star Plotter (VSP)</a>.</p>
 </div>
-<p>To add a new target in Apertura, select <strong>Add target → From AAVSO chart(s)</strong>.</p>
+<p>To add a new target in Apertura, click <strong>Add target</strong> and choose one of the following options:</p>
+<ul>
+<li><strong>Import AAVSO chart(s)</strong> — import charts you have already created with VSP.</li>
+<li><strong>Create AAVSO chart</strong> — find your target and let Apertura create the AAVSO chart for you.</li>
+<li><strong>Create custom sequence</strong> — if the AAVSO has no sequence for your target, build your own from catalogue photometry.</li>
+</ul>
 <p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/setting-up/add-target-dark.webp#only-dark"><img alt="add-target-dark.webp" class="on-glb" src="assets/images/screenshots/setting-up/add-target-dark.webp#only-dark" /></a>
 <a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/setting-up/add-target-light.webp#only-light"><img alt="add-target-light.webp" class="on-glb" src="assets/images/screenshots/setting-up/add-target-light.webp#only-light" /></a></p>
-<p>Enter the chart IDs and wait for the importer to finish.
-<a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/setting-up/aavso-target-dark.webp#only-dark"><img alt="aavso-target-dark.webp" class="on-glb" src="assets/images/screenshots/setting-up/aavso-target-dark.webp#only-dark" /></a>
+<p>You can keep several charts for the same star, which is particularly useful if you observe with different lenses or
+telescopes.</p>
+<h3 id="importing-aavso-charts">Importing AAVSO charts</h3>
+<p>Enter the chart IDs and wait for the importer to finish.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/setting-up/aavso-target-dark.webp#only-dark"><img alt="aavso-target-dark.webp" class="on-glb" src="assets/images/screenshots/setting-up/aavso-target-dark.webp#only-dark" /></a>
 <a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/setting-up/aavso-target-light.webp#only-light"><img alt="aavso-target-light.webp" class="on-glb" src="assets/images/screenshots/setting-up/aavso-target-light.webp#only-light" /></a></p>
 <p>It will retrieve catalogue information for your target and its photometry table, filter out unsuitable reference 
-stars so you don't have to hand-pick the comparison ensemble. You can learn more about reference charts, blend flags
-and aperture exports in <a href="managing-targets.html">Managing photometry targets</a>.</p>
+stars so you don't have to hand-pick the comparison ensemble.</p>
+<h3 id="creating-an-aavso-chart">Creating an AAVSO chart</h3>
+<p>Type in the star's name, a catalogue identifier like <code>HIP 106583</code> or its J2000 coordinates (<code>21:42:43 +43:35:10</code> or
+<code>325.6792 43.5861</code> both work). If several stars match your search, pick the one you're after.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/setting-up/create-chart-dark.webp#only-dark"><img alt="create-chart-dark.webp" class="on-glb" src="assets/images/screenshots/setting-up/create-chart-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/setting-up/create-chart-light.webp#only-light"><img alt="create-chart-light.webp" class="on-glb" src="assets/images/screenshots/setting-up/create-chart-light.webp#only-light" /></a></p>
+<p>Then choose the field of view, either in arcminutes or as one of the familiar AAVSO chart scales, set the magnitude
+limit and you're done. Apertura will request chart creation on your behalf and, just like in the
+<strong>Import AAVSO chart(s)</strong> option, will filter out unsuitable reference stars.</p>
+<h3 id="creating-a-custom-sequence">Creating a custom sequence</h3>
+<p>This option is suitable for targets without an AAVSO sequence. Find your target the same way as above, choose a
+photometric catalogue (Hipparcos, APASS DR10 or Gaia DR3 GSPC) and assemble your own reference sequence from
+the suitable stars. Apertura filters out known variables and ranks candidates based on colour and magnitude similarity
+to your target and takes catalogue uncertainty into account.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/setting-up/custom-seq-dark.webp#only-dark"><img alt="custom-seq-dark.webp" class="on-glb" src="assets/images/screenshots/setting-up/custom-seq-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/setting-up/custom-seq-light.webp#only-light"><img alt="custom-seq-light.webp" class="on-glb" src="assets/images/screenshots/setting-up/custom-seq-light.webp#only-light" /></a></p>
+<p>You can learn more about reference charts, blend flags and aperture exports in <a href="managing-targets.html">Managing photometry targets</a>.</p>
 <h2 id="add-camera-profile">Add camera profile</h2>
 <p>Before you can analyse your first observation, Apertura needs to know how your camera responds to light and how much
-noise it introduces into your measurements. You generally need to characterize your camera once for the ISO settings
-you use for photometry, and you can return to your camera profile whenever you need to add another ISO or update
-existing measurements.</p>
-<p>To get started, click <strong>Add</strong> under <strong>Camera profiles</strong> and follow the wizard instructions. More detailed information is
-available here: <a href="add-camera/camera-setup.html">Camera setup</a></p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/setting-up/profiles-dark.webp#only-dark"><img alt="profiles-dark.webp" class="on-glb" src="assets/images/screenshots/setting-up/profiles-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/setting-up/profiles-light.webp#only-light"><img alt="profiles-light.webp" class="on-glb" src="assets/images/screenshots/setting-up/profiles-light.webp#only-light" /></a></p>
-<p>If you observe with several cameras, you can create a profile for each of them and choose which one to use by default.</p>
+noise it introduces into your measurements.</p>
+<p>To get started, click <strong>Add</strong> under <strong>Camera profiles</strong> and follow the wizard instructions. You can measure your camera
+from RAW files, capture the frames directly from a connected camera (currently only 
+<a href="add-camera/supported-cameras.html">Canon cameras</a> are supported) or enter parameters you already know. If you observe
+with several cameras, you can create a profile for each of them and choose which one is used by default in Analysis.</p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/setting-up/cameras-dark.webp#only-dark"><img alt="cameras-dark.webp" class="on-glb" src="assets/images/screenshots/setting-up/cameras-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/setting-up/cameras-light.webp#only-light"><img alt="cameras-light.webp" class="on-glb" src="assets/images/screenshots/setting-up/cameras-light.webp#only-light" /></a></p>
+<p>More detailed information is available in <a href="add-camera/camera-setup.html">Camera setup</a>.</p>
 <h2 id="reporting-profiles">Reporting profiles</h2>
 <p>If you plan to submit your observations to the AAVSO, add a reporting profile by clicking <strong>Add</strong> under 
 <strong>Reporting profiles</strong> and entering your registered AAVSO observer code. If you do not have an observer code yet, follow 
@@ -1320,7 +1455,7 @@ observations for submission.</p>
 <a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/setting-up/add-reporting-light.webp#only-light"><img alt="Add reporting profile" class="on-glb" src="assets/images/screenshots/setting-up/add-reporting-light.webp#only-light" /></a></p>
 <p>Once you have added a target and a camera, you are ready to work with your first observation. If you are still preparing
 your measurements, see <a href="measuring-stars-with-astroimagej.html">Measuring stars with AstroImageJ</a>. If you already
-have a measurement table, go straight to <a href="analysis/analyzing-an-observation.html">Analyzing an observation</a>.</p>
+have a measurement table, go straight to <a href="analysis/analyzing-an-observation.html">Analysing an observation</a>.</p>
 
 
 

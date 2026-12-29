@@ -8,15 +8,15 @@ Apertura is a desktop application for astronomical photometry, designed to make 
 
 ## Download
 
-**Current version: 0.1.0 RC1**
+**Current version: 0.2.0**
 
 | Platform | Download |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/h1ckstead/apertura/releases/download/v0.1.0rc1/Apertura-0.1.0rc1-Installer.zip) |
-| Windows x64 | [Portable](https://github.com/h1ckstead/apertura/releases/download/v0.1.0rc1/Apertura-0.1.0rc1-Portable.zip) |
-| macOS — Intel and Apple silicon | [Disk image](https://github.com/h1ckstead/apertura/releases/download/v0.1.0rc1/Apertura-0.1.0rc1.dmg) |
+| Windows x64 | [Installer](https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Installer.zip) |
+| Windows x64 | [Portable](https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Portable.zip) |
+| macOS — Intel and Apple silicon | [Disk image](https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0.dmg) |
 
-[Release notes and checksums](https://github.com/h1ckstead/apertura/releases/tag/v0.1.0rc1) · [All releases](https://github.com/h1ckstead/apertura/releases)
+[Release notes and checksums](https://github.com/h1ckstead/apertura/releases/tag/v0.2.0) · [All releases](https://github.com/h1ckstead/apertura/releases)
 
 ### System requirements
 
@@ -36,7 +36,7 @@ Apertura is distributed without a recognised developer certificate, so your oper
 
 ## Development status
 
-Apertura is under active development, with version 0.1.0 RC1 being the first public release candidate. Image calibration, plate solving and aperture photometry are not yet implemented and currently require external applications such as Siril and AstroImageJ. Feedback, suggestions and bug reports are welcome through the [issue tracker](https://github.com/h1ckstead/apertura/issues).
+Apertura is under active development. Image calibration, plate solving and aperture photometry are not yet implemented and currently require external applications such as Siril and AstroImageJ. Feedback, suggestions and bug reports are welcome through the [issue tracker](https://github.com/h1ckstead/apertura/issues).
 
 ## Privacy and data ownership
 

@@ -22,11 +22,11 @@ Follow the instructions in [How to measure your camera](<https://h1ckstead.githu
 
 Select **Measure from files** and click **Next**.
 
-[![ff-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/ff-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/ff-dark.webp#only-dark>) [![ff-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/ff-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/ff-light.webp#only-light>)
+[![Camera setup with measurement from existing files selected](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/ff-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/ff-dark.webp#only-dark>) [![Camera setup with measurement from existing files selected](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/ff-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/ff-light.webp#only-light>)
 
 Click **Choose folder** and select the folder containing your characterisation frames. Apertura will automatically identify the available ISO settings and their response, bias and dark frames. Click **Next** to begin the measurement.
 
-[![add-camera-measure-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-measure-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-measure-dark.webp#only-dark>) [![add-camera-measure-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-measure-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-measure-light.webp#only-light>)
+[![Response, bias and dark frames selected for camera characterisation](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-measure-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-measure-dark.webp#only-dark>) [![Response, bias and dark frames selected for camera characterisation](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-measure-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-measure-light.webp#only-light>)
 
 Once the measurement is complete click **Save**.
 
@@ -36,7 +36,7 @@ See [Understanding camera parameters](<https://h1ckstead.github.io/apertura/late
 
 If you already know your camera's parameters, select **Enter measured values manually** and click **Next**.
 
-[![m-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/m-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/m-dark.webp#only-dark>) [![m-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/m-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/m-light.webp#only-light>)
+[![Camera setup with manual entry of measured parameters selected](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/m-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/m-dark.webp#only-dark>) [![Camera setup with manual entry of measured parameters selected](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/m-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/m-light.webp#only-light>)
 
 Choose the green channel you use for photometry and enter the camera's dark current in e⁻/pixel/s.
 
@@ -56,7 +56,7 @@ If the common limit is unsuitable for a particular ISO, select **ISO-specific li
 
 Click **Add another ISO** to configure additional ISO settings.
 
-[![add-camera-manual-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-manual-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-manual-dark.webp#only-dark>) [![add-camera-manual-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-manual-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-manual-light.webp#only-light>)
+[![Entering a camera’s measured parameters for each ISO setting](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-manual-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-manual-dark.webp#only-dark>) [![Entering a camera’s measured parameters for each ISO setting](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-manual-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/add-camera/add-camera-manual-light.webp#only-light>)
 
 When you have entered all the required values, click **Save**.
 

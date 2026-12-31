@@ -10,7 +10,7 @@
 
 When you first open Apertura, you will find yourself in **Mission Control**, where you can manage your photometric targets, camera profiles and reporting profiles.
 
-[![mc-empty-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mc-empty-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mc-empty-dark.webp#only-dark>) [![mc-empty-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mc-empty-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mc-empty-light.webp#only-light>)
+[![Mission Control before targets and camera profiles have been added](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mc-empty-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mc-empty-dark.webp#only-dark>) [![Mission Control before targets and camera profiles have been added](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mc-empty-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mc-empty-light.webp#only-light>)
 
 Click **Choose working directory** and select a folder where you want Apertura to store your data. This folder will contain your targets, reference charts, camera profiles, observations, analysis results and notes. The data remains private and in your control. You can change your working directory at any time or select an existing one to access previously saved data.
 
@@ -34,7 +34,7 @@ To add a new target in Apertura, click **Add target** and choose one of the foll
 - **Create AAVSO chart** — find your target and let Apertura create the AAVSO chart for you.
 - **Create custom sequence** — if the AAVSO has no sequence for your target, build your own from catalogue photometry.
 
-[![add-target-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/add-target-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/add-target-dark.webp#only-dark>) [![add-target-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/add-target-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/add-target-light.webp#only-light>)
+[![Options for adding a variable star and its reference sequence](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/add-target-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/add-target-dark.webp#only-dark>) [![Options for adding a variable star and its reference sequence](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/add-target-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/add-target-light.webp#only-light>)
 
 You can keep several charts for the same star, which is particularly useful if you observe with different lenses or telescopes.
 
@@ -42,7 +42,7 @@ You can keep several charts for the same star, which is particularly useful if y
 
 Enter the chart IDs and wait for the importer to finish.
 
-[![aavso-target-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/aavso-target-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/aavso-target-dark.webp#only-dark>) [![aavso-target-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/aavso-target-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/aavso-target-light.webp#only-light>)
+[![Importing reference charts by AAVSO chart ID](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/aavso-target-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/aavso-target-dark.webp#only-dark>) [![Importing reference charts by AAVSO chart ID](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/aavso-target-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/aavso-target-light.webp#only-light>)
 
 It will retrieve catalogue information for your target and its photometry table, filter out unsuitable reference stars so you don't have to hand-pick the comparison ensemble.
 
@@ -50,7 +50,7 @@ It will retrieve catalogue information for your target and its photometry table,
 
 Type in the star's name, a catalogue identifier like `HIP 106583` or its J2000 coordinates (`21:42:43 +43:35:10` or `325.6792 43.5861` both work). If several stars match your search, pick the one you're after.
 
-[![create-chart-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/create-chart-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/create-chart-dark.webp#only-dark>) [![create-chart-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/create-chart-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/create-chart-light.webp#only-light>)
+[![Target search for a new AAVSO chart](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/create-chart-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/create-chart-dark.webp#only-dark>) [![Target search for a new AAVSO chart](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/create-chart-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/create-chart-light.webp#only-light>)
 
 Then choose the field of view, either in arcminutes or as one of the familiar AAVSO chart scales, set the magnitude limit and you're done. Apertura will request chart creation on your behalf and, just like in the **Import AAVSO chart(s)** option, will filter out unsuitable reference stars.
 
@@ -58,7 +58,7 @@ Then choose the field of view, either in arcminutes or as one of the familiar AA
 
 This option is suitable for targets without an AAVSO sequence. Find your target the same way as above, choose a photometric catalogue (Hipparcos, APASS DR10 or Gaia DR3 GSPC) and assemble your own reference sequence from the suitable stars. Apertura filters out known variables and ranks candidates based on colour and magnitude similarity to your target and takes catalogue uncertainty into account.
 
-[![custom-seq-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/custom-seq-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/custom-seq-dark.webp#only-dark>) [![custom-seq-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/custom-seq-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/custom-seq-light.webp#only-light>)
+[![Catalogue stars and the selected custom reference sequence](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/custom-seq-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/custom-seq-dark.webp#only-dark>) [![Catalogue stars and the selected custom reference sequence](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/custom-seq-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/custom-seq-light.webp#only-light>)
 
 You can learn more about reference charts, blend flags and aperture exports in [Managing photometry targets](<https://h1ckstead.github.io/apertura/latest/managing-targets.html>).
 
@@ -68,7 +68,7 @@ Before you can analyse your first observation, Apertura needs to know how your c
 
 To get started, click **Add** under **Camera profiles** and follow the wizard instructions. You can measure your camera from RAW files, capture the frames directly from a connected camera (currently only [Canon cameras](<https://h1ckstead.github.io/apertura/latest/add-camera/supported-cameras.html>) are supported) or enter parameters you already know. If you observe with several cameras, you can create a profile for each of them and choose which one is used by default in Analysis.
 
-[![cameras-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/cameras-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/cameras-dark.webp#only-dark>) [![cameras-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/cameras-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/cameras-light.webp#only-light>)
+[![Camera profiles in Mission Control](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/cameras-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/cameras-dark.webp#only-dark>) [![Camera profiles in Mission Control](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/cameras-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/cameras-light.webp#only-light>)
 
 More detailed information is available in [Camera setup](<https://h1ckstead.github.io/apertura/latest/add-camera/camera-setup.html>).
 

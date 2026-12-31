@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Use a free Siril script to automate DSLR image calibration, green channel extraction, plate solving and airmass calculation for photometry.">
+        <meta name="description" content="Calibrate DSLR images for astronomical photometry using Siril. Automate green channel extraction, plate solving and airmass calculation with a free script.">
       
       
       
-        <link rel="canonical" href="https://h1ckstead.github.io/apertura/latest/preparing-images.html">
+        <link rel="canonical" href="https://h1ckstead.github.io/apertura/preparing-images.html">
       
       
         <link rel="describedby" href="./llms.txt">
@@ -28,16 +28,12 @@
         
       
       
-      <link rel="icon" href="./assets/branding/favicon.svg">
+      <link rel="icon" href="./assets/branding/app-icon.png">
       <meta name="generator" content="zensical-0.1.0">
     
     
   
-    
-      
-        <title>Preparing images - Apertura</title>
-      
-    
+    <title>Preparing DSLR Images for Photometry with Siril – Apertura</title>
   
 
     
@@ -188,6 +184,9 @@
     
   
   
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/branding/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/branding/app-icon.png">
+  
   
   
   
@@ -195,13 +194,19 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apertura">
-  <meta property="og:title" content="Preparing images - Apertura">
-  <meta property="og:description" content="Use a free Siril script to automate DSLR image calibration, green channel extraction, plate solving and airmass calculation for photometry.">
-  <meta property="og:url" content="https://h1ckstead.github.io/apertura/latest/preparing-images.html">
-  <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
+  <meta property="og:title" content="Preparing DSLR Images for Photometry with Siril – Apertura">
+  <meta property="og:description" content="Calibrate DSLR images for astronomical photometry using Siril. Automate green channel extraction, plate solving and airmass calculation with a free script.">
+  <meta property="og:url" content="https://h1ckstead.github.io/apertura/preparing-images.html">
+  <meta property="og:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta property="og:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preparing DSLR Images for Photometry with Siril – Apertura">
+  <meta name="twitter:description" content="Calibrate DSLR images for astronomical photometry using Siril. Automate green channel extraction, plate solving and airmass calculation with a free script.">
+  <meta name="twitter:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta name="twitter:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
   
   
 
@@ -239,7 +244,7 @@
   <a href="../."><strong>Read the latest documentation.</strong></a>
 
             </div>
-            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=__md_scope,outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
           </aside>
         
       </div>
@@ -1435,13 +1440,13 @@ identify the star and retrieve its coordinates from <code>photometry_targets.yam
 the year in the filenames, for example <code>master_bias_ISO400_2026.fit</code>.</p>
 <h2 id="running-the-script">Running the script</h2>
 <p>Open the photometry preprocessing script from the <strong>Scripts</strong> menu in Siril</p>
-<p><img alt="siril-script-location.webp" src="assets/images/screenshots/siril-script-location.webp" /></p>
+<p><img alt="Photometry preprocessing script in the Siril Scripts menu" src="assets/images/screenshots/siril-script-location.webp" /></p>
 <p>Select your observation folder (the folder containing <code>lights</code>). The script automatically detects dark,
 flat and bias frames in your observation folder. Alternatively, you can select shared calibration folders
 or specify your master calibration library.</p>
 <p>Select your observing site. If the target was not identified automatically, select it from the dropdown or
 enter its coordinates manually. You can also leave the coordinates blank to perform blind plate solving. Focal length and pixel size are obtained from the image metadata.</p>
-<p><img alt="siril-script-window.webp" src="assets/images/screenshots/siril-script-window.webp" /></p>
+<p><img alt="Observation folder and plate solving settings for photometry preprocessing in Siril" src="assets/images/screenshots/siril-script-window.webp" /></p>
 <p>Click <strong>Run photometry preprocessing</strong>.</p>
 <p>The script calibrates the images without debayering, extracts Combined green, plate-solves each image and
 adds observing-site and calibration information to the FITS headers. When target coordinates and suitable

@@ -6,12 +6,12 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Free astronomical photometry software for DSLR and mirrorless cameras. Characterise your camera, plan observations, select reference stars, analyse variable star brightness and report your results to the AAVSO.">
+        <meta name="description" content="Free astronomical photometry software with camera characterisation, automatic reference star selection, ensemble differential photometry, uncertainty estimation and AAVSO reporting.">
       
       
       
       
-        <link rel="describedby" href="/apertura/latest/llms.txt">
+        <link rel="describedby" href="/apertura/llms.txt">
         
       
       
@@ -20,7 +20,7 @@
         
       
       
-      <link rel="icon" href="/apertura/latest/assets/branding/favicon.svg">
+      <link rel="icon" href="/apertura/assets/branding/app-icon.png">
       <meta name="generator" content="zensical-0.1.0">
     
     
@@ -36,12 +36,12 @@
       
         
       
-      <link rel="stylesheet" href="/apertura/latest/assets/stylesheets/classic/main.94dd801d.min.css">
+      <link rel="stylesheet" href="/apertura/assets/stylesheets/classic/main.94dd801d.min.css">
       
         
           
         
-        <link rel="stylesheet" href="/apertura/latest/assets/stylesheets/classic/palette.813d4b3f.min.css">
+        <link rel="stylesheet" href="/apertura/assets/stylesheets/classic/palette.813d4b3f.min.css">
       
       
   
@@ -114,20 +114,20 @@
     
     
       
-        <script src="/apertura/latest/javascripts/glightbox.min.js"></script>
+        <script src="/apertura/javascripts/glightbox.min.js"></script>
       
     
     
       
     
     
-      <link rel="stylesheet" href="/apertura/latest/stylesheets/glightbox.min.css">
+      <link rel="stylesheet" href="/apertura/stylesheets/glightbox.min.css">
     
-      <link rel="stylesheet" href="/apertura/latest/stylesheets/fonts.css">
+      <link rel="stylesheet" href="/apertura/stylesheets/fonts.css">
     
-      <link rel="stylesheet" href="/apertura/latest/stylesheets/apertura.css">
+      <link rel="stylesheet" href="/apertura/stylesheets/apertura.css">
     
-    <script>__md_scope=new URL("/apertura/latest",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("/apertura",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
   
@@ -180,6 +180,9 @@
     
   
   
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/apertura/assets/branding/favicon.svg">
+  <link rel="apple-touch-icon" href="/apertura/assets/branding/app-icon.png">
+  
   
   
   
@@ -188,12 +191,18 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apertura">
   <meta property="og:title" content=" - Apertura">
-  <meta property="og:description" content="Free astronomical photometry software for DSLR and mirrorless cameras. Characterise your camera, plan observations, select reference stars, analyse variable star brightness and report your results to the AAVSO.">
+  <meta property="og:description" content="Free astronomical photometry software with camera characterisation, automatic reference star selection, ensemble differential photometry, uncertainty estimation and AAVSO reporting.">
   <meta property="og:url" content="">
-  <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
+  <meta property="og:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta property="og:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content=" - Apertura">
+  <meta name="twitter:description" content="Free astronomical photometry software with camera characterisation, automatic reference star selection, ensemble differential photometry, uncertainty estimation and AAVSO reporting.">
+  <meta name="twitter:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta name="twitter:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
   
   
 
@@ -228,10 +237,10 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   You are viewing an older version of the Apertura documentation.
-  <a href="/apertura/latest/"><strong>Read the latest documentation.</strong></a>
+  <a href="..//apertura/latest"><strong>Read the latest documentation.</strong></a>
 
             </div>
-            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("/apertura/latest"),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=__md_scope,outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
           </aside>
         
       </div>
@@ -243,7 +252,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="/apertura/latest/index.html" title="Apertura" class="md-header__button md-logo" aria-label="Apertura" data-md-component="logo">
+    <a href="/apertura/index.html" title="Apertura" class="md-header__button md-logo" aria-label="Apertura" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.7773 13.5 297.2664 70" class="apertura-brand-graphic" aria-hidden="true" focusable="false">
@@ -364,7 +373,7 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="/apertura/latest/index.html" title="Apertura" class="md-nav__button md-logo" aria-label="Apertura" data-md-component="logo">
+    <a href="/apertura/index.html" title="Apertura" class="md-nav__button md-logo" aria-label="Apertura" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.7773 13.5 297.2664 70" class="apertura-brand-graphic" aria-hidden="true" focusable="false">
@@ -402,7 +411,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/index.html" class="md-nav__link">
+      <a href="/apertura/index.html" class="md-nav__link">
         
   
   
@@ -428,7 +437,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/downloading-installing.html" class="md-nav__link">
+      <a href="/apertura/downloading-installing.html" class="md-nav__link">
         
   
   
@@ -454,7 +463,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/getting-started.html" class="md-nav__link">
+      <a href="/apertura/getting-started.html" class="md-nav__link">
         
   
   
@@ -480,7 +489,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/managing-targets.html" class="md-nav__link">
+      <a href="/apertura/managing-targets.html" class="md-nav__link">
         
   
   
@@ -560,7 +569,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/add-camera/camera-setup.html" class="md-nav__link">
+      <a href="/apertura/add-camera/camera-setup.html" class="md-nav__link">
         
   
   
@@ -587,7 +596,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/add-camera/measure-your-camera.html" class="md-nav__link">
+      <a href="/apertura/add-camera/measure-your-camera.html" class="md-nav__link">
         
   
   
@@ -614,7 +623,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/add-camera/understanding-camera-parameters.html" class="md-nav__link">
+      <a href="/apertura/add-camera/understanding-camera-parameters.html" class="md-nav__link">
         
   
   
@@ -649,7 +658,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/preparing-images.html" class="md-nav__link">
+      <a href="/apertura/preparing-images.html" class="md-nav__link">
         
   
   
@@ -675,7 +684,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/measuring-stars-with-astroimagej.html" class="md-nav__link">
+      <a href="/apertura/measuring-stars-with-astroimagej.html" class="md-nav__link">
         
   
   
@@ -753,7 +762,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/analysis/analyzing-an-observation.html" class="md-nav__link">
+      <a href="/apertura/analysis/analyzing-an-observation.html" class="md-nav__link">
         
   
   
@@ -780,7 +789,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/analysis/understanding-the-result.html" class="md-nav__link">
+      <a href="/apertura/analysis/understanding-the-result.html" class="md-nav__link">
         
   
   
@@ -815,7 +824,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/managing-observations.html" class="md-nav__link">
+      <a href="/apertura/managing-observations.html" class="md-nav__link">
         
   
   
@@ -841,7 +850,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/reporting-observations.html" class="md-nav__link">
+      <a href="/apertura/reporting-observations.html" class="md-nav__link">
         
   
   
@@ -927,7 +936,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/add-camera/supported-cameras.html" class="md-nav__link">
+      <a href="/apertura/add-camera/supported-cameras.html" class="md-nav__link">
         
   
   
@@ -954,7 +963,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/analysis/measurement-eligibility.html" class="md-nav__link">
+      <a href="/apertura/analysis/measurement-eligibility.html" class="md-nav__link">
         
   
   
@@ -981,7 +990,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/analysis/reference-selection.html" class="md-nav__link">
+      <a href="/apertura/analysis/reference-selection.html" class="md-nav__link">
         
   
   
@@ -1008,7 +1017,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/analysis/differential-photometry.html" class="md-nav__link">
+      <a href="/apertura/analysis/differential-photometry.html" class="md-nav__link">
         
   
   
@@ -1035,7 +1044,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/analysis/uncertainty.html" class="md-nav__link">
+      <a href="/apertura/analysis/uncertainty.html" class="md-nav__link">
         
   
   
@@ -1062,7 +1071,7 @@
   
   
     <li class="md-nav__item">
-      <a href="/apertura/latest/analysis/photometry-interpretation.html" class="md-nav__link">
+      <a href="/apertura/analysis/photometry-interpretation.html" class="md-nav__link">
         
   
   
@@ -1180,12 +1189,12 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"/apertura/latest","features":["navigation.instant","navigation.indexes","navigation.top","navigation.path","toc.follow","search.suggest","search.highlight","navigation.footer","navigation.tracking"],"redirect":null,"search":"/apertura/latest/assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"/apertura","features":["navigation.instant","navigation.indexes","navigation.top","navigation.path","toc.follow","search.suggest","search.highlight","navigation.footer","navigation.tracking"],"redirect":null,"search":"/apertura/assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
-      <script src="/apertura/latest/assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      <script src="/apertura/assets/javascripts/bundle.d31f0ffa.min.js"></script>
       
-        <script src="/apertura/latest/javascripts/apertura-header.js"></script>
+        <script src="/apertura/javascripts/apertura-header.js"></script>
       
     
   </body>

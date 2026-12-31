@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Import aperture lists from Apertura into AstroImageJ, measure your target and reference stars across an image sequence and save the results for analysis.">
+        <meta name="description" content="Perform aperture photometry on variable stars with AstroImageJ. Import aperture lists, measure target and reference stars and export measurements for analysis.">
       
       
       
-        <link rel="canonical" href="https://h1ckstead.github.io/apertura/latest/measuring-stars-with-astroimagej.html">
+        <link rel="canonical" href="https://h1ckstead.github.io/apertura/measuring-stars-with-astroimagej.html">
       
       
         <link rel="describedby" href="./llms.txt">
@@ -28,16 +28,12 @@
         
       
       
-      <link rel="icon" href="./assets/branding/favicon.svg">
+      <link rel="icon" href="./assets/branding/app-icon.png">
       <meta name="generator" content="zensical-0.1.0">
     
     
   
-    
-      
-        <title>Measuring stars with AstroImageJ - Apertura</title>
-      
-    
+    <title>Aperture Photometry with AstroImageJ – Apertura</title>
   
 
     
@@ -188,6 +184,9 @@
     
   
   
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/branding/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/branding/app-icon.png">
+  
   
   
   
@@ -195,13 +194,19 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apertura">
-  <meta property="og:title" content="Measuring stars with AstroImageJ - Apertura">
-  <meta property="og:description" content="Import aperture lists from Apertura into AstroImageJ, measure your target and reference stars across an image sequence and save the results for analysis.">
-  <meta property="og:url" content="https://h1ckstead.github.io/apertura/latest/measuring-stars-with-astroimagej.html">
-  <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
+  <meta property="og:title" content="Aperture Photometry with AstroImageJ – Apertura">
+  <meta property="og:description" content="Perform aperture photometry on variable stars with AstroImageJ. Import aperture lists, measure target and reference stars and export measurements for analysis.">
+  <meta property="og:url" content="https://h1ckstead.github.io/apertura/measuring-stars-with-astroimagej.html">
+  <meta property="og:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta property="og:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aperture Photometry with AstroImageJ – Apertura">
+  <meta name="twitter:description" content="Perform aperture photometry on variable stars with AstroImageJ. Import aperture lists, measure target and reference stars and export measurements for analysis.">
+  <meta name="twitter:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta name="twitter:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
   
   
 
@@ -239,7 +244,7 @@
   <a href="../."><strong>Read the latest documentation.</strong></a>
 
             </div>
-            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=__md_scope,outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
           </aside>
         
       </div>
@@ -1321,21 +1326,21 @@ place to familiarise yourself with the application.</p>
 <h2 id="opening-your-images">Opening your images</h2>
 <p>Open your calibrated, plate-solved FITS images as an image sequence using
 <strong>File → Import → Image Sequence</strong>.</p>
-<p><img alt="aij_sequence.png" src="assets/images/screenshots/aij-sequence.webp" /></p>
+<p><img alt="Importing an image sequence from the File menu in AstroImageJ" src="assets/images/screenshots/aij-sequence.webp" /></p>
 <p>Choose the <code>photometry</code> folder the script has created. </p>
-<p><img alt="aij-sequence-2.webp" src="assets/images/screenshots/aij-sequence-2.webp" /></p>
+<p><img alt="Image sequence import settings in AstroImageJ" src="assets/images/screenshots/aij-sequence-2.webp" /></p>
 <h2 id="configuring-astroimagej">Configuring AstroImageJ</h2>
 <p>Before measuring your first observation, you will need to configure AstroImageJ to include the information
 Apertura needs in its measurement table. The good news is that you only need to do this once, as AstroImageJ
 remembers these settings for subsequent observations.</p>
 <p>Open <strong>Edit → Aperture Settings</strong> from the image window and enable
 <strong>List the following FITS keyword decimal values in measurements table</strong>.</p>
-<p><img alt="aij-settings.webp" src="assets/images/screenshots/aij-settings.webp" /></p>
+<p><img alt="AstroImageJ measurement settings for FITS header values" src="assets/images/screenshots/aij-settings.webp" /></p>
 <p>If you prepared your images using my <a href="preparing-images.html">Siril preprocessing script</a>, you can use the
 following list of column values to include additional information about your equipment, observing site and calibration:</p>
 <div class="highlight"><pre><span></span><code>JD_UTC,EXPTIME,ISOSPEED,FOCALLEN,APERTURE,OBSERVAT,SITELAT,SITELONG,SITEELEV,AIRMASS,CALMODE,CALVER
 </code></pre></div>
-<p><img alt="aij-settings-3.webp" src="assets/images/screenshots/aij-settings-3.webp" /></p>
+<p><img alt="FITS keywords selected for the AstroImageJ measurements table" src="assets/images/screenshots/aij-settings-3.webp" /></p>
 <p>Click <strong>More Settings</strong> and make sure the following options are selected:</p>
 <ul>
 <li><strong>Time Stamps (JD_UTC, etc)</strong></li>
@@ -1346,7 +1351,7 @@ following list of column values to include additional information about your equ
 <li><strong>N Source Pixels (N_Src_Pixels)</strong></li>
 <li><strong>N Sky Pixels (N_Sky_Pixels)</strong></li>
 </ul>
-<p><img alt="aij-settings-4.webp" src="assets/images/screenshots/aij-settings-4.webp" /></p>
+<p><img alt="Additional photometry measurements to include in the results table" src="assets/images/screenshots/aij-settings-4.webp" /></p>
 <div class="admonition info">
 <p class="admonition-title">Using other software</p>
 <p>Make sure your prepared FITS images contain the original observation time (<code>DATE-OBS</code>),
@@ -1367,19 +1372,19 @@ in AstroImageJ. You can export their coordinates directly from your target's ref
 an aperture list for your observation.</p>
 <p>In AstroImageJ's image window, select <strong>File → Import Apertures from RA/Dec</strong> and open the exported file.
 AstroImageJ will use the celestial coordinates to locate the stars in your image and place apertures.</p>
-<p><img alt="aij-apertures.webp" src="assets/images/screenshots/aij-apertures.webp" /></p>
+<p><img alt="Importing the aperture list into AstroImageJ" src="assets/images/screenshots/aij-apertures.webp" /></p>
 <p>Your target will be labelled <code>T1</code>, while the remaining stars will be labelled <code>C1</code>, <code>C2</code> and so on.
 Apertura currently supports one target per observation.</p>
-<p><a class="glightbox" data-type="image" href="assets/images/screenshots/aij-apertures-2.webp"><img alt="aij-apertures-2.webp" class="on-glb" src="assets/images/screenshots/aij-apertures-2.webp" /></a></p>
+<p><a class="glightbox" data-type="image" href="assets/images/screenshots/aij-apertures-2.webp"><img alt="Target and reference apertures marked on the star field" class="on-glb" src="assets/images/screenshots/aij-apertures-2.webp" /></a></p>
 <h2 id="measuring-stars">Measuring stars</h2>
 <p>Open <strong>Multi-Aperture Photometry</strong> from the image toolbar</p>
-<p><img alt="aij-apertures-5.webp" src="assets/images/screenshots/aij-apertures-5.webp" /></p>
+<p><img alt="Multi-Aperture Photometry tool in the AstroImageJ toolbar" src="assets/images/screenshots/aij-apertures-5.webp" /></p>
 <p>and enable the following options:</p>
 <ul>
 <li><strong>Place N imported apertures</strong></li>
 <li><strong>Use RA/Dec to locate aperture positions</strong></li>
 </ul>
-<p><img alt="aij-apertures-6.webp" src="assets/images/screenshots/aij-apertures-6.webp" /></p>
+<p><img alt="Multi-aperture settings for locating stars by celestial coordinates" src="assets/images/screenshots/aij-apertures-6.webp" /></p>
 <p>Choose suitable aperture and sky-annulus radii for your images. Click <strong>Place Apertures</strong> and check that the apertures 
 are correctly positioned. You want the source aperture to capture the light from the star without including too much 
 surrounding sky or neighbouring stars. The appropriate aperture size will depend on your equipment, focus and observing 
@@ -1390,7 +1395,7 @@ processes your images, it populates the <strong>Measurements</strong> table with
 <p>Once AstroImageJ finishes measuring the image sequence, save the <strong>Measurements</strong> table using
 <strong>File → Save As</strong> in the table window. Apertura accepts <code>.tbl</code> and <code>.csv</code> files, so there is no need
 to convert or manually edit the table.</p>
-<p><img alt="aij-measurements.webp" src="assets/images/screenshots/aij-measurements.webp" /></p>
+<p><img alt="AstroImageJ measurements table ready to save for analysis" src="assets/images/screenshots/aij-measurements.webp" /></p>
 <details class="info">
 <summary>Required measurement table columns</summary>
 <p>Apertura expects one row per exposure and the following acquisition information:</p>

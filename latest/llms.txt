@@ -1,6 +1,6 @@
 # Apertura
 
-> Free astronomical photometry software for DSLR and mirrorless cameras. Characterise your camera, plan observations, select reference stars, analyse variable star brightness and report your results to the AAVSO.
+> Free astronomical photometry software with camera characterisation, automatic reference star selection, ensemble differential photometry, uncertainty estimation and AAVSO reporting.
 
 ## Home
 

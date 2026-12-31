@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://h1ckstead.github.io/apertura/latest/analysis/understanding-the-result.html">
+        <link rel="canonical" href="https://h1ckstead.github.io/apertura/analysis/understanding-the-result.html">
       
       
         <link rel="describedby" href="../llms.txt">
@@ -28,16 +28,12 @@
         
       
       
-      <link rel="icon" href="../assets/branding/favicon.svg">
+      <link rel="icon" href="../assets/branding/app-icon.png">
       <meta name="generator" content="zensical-0.1.0">
     
     
   
-    
-      
-        <title>Understanding the result - Apertura</title>
-      
-    
+    <title>Understanding Photometric Measurements – Apertura</title>
   
 
     
@@ -188,6 +184,9 @@
     
   
   
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/branding/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/branding/app-icon.png">
+  
   
   
   
@@ -195,13 +194,19 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apertura">
-  <meta property="og:title" content="Understanding the result - Apertura">
+  <meta property="og:title" content="Understanding Photometric Measurements – Apertura">
   <meta property="og:description" content="Read an Apertura photometry result: the TG magnitude, MERR and Julian Date, how they are calculated, what check stars show and what the status means.">
-  <meta property="og:url" content="https://h1ckstead.github.io/apertura/latest/analysis/understanding-the-result.html">
-  <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
+  <meta property="og:url" content="https://h1ckstead.github.io/apertura/analysis/understanding-the-result.html">
+  <meta property="og:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta property="og:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Understanding Photometric Measurements – Apertura">
+  <meta name="twitter:description" content="Read an Apertura photometry result: the TG magnitude, MERR and Julian Date, how they are calculated, what check stars show and what the status means.">
+  <meta name="twitter:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta name="twitter:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
   
   
 
@@ -239,7 +244,7 @@
   <a href="../.."><strong>Read the latest documentation.</strong></a>
 
             </div>
-            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL(".."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=__md_scope,outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
           </aside>
         
       </div>
@@ -1892,15 +1897,15 @@ deviation.<sup id="fnref:aavso-minimum"><a class="footnote-ref" href="#fn:aavso-
 <p>In a time series, target scatter may include real variability. If at least <strong>three exposures</strong> contribute to a measurement,
 Apertura can use the sample standard deviation of the <strong>primary check</strong>, provided its median magnitude in that measurement
 is within <strong>2.0 mag</strong> of the target magnitude.<sup id="fnref:aavso-check-scatter"><a class="footnote-ref" href="#fn:aavso-check-scatter">8</a></sup></p>
-<p><a class="glightbox" data-type="image" href="../assets/images/primary-check-scatter-dark.svg"><img alt="primary-check-scatter.svg" src="../assets/images/primary-check-scatter-dark.svg#only-dark" /></a>
-<a class="glightbox" data-type="image" href="../assets/images/primary-check-scatter-light.svg"><img alt="primary-check-scatter.svg" src="../assets/images/primary-check-scatter-light.svg#only-light" /></a></p>
+<p><a class="glightbox" data-type="image" href="../assets/images/primary-check-scatter-dark.svg"><img alt="Scatter in the measured magnitudes of the primary check star" src="../assets/images/primary-check-scatter-dark.svg#only-dark" /></a>
+<a class="glightbox" data-type="image" href="../assets/images/primary-check-scatter-light.svg"><img alt="Scatter in the measured magnitudes of the primary check star" src="../assets/images/primary-check-scatter-light.svg#only-light" /></a></p>
 <h3 id="when-formal-uncertainty-is-used">When formal uncertainty is used</h3>
 <p>When too few exposures contribute to a point, or a suitable primary-check scatter estimate is unavailable, Apertura
 uses the formal uncertainty of the contributing target and comparison measurements. For a single exposure, this is
 its own detector-based estimate; for multiple exposures, it is propagated through their combination. This follows
 the detector-noise approach described by AAVSO.<sup id="fnref:aavso-formal"><a class="footnote-ref" href="#fn:aavso-formal">9</a></sup></p>
-<p><a class="glightbox" data-type="image" href="../assets/images/formal-uncertainty-dark.svg"><img alt="formal-uncertainty.svg" src="../assets/images/formal-uncertainty-dark.svg#only-dark" /></a>
-<a class="glightbox" data-type="image" href="../assets/images/formal-uncertainty-light.svg"><img alt="formal-uncertainty.svg" src="../assets/images/formal-uncertainty-light.svg#only-light" /></a></p>
+<p><a class="glightbox" data-type="image" href="../assets/images/formal-uncertainty-dark.svg"><img alt="Expected measurement scatter from the estimated photometric uncertainty" src="../assets/images/formal-uncertainty-dark.svg#only-dark" /></a>
+<a class="glightbox" data-type="image" href="../assets/images/formal-uncertainty-light.svg"><img alt="Expected measurement scatter from the estimated photometric uncertainty" src="../assets/images/formal-uncertainty-light.svg#only-light" /></a></p>
 <p>The formal estimate may be increased using observed residual scatter from independent checks across the session
 (<strong>check-calibrated</strong> formal uncertainty). If no usable calibration evidence exists, Apertura
 uses the uncalibrated formal estimate and records that check-star calibration was unavailable. In an exceptional case
@@ -1976,8 +1981,8 @@ in the comparison ensemble. Apertura compares the <strong>observed check-star va
 its detector-noise and ensemble model</strong>. Faint stars may naturally show more scatter than bright ones. Excess scatter
 may indicate measurement problems, changing observing conditions or other sources of variability. Inspect the images
 and observing conditions for possible causes.</p>
-<p><a class="glightbox" data-type="image" href="../assets/images/check-star-scatter-diff-dark.svg"><img alt="check-star-scatter-diff-dark.svg" src="../assets/images/check-star-scatter-diff-dark.svg#only-dark" /></a>
-<a class="glightbox" data-type="image" href="../assets/images/check-star-scatter-diff-light.svg"><img alt="check-star-scatter-diff-light.svg" src="../assets/images/check-star-scatter-diff-light.svg#only-light" /></a></p>
+<p><a class="glightbox" data-type="image" href="../assets/images/check-star-scatter-diff-dark.svg"><img alt="Comparison of observed check star scatter with the expected noise" src="../assets/images/check-star-scatter-diff-dark.svg#only-dark" /></a>
+<a class="glightbox" data-type="image" href="../assets/images/check-star-scatter-diff-light.svg"><img alt="Comparison of observed check star scatter with the expected noise" src="../assets/images/check-star-scatter-diff-light.svg#only-light" /></a></p>
 <h2 id="understanding-colour-related-differences">Understanding colour-related differences</h2>
 <p>Because the camera's green response and the Johnson V passband differ, TG can be brighter or fainter than the true
 Johnson V magnitude, depending on the target's colour relative to the comparison ensemble and the instrument's spectral

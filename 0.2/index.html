@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Free astronomical photometry software for DSLR and mirrorless cameras. Characterise your camera, plan observations, select reference stars, analyse variable star brightness and report your results to the AAVSO.">
+        <meta name="description" content="Free astronomical photometry software with camera characterisation, automatic reference star selection, ensemble differential photometry, uncertainty estimation and AAVSO reporting.">
       
       
       
-        <link rel="canonical" href="https://h1ckstead.github.io/apertura/latest/index.html">
+        <link rel="canonical" href="https://h1ckstead.github.io/apertura/">
       
       
         <link rel="describedby" href="./llms.txt">
@@ -26,12 +26,12 @@
         
       
       
-      <link rel="icon" href="./assets/branding/favicon.svg">
+      <link rel="icon" href="./assets/branding/app-icon.png">
       <meta name="generator" content="zensical-0.1.0">
     
     
   
-    <title>Apertura – Astronomical Photometry Software</title>
+    <title>Apertura – Variable Star Photometry with DSLR and Mirrorless Cameras</title>
   
 
     
@@ -182,6 +182,9 @@
     
   
   
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/branding/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/branding/app-icon.png">
+  
   
   
   
@@ -189,22 +192,28 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apertura">
-  <meta property="og:title" content="Apertura – Astronomical Photometry Software">
-  <meta property="og:description" content="Free astronomical photometry software for DSLR and mirrorless cameras. Characterise your camera, plan observations, select reference stars, analyse variable star brightness and report your results to the AAVSO.">
-  <meta property="og:url" content="https://h1ckstead.github.io/apertura/latest/index.html">
-  <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
+  <meta property="og:title" content="Apertura – Variable Star Photometry with DSLR and Mirrorless Cameras">
+  <meta property="og:description" content="Free astronomical photometry software with camera characterisation, automatic reference star selection, ensemble differential photometry, uncertainty estimation and AAVSO reporting.">
+  <meta property="og:url" content="https://h1ckstead.github.io/apertura/">
+  <meta property="og:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta property="og:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apertura – Variable Star Photometry with DSLR and Mirrorless Cameras">
+  <meta name="twitter:description" content="Free astronomical photometry software with camera characterisation, automatic reference star selection, ensemble differential photometry, uncertainty estimation and AAVSO reporting.">
+  <meta name="twitter:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta name="twitter:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
   
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "Apertura",
-      "description": "Free astronomical photometry software for DSLR and mirrorless cameras. Characterise your camera, plan observations, select reference stars, analyse variable star brightness and report your results to the AAVSO.",
-      "url": "https://h1ckstead.github.io/apertura/latest/index.html",
-      "image": "https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png",
+      "description": "Free astronomical photometry software with camera characterisation, automatic reference star selection, ensemble differential photometry, uncertainty estimation and AAVSO reporting.",
+      "url": "https://h1ckstead.github.io/apertura/",
+      "image": "https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg",
       "applicationCategory": "ScientificApplication",
       "operatingSystem": "Windows 10, Windows 11, macOS 12.3 or later",
       "downloadUrl": "https://github.com/h1ckstead/apertura/releases",
@@ -248,7 +257,7 @@
   <a href="../."><strong>Read the latest documentation.</strong></a>
 
             </div>
-            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=__md_scope,outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
           </aside>
         
       </div>
@@ -484,6 +493,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Download
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-astrophotography-to-photometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From astrophotography to photometry
       </span>
     </span>
   </a>
@@ -1312,6 +1332,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#from-astrophotography-to-photometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From astrophotography to photometry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-can-apertura-help-with" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1444,7 +1475,8 @@
 <h1 class="landing-title" id="apertura-explore-variable-stars">Apertura <span class="hero-accent">Explore variable stars</span></h1>
 <h2 id="download">Download</h2>
 <p>Apertura is a desktop application for astronomical photometry, designed primarily for amateur astronomers observing
-variable stars with DSLR and mirrorless cameras.</p>
+variable stars with DSLR and mirrorless cameras. It brings camera characterisation, differential photometry,
+measurement quality assessment and AAVSO reporting into a single application.</p>
 <div class="download-actions">
 <div>
 <p><a class="md-button md-button--primary" href="https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Installer.zip">Windows Installer</a></p>
@@ -1464,17 +1496,25 @@ Intel &amp; Apple silicon</p>
 </div>
 <p><a href="downloading-installing.html">Installation instructions</a> | <a href="https://github.com/h1ckstead/apertura/releases">Earlier versions</a></p>
 <figure>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark"><img alt="rz-cas-dark.webp" class="on-glb" src="assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/analysis/rz-cas-light.webp#only-light"><img alt="rz-cas-light.webp" class="on-glb" src="assets/images/screenshots/analysis/rz-cas-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark"><img alt="Light curve of the eclipsing binary RZ Cassiopeiae during its primary eclipse, measured with a Canon EOS 6D and analysed in Apertura" class="on-glb" src="assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/analysis/rz-cas-light.webp#only-light"><img alt="Light curve of the eclipsing binary RZ Cassiopeiae during its primary eclipse, measured with a Canon EOS 6D and analysed in Apertura" class="on-glb" src="assets/images/screenshots/analysis/rz-cas-light.webp#only-light" /></a></p>
 <figcaption>
 <p>Primary eclipse of RZ Cassiopeiae observed with Canon 6D</p>
 </figcaption>
 </figure>
+<h2 id="from-astrophotography-to-photometry">From astrophotography to photometry</h2>
+<p>If you already enjoy astrophotography, you may have everything you need to start observing variable stars.
+Many bright variables can be studied with a DSLR or mirrorless camera and a photographic lens, without a telescope.</p>
+<p>The light curve above shows what you can observe in a single evening. As one star in RZ Cassiopeiae passes in
+front of the other, the pair grows fainter and then brightens again. By measuring the brightness of the pair in
+each exposure, you can trace the eclipse from your own photographs.</p>
+<p>You can also contribute your measurements to the <a href="https://aavso.org/">American Association of Variable Star Observers (AAVSO)</a>
+or the <a href="https://britastro.org/">British Astronomical Association (BAA)</a>, where other observers and researchers
+can use them alongside observations made around the world.</p>
 <p>Photometry has a fairly steep learning curve. Beyond photographing and processing astronomical images, you need to
 understand how your camera behaves, choose suitable reference stars and learn how to assess the quality of your
 measurements. I developed Apertura to make these aspects of photometry easier without hiding the science behind them.
-Its photometric workflow is guided by the recommendations of the <a href="https://aavso.org/">American Association of Variable Star Observers
-(AAVSO)</a>.</p>
+Its photometric workflow is guided by the recommendations of the AAVSO.</p>
 <div class="admonition info">
 <p class="admonition-title">Under active development</p>
 <p>Apertura is in the early stages of development, and some parts of the photometry workflow are not yet implemented.
@@ -1496,32 +1536,32 @@ to calculate uncertainties.</p>
 <p>Apertura lets you keep track of the variable stars you observe, their properties, reference charts and your personal
 notes. You can create or import multiple AAVSO charts for the same target or build your own reference sequence if one
 isn't available.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/targets/del-cep-dark.webp#only-dark"><img alt="Target profile" class="on-glb" src="assets/images/screenshots/targets/del-cep-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/targets/del-cep-light.webp#only-light"><img alt="Target profile" class="on-glb" src="assets/images/screenshots/targets/del-cep-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/targets/del-cep-dark.webp#only-dark"><img alt="Delta Cephei target profile with catalogue information and reference charts" class="on-glb" src="assets/images/screenshots/targets/del-cep-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/targets/del-cep-light.webp#only-light"><img alt="Delta Cephei target profile with catalogue information and reference charts" class="on-glb" src="assets/images/screenshots/targets/del-cep-light.webp#only-light" /></a></p>
 <p>Selecting suitable comparison and check stars can be time-consuming, especially when you're just getting started.
 Apertura automates reference star evaluation and selection based on AAVSO recommendations. You can also choose your own
 comparison and check stars and export aperture lists for use in AstroImageJ.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/targets/del-cep-ref-dark.webp#only-dark"><img alt="Reference stars" class="on-glb" src="assets/images/screenshots/targets/del-cep-ref-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/targets/del-cep-ref-light.webp#only-light"><img alt="Reference stars" class="on-glb" src="assets/images/screenshots/targets/del-cep-ref-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/targets/del-cep-ref-dark.webp#only-dark"><img alt="Comparison and check stars in the reference sequence for Delta Cephei" class="on-glb" src="assets/images/screenshots/targets/del-cep-ref-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/targets/del-cep-ref-light.webp#only-light"><img alt="Comparison and check stars in the reference sequence for Delta Cephei" class="on-glb" src="assets/images/screenshots/targets/del-cep-ref-light.webp#only-light" /></a></p>
 <h3 id="photometric-analysis">Photometric analysis</h3>
 <p>Apertura analyses individual observations and time series using ensemble differential photometry (currently based
 on measurements imported from <a href="https://astroimagej.com/">AstroImageJ</a>), calculates magnitudes and their uncertainties,
 and provides detailed reports and plots to help you assess your results.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark"><img alt="rz-cas-dark.webp" class="on-glb" src="assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/analysis/rz-cas-light.webp#only-light"><img alt="rz-cas-light.webp" class="on-glb" src="assets/images/screenshots/analysis/rz-cas-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark"><img alt="Light curve of the eclipsing binary RZ Cassiopeiae during its primary eclipse, measured with a Canon EOS 6D and analysed in Apertura" class="on-glb" src="assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/analysis/rz-cas-light.webp#only-light"><img alt="Light curve of the eclipsing binary RZ Cassiopeiae during its primary eclipse, measured with a Canon EOS 6D and analysed in Apertura" class="on-glb" src="assets/images/screenshots/analysis/rz-cas-light.webp#only-light" /></a></p>
 <h3 id="managing-observations">Managing observations</h3>
 <p>As you continue observing, keeping track of measurements, results and notes across different nights and targets can
 become difficult. Apertura keeps everything together, making it easier to revisit previous observations, review your
 results and follow your targets over time, alongside historical photometry imported from the AAVSO and BAA.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark"><img alt="obs-imported-dark.webp" class="on-glb" src="assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/my-observations/obs-imported-light.webp#only-light"><img alt="obs-imported-light.webp" class="on-glb" src="assets/images/screenshots/my-observations/obs-imported-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark"><img alt="Light curve comparing the observer’s measurements with historical photometry" class="on-glb" src="assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/my-observations/obs-imported-light.webp#only-light"><img alt="Light curve comparing the observer’s measurements with historical photometry" class="on-glb" src="assets/images/screenshots/my-observations/obs-imported-light.webp#only-light" /></a></p>
 <h3 id="reporting-observations">Reporting observations</h3>
 <p>Sharing your measurements with the astronomical community is easier with Apertura as it helps you to prepare and export
 your variable-star observations in the format required by the AAVSO. It includes the conditions you reported, comparison
 ensemble used and any custom comments you wish to add. You can also easily keep track of which observations have been
 reported.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark"><img alt="aavso-export-dark.webp" class="on-glb" src="assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/my-observations/aavso-export-light.webp#only-light"><img alt="aavso-export-light.webp" class="on-glb" src="assets/images/screenshots/my-observations/aavso-export-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark"><img alt="Preview of an AAVSO Extended Format report before export" class="on-glb" src="assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="assets/images/screenshots/my-observations/aavso-export-light.webp#only-light"><img alt="Preview of an AAVSO Extended Format report before export" class="on-glb" src="assets/images/screenshots/my-observations/aavso-export-light.webp#only-light" /></a></p>
 <h2 id="your-data-stays-with-you">Your data stays with you</h2>
 <p>Apertura is designed with privacy and data ownership in mind. There is no account to create, no usage tracking, no
 telemetry and no collection of usage statistics. Your scientific data is stored locally in a working directory of your

@@ -48,13 +48,13 @@ If macOS prevents you from opening Apertura for the first time:
 
 1. Dismiss the security warning.
 
-   ![mac-dismiss.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mac-dismiss.webp>)
+   ![macOS security warning when Apertura is opened for the first time](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mac-dismiss.webp>)
 2. Open **System Settings → Privacy &amp; Security** and confirm that you want to open the application. On macOS Monterey, you will find this option under **System Preferences → Security &amp; Privacy → General** instead.
 
-   ![mac-settings.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mac-settings.webp>)
+   ![Privacy and Security settings for opening Apertura on macOS](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mac-settings.webp>)
 3. Click **Open Anyway** next to the message about Apertura.
 
-   ![mac-open.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mac-open.webp>)
+   ![Open Anyway option for Apertura in macOS settings](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/setting-up/mac-open.webp>)
 
 ## Keeping Apertura up to date
 

@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://h1ckstead.github.io/apertura/latest/analysis/analyzing-an-observation.html">
+        <link rel="canonical" href="https://h1ckstead.github.io/apertura/analysis/analyzing-an-observation.html">
       
       
         <link rel="describedby" href="../llms.txt">
@@ -28,16 +28,12 @@
         
       
       
-      <link rel="icon" href="../assets/branding/favicon.svg">
+      <link rel="icon" href="../assets/branding/app-icon.png">
       <meta name="generator" content="zensical-0.1.0">
     
     
   
-    
-      
-        <title>Analysing an observation - Apertura</title>
-      
-    
+    <title>Analysing Variable Star Observations – Apertura</title>
   
 
     
@@ -188,6 +184,9 @@
     
   
   
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/branding/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/branding/app-icon.png">
+  
   
   
   
@@ -195,13 +194,19 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Apertura">
-  <meta property="og:title" content="Analysing an observation - Apertura">
+  <meta property="og:title" content="Analysing Variable Star Observations – Apertura">
   <meta property="og:description" content="Analyse AstroImageJ measurements with automatic reference star selection, ensemble differential photometry, uncertainty estimates and measurement quality checks.">
-  <meta property="og:url" content="https://h1ckstead.github.io/apertura/latest/analysis/analyzing-an-observation.html">
-  <meta property="og:image" content="https://h1ckstead.github.io/apertura/latest/assets/images/social-preview.png">
+  <meta property="og:url" content="https://h1ckstead.github.io/apertura/analysis/analyzing-an-observation.html">
+  <meta property="og:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta property="og:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Analysing Variable Star Observations – Apertura">
+  <meta name="twitter:description" content="Analyse AstroImageJ measurements with automatic reference star selection, ensemble differential photometry, uncertainty estimates and measurement quality checks.">
+  <meta name="twitter:image" content="https://h1ckstead.github.io/apertura/assets/images/rz-cas-preview.jpg">
+  <meta name="twitter:image:alt" content="Primary eclipse of RZ Cassiopeiae and check star measurements in Apertura">
   
   
 
@@ -239,7 +244,7 @@
   <a href="../.."><strong>Read the latest documentation.</strong></a>
 
             </div>
-            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL(".."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=__md_scope,outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
           </aside>
         
       </div>
@@ -1505,12 +1510,12 @@ observation in Apertura. If you still need to prepare your measurement table, se
 <p>Open the <strong>Analyser</strong> tab, click <strong>Load AIJ measurements</strong> and select the measurement table exported from AstroImageJ. Apertura
 will try to identify your target using its coordinates and select the corresponding default reference chart and camera
 profile.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/analysis-empty-dark.webp#only-dark"><img alt="analysis-empty-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/analysis-empty-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/analysis-empty-light.webp#only-light"><img alt="analysis-empty-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/analysis-empty-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/analysis-empty-dark.webp#only-dark"><img alt="Analysis workspace before loading an AstroImageJ measurements table" class="on-glb" src="../assets/images/screenshots/analysis/analysis-empty-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/analysis-empty-light.webp#only-light"><img alt="Analysis workspace before loading an AstroImageJ measurements table" class="on-glb" src="../assets/images/screenshots/analysis/analysis-empty-light.webp#only-light" /></a></p>
 <p>If you used a different camera or reference chart for this observation, click the pencil icon to change your analysis
 setup. Make sure that the selected camera profile contains detector properties for the ISO and green mode you used during acquisition.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/measurements-config-dark.webp#only-dark"><img alt="measurements-config-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/measurements-config-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/measurements-config-light.webp#only-light"><img alt="measurements-config-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/measurements-config-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/measurements-config-dark.webp#only-dark"><img alt="Camera profile and acquisition settings for the imported measurements" class="on-glb" src="../assets/images/screenshots/analysis/measurements-config-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/measurements-config-light.webp#only-light"><img alt="Camera profile and acquisition settings for the imported measurements" class="on-glb" src="../assets/images/screenshots/analysis/measurements-config-light.webp#only-light" /></a></p>
 <p>Apertura uses the imported fluxes, peak values, sky positions and observation times together with your camera profile
 and reference chart to analyse the observation.</p>
 <h2 id="configure-your-analysis">Configure your analysis</h2>
@@ -1527,12 +1532,12 @@ You can choose a different mode each time you observe the same star.</p>
 <h3 id="time-series-binning">Time-series binning</h3>
 <p>When analysing a time series, use the <strong>Bin</strong> field to choose the maximum number of consecutive retained exposures to
 combine into one measurement.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/time-series-dark.webp#only-dark"><img alt="time-series-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/time-series-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/time-series-light.webp#only-light"><img alt="time-series-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/time-series-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/time-series-dark.webp#only-dark"><img alt="Combining exposures into individual measurements in a time series" class="on-glb" src="../assets/images/screenshots/analysis/time-series-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/time-series-light.webp#only-light"><img alt="Combining exposures into individual measurements in a time series" class="on-glb" src="../assets/images/screenshots/analysis/time-series-light.webp#only-light" /></a></p>
 <p>The default is <strong>1</strong>, meaning one exposure per measurement. This suits a typical DSLR
 time series where an intervalometer triggers one exposure every few minutes.</p>
-<p><a class="glightbox" data-type="image" href="../assets/images/observation-mode-and-binning-dark.svg"><img alt="observation-mode-and-binning-dark.svg" src="../assets/images/observation-mode-and-binning-dark.svg#only-dark" /></a>
-<a class="glightbox" data-type="image" href="../assets/images/observation-mode-and-binning-light.svg"><img alt="observation-mode-and-binning-light.svg" src="../assets/images/observation-mode-and-binning-light.svg#only-light" /></a></p>
+<p><a class="glightbox" data-type="image" href="../assets/images/observation-mode-and-binning-dark.svg"><img alt="Grouping individual exposures for a single observation or a time series" src="../assets/images/observation-mode-and-binning-dark.svg#only-dark" /></a>
+<a class="glightbox" data-type="image" href="../assets/images/observation-mode-and-binning-light.svg"><img alt="Grouping individual exposures for a single observation or a time series" src="../assets/images/observation-mode-and-binning-light.svg#only-light" /></a></p>
 <p>Larger bin sizes are particularly useful
 when taking short bursts of exposures at regular intervals—for example, three exposures every 15 minutes, combined
 into one measurement per burst. Combining several exposures can reduce measurement scatter, but keep in mind that larger
@@ -1566,8 +1571,8 @@ observing under a bright sky due to light pollution, moonlight, twilight or auro
 will automatically be included in your AAVSO report, providing additional context for anyone using your measurements.
 You can also keep personal notes about tracking problems, changes in focus or your acquisition setup, or anything else
 worth remembering about the session. If you want to include your notes in the AAVSO report, click <strong>Copy observation notes</strong> when preparing your report. You can also edit the copied notes or enter your own comment before exporting.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/conditions-dark.webp#only-dark"><img alt="conditions-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/conditions-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/conditions-light.webp#only-light"><img alt="conditions-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/conditions-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/conditions-dark.webp#only-dark"><img alt="Observing conditions and notes for the report" class="on-glb" src="../assets/images/screenshots/analysis/conditions-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/conditions-light.webp#only-light"><img alt="Observing conditions and notes for the report" class="on-glb" src="../assets/images/screenshots/analysis/conditions-light.webp#only-light" /></a></p>
 <p>Conditions and notes are optional and have no effect on the calculated magnitudes.</p>
 <h2 id="run-the-analysis">Run the analysis</h2>
 <p>Click <strong>Analyse</strong> to start photometry. Apertura will evaluate your measurements, establish the comparison ensemble and
@@ -1576,8 +1581,8 @@ independent check stars, calculate the magnitude of your target and prepare a ph
 <h3 id="identifying-unknown-stars">Identifying unknown stars</h3>
 <p>Apertura uses the coordinates of the stars measured in AstroImageJ to identify them in your reference chart. Sometimes
 it may not be able to identify a star confidently and will ask you to help.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/unmatched-ref-dark.webp#only-dark"><img alt="unmatched-ref-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/unmatched-ref-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/unmatched-ref-light.webp#only-light"><img alt="unmatched-ref-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/unmatched-ref-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/unmatched-ref-dark.webp#only-dark"><img alt="Matching an unidentified reference star to its catalogue entry" class="on-glb" src="../assets/images/screenshots/analysis/unmatched-ref-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/unmatched-ref-light.webp#only-light"><img alt="Matching an unidentified reference star to its catalogue entry" class="on-glb" src="../assets/images/screenshots/analysis/unmatched-ref-light.webp#only-light" /></a></p>
 <p>Use the aperture label (for example, <code>C7</code>) to locate the star in AstroImageJ. Apertura will suggest nearby catalogue
 stars to help you identify it. Once you have identified the star, enter its AUID in the <strong>Star ID</strong> field and click
 <strong>Resolve</strong>. Remember that the magnitude labels on an AAVSO chart are not unique star identifiers. If you cannot
@@ -1588,8 +1593,8 @@ confidently identify a star, simply skip it. It is better to work with fewer ref
 falls within the same photometric aperture. This is known as blending and can make a star appear brighter than
 it really is.<sup id="fnref:aavso-blends"><a class="footnote-ref" href="#fn:aavso-blends">2</a></sup> If Apertura detects a potential blend, it will ask you to review it.
 Take a look at your science images in AstroImageJ to determine whether the suspected blend is actually present.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/blend-review-dark.webp#only-dark"><img alt="blend-review-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/blend-review-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/blend-review-light.webp#only-light"><img alt="blend-review-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/blend-review-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/blend-review-dark.webp#only-dark"><img alt="Review of a possible blend with a nearby star" class="on-glb" src="../assets/images/screenshots/analysis/blend-review-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/blend-review-light.webp#only-light"><img alt="Review of a possible blend with a nearby star" class="on-glb" src="../assets/images/screenshots/analysis/blend-review-light.webp#only-light" /></a></p>
 <p>If a reference star is contaminated, you can exclude it from the analysis. If your target is affected, Apertura may be
 able to correct its measured brightness by estimating and subtracting the light contributed by the neighbouring star.
 Keep in mind that this correction assumes that all of the neighbouring star's light falls within the target aperture.
@@ -1608,15 +1613,15 @@ see <a href="measurement-eligibility.html">Measurement eligibility</a>.</p>
 stars. The compact report gives you an overview of the result and highlights anything that may require your attention.
 It is worth taking a moment to look at the check stars as well as the target. Their behaviour can help you distinguish
 genuine changes in your target's brightness from variations introduced by your observing conditions or equipment.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/analysis-short-dark.webp#only-dark"><img alt="analysis-short-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/analysis-short-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/analysis-short-dark-light.webp#only-light"><img alt="analysis-short-dark-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/analysis-short-dark-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/analysis-short-dark.webp#only-dark"><img alt="Photometric results with target and check star plots" class="on-glb" src="../assets/images/screenshots/analysis/analysis-short-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/analysis-short-dark-light.webp#only-light"><img alt="Photometric results with target and check star plots" class="on-glb" src="../assets/images/screenshots/analysis/analysis-short-dark-light.webp#only-light" /></a></p>
 <p>Click <strong>See full report</strong> if you would like to take a closer look at the measurements, selected reference stars and other
 details of the analysis. <a href="understanding-the-result.html">Understanding the result</a> explains the scientific evidence in the
 report in more detail.</p>
 <p>If Apertura flags an observation for review, you must accept it before reporting it to the AAVSO.
 Read through the findings and decide whether to accept or reject the observation.</p>
-<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/analysis-full-dark.webp#only-dark"><img alt="analysis-full-dark.webp" class="on-glb" src="../assets/images/screenshots/analysis/analysis-full-dark.webp#only-dark" /></a>
-<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/analysis-full-light.webp#only-light"><img alt="analysis-full-light.webp" class="on-glb" src="../assets/images/screenshots/analysis/analysis-full-light.webp#only-light" /></a></p>
+<p><a class="glightbox" data-gallery="dark" data-type="image" href="../assets/images/screenshots/analysis/analysis-full-dark.webp#only-dark"><img alt="Detailed photometry report with findings for review" class="on-glb" src="../assets/images/screenshots/analysis/analysis-full-dark.webp#only-dark" /></a>
+<a class="glightbox" data-gallery="light" data-type="image" href="../assets/images/screenshots/analysis/analysis-full-light.webp#only-light"><img alt="Detailed photometry report with findings for review" class="on-glb" src="../assets/images/screenshots/analysis/analysis-full-light.webp#only-light" /></a></p>
 <p>Your completed analysis is saved automatically and can be accessed later from <a href="../managing-observations.html"><strong>My Observations</strong></a>,
 together with its original measurements, report, plots and notes. As your collection of observations grows, you can follow how the
 brightness of your targets changes over time, compare measurements from different nights and build long-term light

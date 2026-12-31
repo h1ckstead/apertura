@@ -1,0 +1,55 @@
+# Apertura
+
+> Free astronomical photometry software with camera characterisation, automatic reference star selection, ensemble differential photometry, uncertainty estimation and AAVSO reporting.
+
+## Home
+
+- [Home](<https://h1ckstead.github.io/apertura/index.md>)
+
+## Download &amp; installation
+
+- [Download &amp; installation](<https://h1ckstead.github.io/apertura/downloading-installing.md>)
+
+## Getting started with Apertura
+
+- [Getting started with Apertura](<https://h1ckstead.github.io/apertura/getting-started.md>)
+
+## Managing photometry targets
+
+- [Managing photometry targets](<https://h1ckstead.github.io/apertura/managing-targets.md>)
+
+## Camera setup
+
+- [Adding a camera](<https://h1ckstead.github.io/apertura/add-camera/camera-setup.md>)
+- [How to measure your camera](<https://h1ckstead.github.io/apertura/add-camera/measure-your-camera.md>)
+- [Understanding camera parameters](<https://h1ckstead.github.io/apertura/add-camera/understanding-camera-parameters.md>)
+
+## Preparing images
+
+- [Preparing images](<https://h1ckstead.github.io/apertura/preparing-images.md>)
+
+## Measuring stars with AstroImageJ
+
+- [Measuring stars with AstroImageJ](<https://h1ckstead.github.io/apertura/measuring-stars-with-astroimagej.md>)
+
+## Analysis
+
+- [Analysing an observation](<https://h1ckstead.github.io/apertura/analysis/analyzing-an-observation.md>)
+- [Understanding the result](<https://h1ckstead.github.io/apertura/analysis/understanding-the-result.md>)
+
+## Managing observations
+
+- [Managing observations](<https://h1ckstead.github.io/apertura/managing-observations.md>)
+
+## Reporting observations
+
+- [Reporting observations](<https://h1ckstead.github.io/apertura/reporting-observations.md>)
+
+## Technical notes
+
+- [Supported Canon cameras](<https://h1ckstead.github.io/apertura/add-camera/supported-cameras.md>)
+- [Measurement eligibility](<https://h1ckstead.github.io/apertura/analysis/measurement-eligibility.md>)
+- [Reference star selection](<https://h1ckstead.github.io/apertura/analysis/reference-selection.md>)
+- [Differential photometry](<https://h1ckstead.github.io/apertura/analysis/differential-photometry.md>)
+- [Magnitude uncertainty](<https://h1ckstead.github.io/apertura/analysis/uncertainty.md>)
+- [Photometry interpretation](<https://h1ckstead.github.io/apertura/analysis/photometry-interpretation.md>)

@@ -92,13 +92,13 @@ The script finds matching masters based on the acquisition settings of your imag
 
 Open the photometry preprocessing script from the **Scripts** menu in Siril
 
-![siril-script-location.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/siril-script-location.webp>)
+![Photometry preprocessing script in the Siril Scripts menu](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/siril-script-location.webp>)
 
 Select your observation folder (the folder containing `lights`). The script automatically detects dark, flat and bias frames in your observation folder. Alternatively, you can select shared calibration folders or specify your master calibration library.
 
 Select your observing site. If the target was not identified automatically, select it from the dropdown or enter its coordinates manually. You can also leave the coordinates blank to perform blind plate solving. Focal length and pixel size are obtained from the image metadata.
 
-![siril-script-window.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/siril-script-window.webp>)
+![Observation folder and plate solving settings for photometry preprocessing in Siril](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/siril-script-window.webp>)
 
 Click **Run photometry preprocessing**.
 

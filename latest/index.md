@@ -2,7 +2,7 @@
 
 ## Download
 
-Apertura is a desktop application for astronomical photometry, designed primarily for amateur astronomers observing variable stars with DSLR and mirrorless cameras.
+Apertura is a desktop application for astronomical photometry, designed primarily for amateur astronomers observing variable stars with DSLR and mirrorless cameras. It brings camera characterisation, differential photometry, measurement quality assessment and AAVSO reporting into a single application.
 
 [Windows Installer](<https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Installer.zip>)
 
@@ -21,11 +21,19 @@ Intel &amp; Apple silicon
 
 [Installation instructions](<https://h1ckstead.github.io/apertura/latest/downloading-installing.html>) | [Earlier versions](<https://github.com/h1ckstead/apertura/releases>)
 
-[![rz-cas-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark>) [![rz-cas-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-light.webp#only-light>)
+[![Light curve of the eclipsing binary RZ Cassiopeiae during its primary eclipse, measured with a Canon EOS 6D and analysed in Apertura](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark>) [![Light curve of the eclipsing binary RZ Cassiopeiae during its primary eclipse, measured with a Canon EOS 6D and analysed in Apertura](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-light.webp#only-light>)
 
 Primary eclipse of RZ Cassiopeiae observed with Canon 6D
 
-Photometry has a fairly steep learning curve. Beyond photographing and processing astronomical images, you need to understand how your camera behaves, choose suitable reference stars and learn how to assess the quality of your measurements. I developed Apertura to make these aspects of photometry easier without hiding the science behind them. Its photometric workflow is guided by the recommendations of the [American Association of Variable Star Observers (AAVSO)](<https://aavso.org/>).
+## From astrophotography to photometry
+
+If you already enjoy astrophotography, you may have everything you need to start observing variable stars. Many bright variables can be studied with a DSLR or mirrorless camera and a photographic lens, without a telescope.
+
+The light curve above shows what you can observe in a single evening. As one star in RZ Cassiopeiae passes in front of the other, the pair grows fainter and then brightens again. By measuring the brightness of the pair in each exposure, you can trace the eclipse from your own photographs.
+
+You can also contribute your measurements to the [American Association of Variable Star Observers (AAVSO)](<https://aavso.org/>) or the [British Astronomical Association (BAA)](<https://britastro.org/>), where other observers and researchers can use them alongside observations made around the world.
+
+Photometry has a fairly steep learning curve. Beyond photographing and processing astronomical images, you need to understand how your camera behaves, choose suitable reference stars and learn how to assess the quality of your measurements. I developed Apertura to make these aspects of photometry easier without hiding the science behind them. Its photometric workflow is guided by the recommendations of the AAVSO.
 
 > [!NOTE]
 >
@@ -45,29 +53,29 @@ Measuring your camera's characteristics is an important part of preparing for ph
 
 Apertura lets you keep track of the variable stars you observe, their properties, reference charts and your personal notes. You can create or import multiple AAVSO charts for the same target or build your own reference sequence if one isn't available.
 
-[![Target profile](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-dark.webp#only-dark>) [![Target profile](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-light.webp#only-light>)
+[![Delta Cephei target profile with catalogue information and reference charts](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-dark.webp#only-dark>) [![Delta Cephei target profile with catalogue information and reference charts](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-light.webp#only-light>)
 
 Selecting suitable comparison and check stars can be time-consuming, especially when you're just getting started. Apertura automates reference star evaluation and selection based on AAVSO recommendations. You can also choose your own comparison and check stars and export aperture lists for use in AstroImageJ.
 
-[![Reference stars](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-ref-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-ref-dark.webp#only-dark>) [![Reference stars](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-ref-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-ref-light.webp#only-light>)
+[![Comparison and check stars in the reference sequence for Delta Cephei](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-ref-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-ref-dark.webp#only-dark>) [![Comparison and check stars in the reference sequence for Delta Cephei](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-ref-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/targets/del-cep-ref-light.webp#only-light>)
 
 ### Photometric analysis
 
 Apertura analyses individual observations and time series using ensemble differential photometry (currently based on measurements imported from [AstroImageJ](<https://astroimagej.com/>)), calculates magnitudes and their uncertainties, and provides detailed reports and plots to help you assess your results.
 
-[![rz-cas-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark>) [![rz-cas-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-light.webp#only-light>)
+[![Light curve of the eclipsing binary RZ Cassiopeiae during its primary eclipse, measured with a Canon EOS 6D and analysed in Apertura](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark>) [![Light curve of the eclipsing binary RZ Cassiopeiae during its primary eclipse, measured with a Canon EOS 6D and analysed in Apertura](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-light.webp#only-light>)
 
 ### Managing observations
 
 As you continue observing, keeping track of measurements, results and notes across different nights and targets can become difficult. Apertura keeps everything together, making it easier to revisit previous observations, review your results and follow your targets over time, alongside historical photometry imported from the AAVSO and BAA.
 
-[![obs-imported-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark>) [![obs-imported-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-light.webp#only-light>)
+[![Light curve comparing the observer’s measurements with historical photometry](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-dark.webp#only-dark>) [![Light curve comparing the observer’s measurements with historical photometry](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/obs-imported-light.webp#only-light>)
 
 ### Reporting observations
 
 Sharing your measurements with the astronomical community is easier with Apertura as it helps you to prepare and export your variable-star observations in the format required by the AAVSO. It includes the conditions you reported, comparison ensemble used and any custom comments you wish to add. You can also easily keep track of which observations have been reported.
 
-[![aavso-export-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark>) [![aavso-export-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-light.webp#only-light>)
+[![Preview of an AAVSO Extended Format report before export](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark>) [![Preview of an AAVSO Extended Format report before export](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-light.webp#only-light>)
 
 ## Your data stays with you
 

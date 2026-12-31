@@ -16,7 +16,7 @@ If you prefer to report observations in batches, open **My Observations** and cl
 
 Use the filters to narrow down the list. The checkboxes in the table headers select or deselect all matching measurements across pages. Changing or clearing filters does not change your selection, so check the selection summary before exporting — some selected measurements may be hidden by filters.
 
-[![aavso-report-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-dark.webp#only-dark>) [![aavso-report-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-light.webp#only-light>)
+[![Measurements selected for an AAVSO report](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-dark.webp#only-dark>) [![Measurements selected for an AAVSO report](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-report-light.webp#only-light>)
 
 Already reported observations are never selected automatically or through group selection; you can select them individually if you need to export them again.
 
@@ -26,7 +26,7 @@ Observations requiring review must be accepted before they can be exported to th
 
 Click **Export AAVSO…** to open a preview of the report in AAVSO Extended Format. Choose your reporting profile and, if needed, add comments to individual observations.
 
-[![aavso-export-dark.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark>) [![aavso-export-light.webp](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-light.webp#only-light>)
+[![Preview of an AAVSO Extended Format report before export](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-dark.webp#only-dark>) [![Preview of an AAVSO Extended Format report before export](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/my-observations/aavso-export-light.webp#only-light>)
 
 Apertura automatically includes recorded observing conditions and relevant photometric information. You can also use **Copy observation notes** to include part or all of your personal notes in the report.
 

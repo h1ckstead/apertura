@@ -237,6 +237,14 @@ body,
 .md-typeset pre,
 .md-typeset kbd { font-family: var(--apertura-mono); }
 .md-header__title { letter-spacing: -.02em; }
+/* The public root places the picker beside the title, outside its line height. */
+.md-header__inner > .md-version {
+  display: flex;
+  align-items: center;
+}
+.md-header__inner > .md-version > .md-version__current {
+  top: auto;
+}
 
 /* App colour mapping only; existing typography and geometry are unchanged. */
 [data-md-color-scheme] .md-header { background: var(--ap-gradient-shell-header); border-bottom-color: var(--ap-line); }

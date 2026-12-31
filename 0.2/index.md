@@ -4,17 +4,17 @@
 
 Apertura is a desktop application for astronomical photometry, designed primarily for amateur astronomers observing variable stars with DSLR and mirrorless cameras. It brings camera characterisation, differential photometry, measurement quality assessment and AAVSO reporting into a single application.
 
-[Windows Installer](<https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Installer.zip>)
+[Windows Installer](<https://github.com/h1ckstead/apertura/releases/download/v0.2.1/Apertura-0.2.1-Installer.zip>)
 
 Windows 10 (22H2) or later  
 64-bit (x64)
 
-[Windows Portable](<https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Portable.zip>)
+[Windows Portable](<https://github.com/h1ckstead/apertura/releases/download/v0.2.1/Apertura-0.2.1-Portable.zip>)
 
 Windows 10 (22H2) or later  
 64-bit (x64)
 
-[Download for macOS](<https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0.dmg>)
+[Download for macOS](<https://github.com/h1ckstead/apertura/releases/download/v0.2.1/Apertura-0.2.1.dmg>)
 
 macOS 12.3 or later  
 Intel &amp; Apple silicon
@@ -24,14 +24,6 @@ Intel &amp; Apple silicon
 [![Light curve of the eclipsing binary RZ Cassiopeiae during its primary eclipse, measured with a Canon EOS 6D and analysed in Apertura](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-dark.webp#only-dark>) [![Light curve of the eclipsing binary RZ Cassiopeiae during its primary eclipse, measured with a Canon EOS 6D and analysed in Apertura](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-light.webp#only-light>)](<https://h1ckstead.github.io/apertura/latest/assets/images/screenshots/analysis/rz-cas-light.webp#only-light>)
 
 Primary eclipse of RZ Cassiopeiae observed with Canon 6D
-
-## From astrophotography to photometry
-
-If you already enjoy astrophotography, you may have everything you need to start observing variable stars. Many bright variables can be studied with a DSLR or mirrorless camera and a photographic lens, without a telescope.
-
-The light curve above shows what you can observe in a single evening. As one star in RZ Cassiopeiae passes in front of the other, the pair grows fainter and then brightens again. By measuring the brightness of the pair in each exposure, you can trace the eclipse from your own photographs.
-
-You can also contribute your measurements to the [American Association of Variable Star Observers (AAVSO)](<https://aavso.org/>) or the [British Astronomical Association (BAA)](<https://britastro.org/>), where other observers and researchers can use them alongside observations made around the world.
 
 Photometry has a fairly steep learning curve. Beyond photographing and processing astronomical images, you need to understand how your camera behaves, choose suitable reference stars and learn how to assess the quality of your measurements. I developed Apertura to make these aspects of photometry easier without hiding the science behind them. Its photometric workflow is guided by the recommendations of the AAVSO.
 
@@ -88,6 +80,14 @@ Apertura is designed with privacy and data ownership in mind. There is no accoun
 > This public documentation website uses [GoatCounter](<https://www.goatcounter.com/privacy>) for cookie-free aggregate visitor and pageview statistics. It respects Do Not Track and Global Privacy Control browser preferences.
 
 ## Where to start
+
+Many bright variables can be studied with a DSLR or mirrorless camera and a photographic lens, without a telescope. If you've never photographed the night sky, a bright variable star can be a good first project. Start by learning to find it and take a few pictures with nearby stars in the same frame. Once you're comfortable with that, you can learn to measure its brightness by comparing it with stars of known brightness. If you already enjoy astrophotography, you may have everything you need to start observing variable stars.
+
+> [!NOTE]
+>
+> **Info**
+>
+> If you are new to photometry, the [AAVSO DSLR Observing Manual](<https://aavso.org/wp-content/uploads/2026/07/DSLR-English-1.4.pdf>) is a useful guide to choosing equipment, acquiring images and making variable-star measurements.
 
 If you haven't installed Apertura yet, see [Download &amp; installation](<https://h1ckstead.github.io/apertura/latest/downloading-installing.html>). If you are opening Apertura for the first time, head straight to [Getting started with Apertura](<https://h1ckstead.github.io/apertura/latest/getting-started.html>).
 

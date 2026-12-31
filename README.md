@@ -12,11 +12,11 @@ Apertura is a desktop application for astronomical photometry, designed to make 
 
 | Platform | Download |
 | --- | --- |
-| Windows x64 | [Installer](https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Installer.zip) |
-| Windows x64 | [Portable](https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Portable.zip) |
-| macOS — Intel and Apple silicon | [Disk image](https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0.dmg) |
+| Windows x64 | [Installer](https://github.com/h1ckstead/apertura/releases/download/v0.2.1/Apertura-0.2.1-Installer.zip) |
+| Windows x64 | [Portable](https://github.com/h1ckstead/apertura/releases/download/v0.2.1/Apertura-0.2.1-Portable.zip) |
+| macOS — Intel and Apple silicon | [Disk image](https://github.com/h1ckstead/apertura/releases/download/v0.2.1/Apertura-0.2.1.dmg) |
 
-[Release notes and checksums](https://github.com/h1ckstead/apertura/releases/tag/v0.2.0) · [All releases](https://github.com/h1ckstead/apertura/releases)
+[Release notes and checksums](https://github.com/h1ckstead/apertura/releases/tag/v0.2.1) | [All releases](https://github.com/h1ckstead/apertura/releases)
 
 ### System requirements
 

@@ -8,7 +8,7 @@ Apertura is a desktop application for astronomical photometry, designed to make 
 
 ## Download
 
-**Current version: 0.2.0**
+**Current version: 0.2.1**
 
 | Platform | Download |
 | --- | --- |

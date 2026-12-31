@@ -9,13 +9,7 @@
       <sparkle:version>0.2.0</sparkle:version>
       <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>10.0.19045</sparkle:minimumSystemVersion>
-      <description><![CDATA[
-        What's new in Apertura 0.2.0<br><br>
-        • Measure your camera directly via USB.<br>
-        • Create AAVSO charts from within Apertura.<br>
-        • Build custom reference star sequences.
-        ]]>
-      </description>
+      <description>This release includes minor bug fixes, performance improvements and user interface refinements.</description>
       <enclosure url="https://github.com/h1ckstead/apertura/releases/download/v0.2.0/Apertura-0.2.0-Installer.exe" length="109970438" type="application/octet-stream" sparkle:os="windows-x64" sparkle:edSignature="DtqkQC9zcdT6PGTi0nyxQIIufDlZWVsIRom594Wok+9WLN7QlMYADZB1wOX1rtv1qop6iXSeyubT3Nrs3LN2AA==" />
     </item>
   </channel>
